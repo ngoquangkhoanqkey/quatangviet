@@ -57,9 +57,10 @@ export function readCloudinaryConfig(env = process.env) {
 }
 
 export function readConfig(env = process.env) {
-  const host = env.HOST || '127.0.0.1';
+  const renderUrl = env.RENDER === 'true' ? env.RENDER_EXTERNAL_URL?.trim() : '';
+  const host = env.HOST || (renderUrl ? '0.0.0.0' : '127.0.0.1');
   const port = integer(env.PORT, 3000, 0, 65535, 'PORT');
-  const appUrl = new URL(env.APP_URL || `http://127.0.0.1:${port}`);
+  const appUrl = new URL(env.APP_URL?.trim() || renderUrl || `http://127.0.0.1:${port}`);
   const production = env.NODE_ENV === 'production';
   const sessionSecret = env.SESSION_SECRET || '';
   if (!['http:', 'https:'].includes(appUrl.protocol) || appUrl.pathname !== '/' ||
@@ -70,7 +71,7 @@ export function readConfig(env = process.env) {
   return {
     host, port, origin: appUrl.origin, production, sessionSecret,
     checkoutShippingFee: integer(env.CHECKOUT_SHIPPING_FEE_VND, 0, 0, 4294967295, 'CHECKOUT_SHIPPING_FEE_VND'),
-    trustProxy: integer(env.TRUST_PROXY, 0, 0, 10, 'TRUST_PROXY'),
+    trustProxy: integer(env.TRUST_PROXY, renderUrl ? 1 : 0, 0, 10, 'TRUST_PROXY'),
     legacyUploadDir:resolve(env.LEGACY_UPLOAD_DIR || 'storage/uploads'),
     cloudinary:readCloudinaryConfig(env),
     db:readDatabaseConfig(env)

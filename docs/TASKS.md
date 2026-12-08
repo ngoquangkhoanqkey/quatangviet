@@ -28,3 +28,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Chuyển upload sang Cloudinary. TiDB giữ URL và public ID. Kiểm thử luồng Admin bằng Cloudinary mô phỏng trong khi chờ key của tài khoản thật.
 - Bổ sung giỏ hàng và thanh toán COD. Áp dụng schema đơn hàng vào hai database hiện có. Kiểm thử giá thay đổi, gửi đơn đồng thời, bảo vệ thông tin đơn theo phiên và luồng mua hàng trên mobile.
 - Đã kết nối Cloudinary trong môi trường cục bộ. Lệnh `node scripts/test-cloudinary.js --with-db` tải ảnh WebP thật, đọc từ CDN, xác minh URL và public ID trên TiDB thử nghiệm rồi dọn dữ liệu thử. Đã nạp cấu hình vào Admin cổng 3000.
+- Render đã build thành công. Sửa cấu hình cục bộ để dùng `RENDER_EXTERNAL_URL` khi `APP_URL` trống. Unit test và mô phỏng production với TiDB thật đã đạt. Lượt deploy trên Render cần lưu cấu hình hoặc nhận bản sửa từ kho mã.

@@ -24,6 +24,23 @@ test('TiDB config verifies TLS identity and excludes system databases',()=>{
   assert.throws(()=>readDatabaseConfig({...testEnv,DB_HOST:'192.0.2.1'}),/DB_HOST/);
 });
 
+test('Render uses its public HTTPS origin when APP_URL is unset',()=>{
+  const render={...testEnv,NODE_ENV:'production',RENDER:'true',
+    RENDER_EXTERNAL_URL:'https://givana-test.onrender.com',PORT:'10000'};
+  const config=readConfig(render);
+  assert.equal(config.origin,render.RENDER_EXTERNAL_URL);
+  assert.equal(config.port,10000);
+  assert.equal(config.host,'0.0.0.0');
+  assert.equal(config.trustProxy,1);
+  assert.equal(readConfig({...render,APP_URL:'  '}).origin,render.RENDER_EXTERNAL_URL);
+  const custom=readConfig({...render,APP_URL:'https://givana.example',HOST:'127.0.0.1',TRUST_PROXY:'0'});
+  assert.equal(custom.origin,'https://givana.example');
+  assert.equal(custom.host,'127.0.0.1');
+  assert.equal(custom.trustProxy,0);
+  assert.throws(()=>readConfig({...render,APP_URL:'http://127.0.0.1:3000'}),/HTTPS/);
+  assert.throws(()=>readConfig({...render,RENDER:'false'}),/HTTPS/);
+});
+
 test('TiDB pagination only interpolates validated integers',()=>{
   assert.equal(paginationSql(12,24),' LIMIT 12 OFFSET 24');
   assert.throws(()=>paginationSql('12',0),TypeError);
