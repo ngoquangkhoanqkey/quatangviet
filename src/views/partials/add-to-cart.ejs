@@ -1,0 +1,12 @@
+<form action="/gio-hang/them" method="post" class="add-to-cart <%= detailed ? 'add-to-cart-detail' : '' %>">
+ <input type="hidden" name="_csrf" value="<%= cartCsrf %>">
+ <input type="hidden" name="product_id" value="<%= item.id %>">
+ <% if (detailed) { %>
+ <div class="field"><label for="purchase-quantity">Số lượng</label>
+  <input id="purchase-quantity" name="quantity" type="number" min="1" max="99" value="1" required>
+ </div>
+ <% } else { %><input type="hidden" name="quantity" value="1"><% } %>
+ <button class="button button-primary" type="submit" <% if (!detailed) { %>aria-label="Thêm vào giỏ: <%= item.name %>"<% } %>>
+  <i class="bi bi-bag-plus" aria-hidden="true"></i> Thêm vào giỏ
+ </button>
+</form>

@@ -67,6 +67,13 @@ export function storefront(pool) {
     return item;
   }
 
+  function purchasableProducts(ids) {
+    if (!ids.length) return [];
+    return rows(activeCategories + 'SELECT p.id,p.name,p.slug,p.sku,p.thumbnail,COALESCE(p.sale_price,p.price) AS actual_price' +
+      productFrom + ' WHERE ' + productVisible + ' AND p.price IS NOT NULL AND p.id IN (' +
+      ids.map(() => '?').join(',') + ')', ids);
+  }
+
   async function post(slug, preview = false) {
     const [item] = await rows(postColumns + postFrom + ' WHERE ' +
       (preview ? 'p.id=?' : postVisible + ' AND p.slug=?'), [slug]);
@@ -115,7 +122,7 @@ export function storefront(pool) {
   }
 
   return {
-    products, posts, product, post, settings, home, sitemap, saveContact, groupedProducts,
+    products, posts, product, purchasableProducts, post, settings, home, sitemap, saveContact, groupedProducts,
     gallery: id => rows('SELECT image_path,alt_text FROM product_images WHERE product_id=? ORDER BY sort_order,id', [id]),
     categories: () => rows(activeCategories + 'SELECT c.* FROM categories c JOIN active_categories a ON a.id=c.id ORDER BY c.sort_order,c.id'),
     brands: () => rows("SELECT * FROM brands WHERE status='active' ORDER BY sort_order,id"),

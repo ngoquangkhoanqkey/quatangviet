@@ -12,7 +12,10 @@
   <div class="sidebar-brand"><a href="/admin" class="brand-link"><i class="bi bi-flower1" aria-hidden="true"></i> <span class="brand-text">GIVANA</span></a></div>
   <div class="sidebar-wrapper"><nav class="mt-2" aria-label="Quản trị">
    <% const items = [['','Tổng quan','speedometer2'],['products','Sản phẩm','bag'],['categories','Danh mục','grid'],['brands','Thương hiệu','bookmark-star'],['posts','Bài viết','file-text'],['post-categories','Danh mục bài viết','folder'],['banners','Banner','images'],['collections','Bộ sưu tập','grid-3x3-gap'],['videos','Video','play-btn'],['media','Thư viện ảnh','image']];
-   if (admin.role==='admin') items.push(['contacts','Liên hệ','envelope'],['settings','Cấu hình','gear'],['users','Tài khoản','people']); %>
+   if (admin.role==='admin') {
+     items.splice(1,0,['orders','Đơn hàng','receipt']);
+     items.push(['contacts','Liên hệ','envelope'],['settings','Cấu hình','gear'],['users','Tài khoản','people']);
+   } %>
    <ul class="nav sidebar-menu flex-column" role="list">
    <% for (const [key,label,icon] of items) { const target='/admin'+(key?'/'+key:''); %><li class="nav-item">
     <a href="<%= target %>" class="nav-link <%= path===target || (key && path.startsWith(target+'/'))?'active':'' %>">

@@ -4,14 +4,18 @@ import session from 'express-session';
 import helmet from 'helmet';
 import { storefront } from './models/storefront.js';
 import { adminModel } from './models/admin.js';
+import { orderModel } from './models/orders.js';
 import { storeController } from './controllers/web/store.js';
+import { checkoutController } from './controllers/web/checkout.js';
 import { adminController } from './controllers/admin/manage.js';
+import { orderAdminController } from './controllers/admin/orders.js';
 import { webRoutes } from './routes/web.js';
 import { adminRoutes } from './routes/admin.js';
 import { MySqlSessionStore } from './services/session-store.js';
 import { assetUrl, formatDate, formatMoney, youtubeId, webHref } from './utils/text.js';
 import { notFound } from './utils/http.js';
 import { createCloudinaryStorage } from './services/cloudinary.js';
+import { cartCount } from './services/cart.js';
 
 const root = new URL('../',import.meta.url);
 
@@ -19,8 +23,12 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
   if (config.sessionSecret.length < 32) throw new Error('SESSION_SECRET cần ít nhất 32 ký tự.');
   const app = express();
   const store = new MySqlSessionStore(pool);
-  const web = storeController(storefront(pool),config);
+  const products = storefront(pool);
+  const orders = orderModel(pool);
+  const web = storeController(products,config);
+  const checkout = checkoutController(products,orders,config.checkoutShippingFee);
   const admin = adminController(adminModel(pool),config,mediaStorage);
+  const orderAdmin = orderAdminController(orders);
   app.locals.sessionStore = store;
   app.set('views',fileURLToPath(new URL('src/views',root)));
   app.set('view engine','ejs');
@@ -55,12 +63,12 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
     const path=req.path;
     if (['/','/lien-he'].includes(path)) res.set('Cache-Control','no-store');
     Object.assign(res.locals,{origin:config.origin,path,site:{},categories:[],brands:[],search:'',
-      description:'',ogImage:'',noindex:false,structured:[],crumbs:[],
+      description:'',ogImage:'',noindex:false,structured:[],crumbs:[],cartCount:cartCount(req.session.cart),cartCsrf:'',
       assetUrl,formatDate,formatMoney,youtubeId,webHref});
     next();
   });
-  app.use('/admin',adminRoutes(admin,web));
-  app.use(webRoutes(web,config));
+  app.use('/admin',adminRoutes(admin,web,orderAdmin));
+  app.use(webRoutes(web,checkout,config));
   app.use((req,res,next)=>next(notFound()));
   app.use((error,req,res,next)=>{
     if (res.headersSent) return next(error);

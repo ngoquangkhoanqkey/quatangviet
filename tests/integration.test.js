@@ -29,7 +29,7 @@ function csrf(result) {
 }
 
 test('admin and storefront persist workflows in the isolated TiDB database',{timeout:180000},async t=>{
-  const config=readConfig({...process.env,DB_NAME:dbName});
+  const config=readConfig({...process.env,DB_NAME:dbName,CHECKOUT_SHIPPING_FEE_VND:'25000'});
   const pool=createPool(config);
   const mediaStorage=createMediaFixture();
   const server=createApp(config,pool,{mediaStorage}).listen(0,'127.0.0.1');
@@ -40,7 +40,7 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
   const adminEmail=prefix+'@example.test', editorEmail=prefix+'-editor@example.test';
   const password=randomBytes(15).toString('hex');
   const newPassword=randomBytes(15).toString('hex');
-  const owned={products:[],posts:[],banners:[],collections:[],videos:[],categories:[],brands:[],post_categories:[],contacts:[],media:[],users:[]};
+  const owned={orders:[],products:[],posts:[],banners:[],collections:[],videos:[],categories:[],brands:[],post_categories:[],contacts:[],media:[],users:[]};
   let settings;
   let settingsChanged=false;
   t.after(async()=>{
@@ -225,13 +225,93 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.equal((await pool.execute('SELECT status FROM contacts WHERE id=?',[contactId]))[0][0].status,'resolved');
   });
 
+  await t.test('cart, COD checkout, idempotent TiDB orders and Admin fulfillment',async()=>{
+    const shopper=client(origin);
+    const fixture=async (suffix,price,sale)=>{
+      const sku=prefix+suffix;
+      const [result]=await pool.execute("INSERT INTO products (category_id,sku,name,name_search,slug,description,price,sale_price,status) " +
+        "VALUES (?,?,?,?,?,'',?,?,'published')",[category,sku,sku,sku,sku,price,sale]);
+      owned.products.push(result.insertId);
+      return result.insertId;
+    };
+    const orderProduct=await fixture('-cod',120000,105000);
+    const removable=await fixture('-removable',70000,null);
+    const contactOnly=await fixture('-contact',null,null);
+    await shopper('/thanh-toan',{expected:303});
+    const detail=await shopper('/san-pham/'+prefix+'-cod',{expected:200});
+    const cartToken=csrf(detail);
+    assert.match(detail.text,/Thêm vào giỏ/);
+    const contactDetail=await shopper('/san-pham/'+prefix+'-contact',{expected:200});
+    assert.ok(!contactDetail.text.includes('id="purchase-quantity"'),'Contact pricing has no purchase form for that product');
+    await shopper('/gio-hang/them',{form:{product_id:orderProduct,quantity:'2'},expected:403});
+    const change=(action,productId,quantity='1',expected=303)=>shopper('/gio-hang/'+action,
+      {form:{_csrf:cartToken,product_id:productId,quantity},expected});
+    await change('them',orderProduct,'100',422);
+    assert.match((await change('them',contactOnly)).location,/state=unavailable$/);
+    await change('them',orderProduct,'2');
+    await change('cap-nhat',orderProduct,'3');
+    await change('them',removable);
+    await pool.execute("UPDATE products SET status='hidden' WHERE id=?",[removable]);
+    assert.match((await shopper('/gio-hang',{expected:200})).text,/Vui lòng xóa khỏi giỏ/);
+    assert.match((await shopper('/thanh-toan',{expected:303})).location,/state=review$/);
+    await change('xoa',removable);
+
+    const readKey=page=>page.text.match(/name="checkout_key" value="([a-f0-9-]+)"/)?.[1];
+    const preview=await shopper('/thanh-toan',{expected:200});
+    const firstKey=readKey(preview);
+    assert.ok(firstKey);
+    assert.match(preview.text,/340\.000/);
+    const customer={_csrf:cartToken,checkout_key:firstKey,full_name:'Khách '+prefix,phone:'0901234567',
+      shipping_address:'123 Đường thử nghiệm, Thành phố Hồ Chí Minh',email:prefix+'-order@example.test',total:'1'};
+    await shopper('/thanh-toan',{form:{...customer,phone:'invalid'},expected:422});
+    await pool.execute('UPDATE products SET sale_price=? WHERE id=?',[115000,orderProduct]);
+    const requote=await shopper('/thanh-toan',{form:customer,expected:409});
+    assert.match(requote.text,/Giá hoặc sản phẩm đã thay đổi/);
+    const key=readKey(requote);
+    assert.ok(key && key!==firstKey);
+    const form={...customer,checkout_key:key};
+    const place=()=>shopper('/thanh-toan',{form,expected:303});
+    const [placed,repeated]=await Promise.all([place(),place()]);
+    const [stored]=await pool.execute('SELECT id,subtotal,shipping_fee,total,status,payment_status FROM orders WHERE checkout_key=?',[key]);
+    owned.orders.push(...stored.map(order=>order.id));
+    assert.equal(stored.length,1);
+    const [order]=stored;
+    assert.equal(placed.location,repeated.location);
+    assert.equal((await place()).location,placed.location);
+    assert.deepEqual({ subtotal:Number(order.subtotal),shipping:order.shipping_fee,total:Number(order.total),
+      status:order.status,payment:order.payment_status },
+    { subtotal:345000,shipping:25000,total:370000,status:'pending',payment:'unpaid' });
+    assert.match((await shopper(placed.location,{expected:200})).text,/Đã đặt hàng/);
+    await guest(placed.location,{expected:404});
+    assert.match((await shopper('/gio-hang',{expected:200})).text,/đang trống/);
+
+    const adminPath='/admin/orders/'+order.id;
+    await guest(adminPath,{expected:303});
+    assert.match((await admin('/admin/orders?status=pending&q='+encodeURIComponent(prefix),{expected:200})).text,/GV-/);
+    assert.match((await admin(adminPath,{expected:200})).text,new RegExp(prefix+'-cod'));
+    const setStatus=(from,status,expected)=>admin(adminPath+'/status',{form:{_csrf:token,from,status},expected});
+    await setStatus('pending','completed',422);
+    await setStatus('pending','confirmed',303);
+    await setStatus('pending','cancelled',303);
+    assert.match((await admin(adminPath,{expected:200})).text,/Đơn hàng đã được cập nhật/);
+    await setStatus('confirmed','shipping',303);
+    await setStatus('shipping','completed',303);
+    assert.match((await admin(adminPath,{expected:200})).text,/Đã thu tiền/);
+    const [[saved]]=await pool.execute('SELECT status,payment_status FROM orders WHERE id=?',[order.id]);
+    assert.deepEqual(saved,{status:'completed',payment_status:'paid'});
+    await admin('/admin/products/'+orderProduct+'/delete',{form:{_csrf:token},expected:303});
+    const [[line]]=await pool.execute('SELECT product_id,sku,unit_price,quantity FROM order_items WHERE order_id=?',[order.id]);
+    assert.deepEqual(line,{product_id:null,sku:prefix+'-cod',unit_price:115000,quantity:3});
+    assert.match((await admin(adminPath,{expected:200})).text,new RegExp(prefix+'-cod'));
+  });
+
   await t.test('editor access, account protection, password change, lock, logout',async()=>{
     editorId=await insert('users',{name:'Biên tập '+prefix,email:editorEmail,password,role:'editor',status:'active'});
     const editToken=csrf(await editor('/admin/login',{expected:200}));
     await editor('/admin/login',{form:{_csrf:editToken,email:editorEmail,password},expected:303});
     const editSession=csrf(await editor('/admin',{expected:200}));
     await editor('/admin/products',{expected:200});
-    for(const path of ['/admin/users','/admin/settings','/admin/contacts']) await editor(path,{expected:403});
+    for(const path of ['/admin/users','/admin/settings','/admin/contacts','/admin/orders']) await editor(path,{expected:403});
     await editor('/admin/users',{form:{_csrf:editSession,name:'No'},expected:403});
     const adminCount=(await pool.query("SELECT COUNT(*) AS total FROM users WHERE role='admin' AND status='active'"))[0][0].total;
     if(adminCount===1) {

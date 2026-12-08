@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <div class="page-heading"><h1><%= title %></h1></div>
+ <% if (notice) { %><p class="notice <%= warning ? 'notice-error' : '' %>" role="status"><%= notice %></p><% } %>
+ <% if (!quote.lines.length) { %>
+ <div class="empty"><h2>Giỏ hàng của bạn đang trống</h2><a class="button button-primary" href="/san-pham">Khám phá sản phẩm</a></div>
+ <% } else { %>
+ <div class="checkout-layout">
+  <div class="cart-lines" aria-label="Sản phẩm trong giỏ">
+   <% for (const line of quote.lines) { const { product } = line; %>
+   <article class="cart-line">
+    <% if (product) { %>
+    <img src="<%= assetUrl(product.thumbnail) %>" alt="" width="88" height="88">
+    <div><h2><a href="/san-pham/<%= product.slug %>"><%= product.name %></a></h2>
+     <p class="cart-muted"><%= formatMoney(product.actual_price) %> / sản phẩm</p></div>
+    <form action="/gio-hang/cap-nhat" method="post" class="cart-quantity">
+     <input type="hidden" name="_csrf" value="<%= cartCsrf %>"><input type="hidden" name="product_id" value="<%= line.id %>">
+     <div class="field"><label for="quantity-<%= line.id %>">Số lượng</label>
+      <input id="quantity-<%= line.id %>" name="quantity" type="number" min="1" max="99" value="<%= line.quantity %>" required></div>
+     <button class="button button-outline" type="submit">Cập nhật</button>
+    </form>
+    <strong class="cart-line-total"><%= formatMoney(line.total) %></strong>
+    <% } else { %>
+    <p class="cart-unavailable">Sản phẩm này hiện chưa thể đặt hàng. Vui lòng xóa khỏi giỏ để tiếp tục.</p>
+    <% } %>
+    <form action="/gio-hang/xoa" method="post" class="cart-remove">
+     <input type="hidden" name="_csrf" value="<%= cartCsrf %>"><input type="hidden" name="product_id" value="<%= line.id %>">
+     <button class="text-link" type="submit" aria-label="Xóa<%= product ? ' ' + product.name : ' sản phẩm không khả dụng' %>"><i class="bi bi-trash3" aria-hidden="true"></i> Xóa</button>
+    </form>
+   </article>
+   <% } %>
+   <a class="text-link" href="/san-pham"><i class="bi bi-arrow-left" aria-hidden="true"></i> Tiếp tục mua sắm</a>
+  </div>
+  <aside class="checkout-panel">
+   <h2>Tóm tắt đơn hàng</h2>
+   <%- include('../partials/order-totals',quote) %>
+   <% if (quote.eligible) { %><a class="button button-primary" href="/thanh-toan">Tiến hành thanh toán</a><% } %>
+  </aside>
+ </div>
+ <% } %>
+</div>
+<%- include('../partials/footer') %>

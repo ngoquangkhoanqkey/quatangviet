@@ -22,8 +22,9 @@
    <h1><%= item.name %></h1><p class="product-sku">SKU <%= item.sku %></p>
    <%- include('../partials/price',{item}) %>
    <% if(item.short_description){ %><p><%= item.short_description %></p><% } %>
+   <% if (cartCsrf && item.actual_price != null) { %><%- include('../partials/add-to-cart',{item,detailed:true}) %><% } %>
    <div class="cta-group">
-    <a class="button button-primary" href="/lien-he?san_pham=<%= encodeURIComponent(item.name) %>">Nhận tư vấn</a>
+    <a class="button <%= item.actual_price == null ? 'button-primary' : 'button-outline' %>" href="/lien-he?san_pham=<%= encodeURIComponent(item.name) %>">Nhận tư vấn</a>
     <% if (site.hotline) { %><a class="button button-outline" href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>">Gọi Givana</a><% } %>
     <% if (site.zalo && webHref(site.zalo)) { %><a class="button button-outline" href="<%= site.zalo %>">Nhắn Zalo</a><% } %>
    </div>

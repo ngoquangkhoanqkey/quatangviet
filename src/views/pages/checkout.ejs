@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <div class="page-heading"><h1><%= title %></h1><p>Nhập thông tin để Givana giao hàng và thu tiền khi bạn nhận đơn.</p></div>
+ <% if (message || Object.keys(errors).length) { %><p class="notice notice-error" role="alert"><%= message || 'Vui lòng kiểm tra thông tin giao hàng.' %></p><% } %>
+ <form action="/thanh-toan" method="post" class="checkout-layout">
+  <input type="hidden" name="_csrf" value="<%= cartCsrf %>"><input type="hidden" name="checkout_key" value="<%= checkoutKey %>">
+  <div class="checkout-panel">
+   <h2>Thông tin giao hàng</h2>
+   <div class="form-grid checkout-fields">
+    <% const fields = [
+      {name:'full_name',label:'Họ và tên',type:'text',autocomplete:'name',limit:120,required:true},
+      {name:'phone',label:'Điện thoại',type:'tel',autocomplete:'tel',limit:32,required:true},
+      {name:'email',label:'Email (không bắt buộc)',type:'email',autocomplete:'email',limit:254,full:true},
+      {name:'shipping_address',label:'Địa chỉ giao hàng',autocomplete:'street-address',limit:350,full:true,required:true},
+      {name:'customer_note',label:'Ghi chú (không bắt buộc)',limit:1000,full:true}
+    ]; %>
+    <% for (const field of fields) { %>
+    <div class="field <%= field.full ? 'full' : '' %>"><label for="<%= field.name %>"><%= field.label %></label>
+     <% if (field.type) { %>
+     <input id="<%= field.name %>" name="<%= field.name %>" type="<%= field.type %>" maxlength="<%= field.limit %>" value="<%= values[field.name] || '' %>" autocomplete="<%= field.autocomplete %>" <%- field.required ? 'required' : '' %> <%- errors[field.name] ? 'aria-invalid="true" aria-describedby="' + field.name + '-error"' : '' %>>
+     <% } else { %>
+     <textarea id="<%= field.name %>" name="<%= field.name %>" maxlength="<%= field.limit %>" rows="3" autocomplete="<%= field.autocomplete || 'off' %>" <%- field.required ? 'required' : '' %> <%- errors[field.name] ? 'aria-invalid="true" aria-describedby="' + field.name + '-error"' : '' %>><%= values[field.name] || '' %></textarea>
+     <% } %>
+     <% if (errors[field.name]) { %><span id="<%= field.name %>-error" class="field-error"><%= errors[field.name] %></span><% } %>
+    </div>
+    <% } %>
+   </div>
+  </div>
+  <aside class="checkout-panel">
+   <h2>Đơn hàng của bạn</h2>
+   <ul class="checkout-items"><% for (const line of quote.lines) { %>
+    <li><span><%= line.product.name %> × <%= line.quantity %></span><strong><%= formatMoney(line.total) %></strong></li>
+   <% } %></ul>
+   <%- include('../partials/order-totals',quote) %>
+   <div class="payment-summary"><i class="bi bi-cash-coin" aria-hidden="true"></i><strong>Thanh toán khi nhận hàng (COD)</strong></div>
+   <button class="button button-primary" type="submit">Xác nhận đặt hàng</button>
+   <a class="text-link" href="/gio-hang">Quay về giỏ hàng</a>
+  </aside>
+ </form>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('layout-start') %>
+<div class="card">
+ <div class="card-header">
+  <form action="/admin/orders" class="row g-2 align-items-end">
+   <div class="col-sm-5"><label for="order-search" class="form-label">Tìm đơn hàng</label>
+    <input id="order-search" class="form-control" type="search" name="q" value="<%= search %>" maxlength="120" placeholder="Mã đơn, tên hoặc điện thoại"></div>
+   <div class="col-sm-4"><label for="order-status" class="form-label">Trạng thái</label>
+    <select id="order-status" class="form-select" name="status"><option value="">Tất cả</option>
+     <% for (const [key,label] of Object.entries(statuses)) { %><option value="<%= key %>" <%- key===status ? 'selected' : '' %>><%= label %></option><% } %>
+    </select></div>
+   <div class="col-sm-auto"><button class="btn btn-givana">Lọc</button></div>
+  </form>
+ </div>
+ <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Ngày đặt</th>
+   <th scope="col">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col">Thanh toán</th></tr></thead>
+  <tbody>
+   <% for (const item of items) { %>
+    <tr><td><a href="/admin/orders/<%= item.id %>"><%= item.code %></a></td>
+    <td><%= item.full_name %><br><small class="text-body-secondary"><%= item.phone %></small></td>
+    <td><%= formatDate(item.created_at) %></td><td class="text-nowrap"><%= formatMoney(item.total) %></td>
+    <td><%= statuses[item.status] %></td><td><%= item.payment_status === 'paid' ? 'Đã thu tiền' : 'Chưa thu tiền' %></td></tr>
+   <% } %>
+   <% if (!items.length) { %><tr><td colspan="6">Chưa có đơn hàng phù hợp.</td></tr><% } %>
+  </tbody>
+ </table></div>
+</div>
+<%- include('pager') %>
+<%- include('layout-end') %>

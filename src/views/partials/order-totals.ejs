@@ -1,0 +1,5 @@
+<dl class="order-totals">
+ <div><dt>Tạm tính</dt><dd><%= formatMoney(subtotal) %></dd></div>
+ <div><dt>Phí giao hàng</dt><dd><%= shipping ? formatMoney(shipping) : 'Miễn phí' %></dd></div>
+ <div class="order-grand-total"><dt>Tổng thanh toán</dt><dd><%= formatMoney(total) %></dd></div>
+</dl>

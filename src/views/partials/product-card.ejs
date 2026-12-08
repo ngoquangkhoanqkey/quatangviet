@@ -7,6 +7,10 @@
   <% if (item.brand_name) { %><a class="card-brand" href="/thuong-hieu/<%= item.brand_slug %>"><%= item.brand_name %></a><% } %>
   <h3><a href="/san-pham/<%= item.slug %>"><%= item.name %></a></h3>
   <%- include('price',{item}) %>
-  <a class="product-action" href="/san-pham/<%= item.slug %>" aria-label="Xem chi tiết <%= item.name %>">Xem chi tiết <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  <% if (cartCsrf && item.actual_price != null) { %>
+   <%- include('add-to-cart',{item,detailed:false}) %>
+  <% } else { %>
+   <a class="product-action" href="/san-pham/<%= item.slug %>" aria-label="Xem chi tiết <%= item.name %>">Xem chi tiết <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  <% } %>
  </div>
 </article>

@@ -1,7 +1,7 @@
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid var(--line) }
 .utility { background: var(--forest); color: #fff4df; font-size: .79rem }
 .utility-inner { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
-.header-inner { min-height: 74px; display: grid; grid-template-columns: auto minmax(0,1fr) minmax(150px,230px); gap: 1.3rem; align-items: center; position: relative }
+.header-inner { min-height: 74px; display: grid; grid-template-columns: auto minmax(0,1fr) minmax(130px,230px) 44px; gap: 1.1rem; align-items: center; position: relative }
 .wordmark { font: 500 clamp(1.4rem,3vw,2.15rem)/1 var(--display); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .42rem; white-space: nowrap }
 .wordmark i { color: var(--bronze); font-size: 1.03em; line-height: 1 }
 .wordmark img { width: auto; max-width: 148px; max-height: 43px; object-fit: contain }
@@ -19,3 +19,6 @@
 .header-search { display: flex; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; min-width: 0 }
 .header-search input { min-width: 0; flex: 1; padding-left: .7rem; border: 0; background: transparent; font-size: .88rem }
 .menu-toggle,.mobile-search { display: none }
+.header-cart { position: relative; font-size: 1.3rem }
+.header-cart:hover,.header-cart[aria-current] { background: var(--sand) }
+.header-cart span { position: absolute; top: 0; right: 0; min-width: 1.15rem; padding-inline: .18rem; border-radius: 1rem; background: var(--moss); color: white; text-align: center; font-size: .65rem; line-height: 1.15rem }

@@ -18,6 +18,9 @@
    <button class="icon-button" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></button>
   </form>
   <a class="mobile-search icon-button" href="/tim-kiem" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></a>
+  <a class="header-cart icon-button" href="/gio-hang" aria-label="Giỏ hàng<%= cartCount ? ' (' + cartCount + ' sản phẩm)' : '' %>" <%- path === '/gio-hang' ? 'aria-current="page"' : '' %>>
+   <i class="bi bi-bag" aria-hidden="true"></i><% if (cartCount) { %><span aria-hidden="true"><%= cartCount > 99 ? '99+' : cartCount %></span><% } %>
+  </a>
  </div>
 </header>
 <main id="main-content">

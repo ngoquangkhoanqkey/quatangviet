@@ -86,6 +86,40 @@ CREATE TABLE IF NOT EXISTS product_images (
   INDEX idx_image_order (product_id, sort_order, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code CHAR(19) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  checkout_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  session_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  full_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(32) NOT NULL,
+  email VARCHAR(254) NOT NULL DEFAULT '',
+  shipping_address VARCHAR(350) NOT NULL,
+  customer_note VARCHAR(1000) NOT NULL DEFAULT '',
+  subtotal DECIMAL(15,0) UNSIGNED NOT NULL,
+  shipping_fee INT UNSIGNED NOT NULL,
+  total DECIMAL(15,0) UNSIGNED NOT NULL,
+  payment_method ENUM('cod') NOT NULL DEFAULT 'cod',
+  payment_status ENUM('unpaid','paid') NOT NULL DEFAULT 'unpaid',
+  status ENUM('pending','confirmed','shipping','completed','cancelled') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_orders_status (status,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED,
+  product_name VARCHAR(180) NOT NULL,
+  sku VARCHAR(48) NOT NULL,
+  unit_price INT UNSIGNED NOT NULL,
+  quantity SMALLINT UNSIGNED NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
+  INDEX idx_order_items_order (order_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS post_categories (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,

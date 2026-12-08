@@ -26,7 +26,7 @@ const failures=[];
 const links=new Set();
 const stamp=path=>origin+path;
 let browser,adminId;
-let productId;
+let productId,orderCode;
 const sizes=[[1920,1080],[1440,900],[1280,800],[1024,768],[768,1024],[390,844],[360,800]];
 const paths=['/','/san-pham','/danh-muc/qua-tang','/san-pham/hop-qua-an-nhien','/bai-viet',
   '/bai-viet/chon-qua-theo-nguoi-nhan','/tim-kiem?q=tra','/gioi-thieu','/lien-he'];
@@ -55,7 +55,9 @@ async function layout(page,width) {
   assert.ok(measure.document<=width,'horizontal overflow '+JSON.stringify(measure));
   assert.deepEqual(measure.broken,[],'broken image');
   assert.equal(measure.headings,1,'one main heading');
-  for(const link of measure.links) if(!link.startsWith('/admin')) links.add(link);
+  for(const link of measure.links) {
+    if(!link.startsWith('/admin') && link!=='/thanh-toan' && !link.startsWith('/dat-hang/')) links.add(link);
+  }
 }
 async function viewport([width,height]) {
   const label=width+'x'+height;
@@ -143,9 +145,39 @@ try {
   assert.match(await page.title(),/Tổng quan/);
   await page.screenshot({path:join(output,'final-admin.png'),fullPage:true});
   for(const path of ['/admin/products','/admin/categories','/admin/brands','/admin/posts','/admin/post-categories',
-    '/admin/banners','/admin/collections','/admin/videos','/admin/media','/admin/settings','/admin/contacts','/admin/users']) {
+    '/admin/banners','/admin/collections','/admin/videos','/admin/media','/admin/settings','/admin/contacts','/admin/users','/admin/orders']) {
     await open(page,path);
     await layout(page,1440);
+  }
+  const shopper=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'vi-VN'});
+  try {
+    const shop=await shopper.newPage();
+    watch(shop,'Checkout');
+    await open(shop,'/san-pham/hop-qua-an-nhien');
+    await shop.getByLabel('Số lượng',{exact:true}).fill('2');
+    await shop.locator('.product-summary').getByRole('button',{name:'Thêm vào giỏ'}).click();
+    await shop.waitForURL('**/gio-hang?state=added');
+    await layout(shop,390);
+    await shop.getByRole('link',{name:'Tiến hành thanh toán'}).click();
+    await shop.waitForURL('**/thanh-toan');
+    await layout(shop,390);
+    await shop.getByLabel('Họ và tên').fill('Khách '+prefix);
+    await shop.getByLabel('Điện thoại').fill('0901234567');
+    await shop.getByLabel('Địa chỉ giao hàng').fill('123 Đường thử nghiệm, Thành phố Hồ Chí Minh');
+    await shop.getByRole('button',{name:'Xác nhận đặt hàng'}).click();
+    await shop.waitForURL('**/dat-hang/GV-*');
+    orderCode=new URL(shop.url()).pathname.split('/').at(-1);
+    await layout(shop,390);
+    await shop.getByRole('heading',{name:'Đã đặt hàng'}).waitFor();
+    await open(page,'/admin/orders?q='+orderCode);
+    await page.getByRole('link',{name:orderCode,exact:true}).click();
+    await page.waitForURL('**/admin/orders/*');
+    await page.getByRole('heading',{name:'Sản phẩm đã đặt'}).waitFor();
+    await page.getByRole('link',{name:'Hộp quà An Nhiên',exact:true}).waitFor();
+    await layout(page,1440);
+    console.log('PASS mobile cart, COD checkout and desktop Admin order detail');
+  } finally {
+    await shopper.close();
   }
   await open(page,'/admin/products/new');
   await page.getByLabel('Tên sản phẩm').fill('Kiểm thử '+prefix);
@@ -193,6 +225,7 @@ try {
   await browser?.close();
   await new Promise(resolve=>server.close(resolve));
   try {
+    if (orderCode) await pool.execute('DELETE FROM orders WHERE code=?',[orderCode]);
     if (productId) await pool.execute('DELETE FROM products WHERE id=?',[productId]);
     await pool.execute('DELETE FROM products WHERE sku=?',[prefix]);
     for(const path of mediaStorage.assets.keys()) await pool.execute('DELETE FROM media WHERE path=?',[path]);

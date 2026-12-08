@@ -61,6 +61,7 @@ export function readConfig(env = process.env) {
   if (production && appUrl.protocol !== 'https:') throw new Error('APP_URL phải dùng HTTPS trong production.');
   return {
     host, port, origin: appUrl.origin, production, sessionSecret,
+    checkoutShippingFee: integer(env.CHECKOUT_SHIPPING_FEE_VND, 0, 0, 4294967295, 'CHECKOUT_SHIPPING_FEE_VND'),
     trustProxy: integer(env.TRUST_PROXY, 0, 0, 10, 'TRUST_PROXY'),
     legacyUploadDir:resolve(env.LEGACY_UPLOAD_DIR || 'storage/uploads'),
     cloudinary:{

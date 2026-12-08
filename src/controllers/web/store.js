@@ -5,6 +5,7 @@ import { validateContact } from '../../validators/contact.js';
 import { formToken } from '../../middlewares/security.js';
 
 const pageSize = 12;
+const cartFormPage = /^\/(?:$|(?:san-pham|danh-muc|thuong-hieu)(?:\/|$)|(?:tim-kiem|gio-hang|thanh-toan)\/?$)/;
 export const policies = {
   'chinh-sach-bao-mat': ['privacy','Chính sách bảo mật'],
   'chinh-sach-doi-tra': ['returns','Chính sách đổi trả'],
@@ -33,6 +34,8 @@ export function storeController(model, config) {
   async function common(req, res, next) {
     const [site, categories, brands] = await Promise.all([model.settings(),model.categories(),model.brands()]);
     Object.assign(res.locals, { site, categories, brands, search: '' });
+    res.set('Cache-Control','private, no-store');
+    if (cartFormPage.test(req.path) && !res.locals.path.startsWith('/admin/')) res.locals.cartCsrf = formToken(req);
     next();
   }
 

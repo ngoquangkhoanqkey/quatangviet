@@ -1,5 +1,17 @@
 # Báo cáo kiểm thử Givana
 
+## Giỏ hàng và thanh toán COD
+
+| Phép thử | Kết quả |
+| --- | --- |
+| Cập nhật schema TiDB | Đạt trên `givana` và `givana_test`. Lệnh thêm `orders` và `order_items` vào schema hiện có. |
+| `npm test` | 9 đạt, 0 lỗi. |
+| `npm run test:integration` | 11 đạt, 0 lỗi theo TAP. Xác minh giỏ hàng, phí giao hàng khác 0, giá đổi trước khi đặt, gửi đồng thời chỉ tạo một đơn, xác nhận riêng theo phiên và quyền Admin. |
+| Playwright trên Edge | Đạt storefront ở 7 viewport và 57 liên kết. Từ viewport 390×844, khách đặt COD và nhận mã đơn. Admin desktop mở đơn và thấy sản phẩm, số lượng và giá. |
+| HTTP cục bộ với `givana` | Đạt trên cổng 3000. Kiểm tra thêm và xóa giỏ, mở checkout, đăng nhập Admin và mở danh sách đơn, sản phẩm. Đơn kiểm thử được tạo trong `givana_test`. |
+
+Kiểm thử TiDB xác nhận trạng thái đã thu tiền khi hoàn tất đơn COD. Sau khi xóa sản phẩm, đơn vẫn giữ tên, SKU, giá và số lượng tại thời điểm mua. Lượt Playwright mặc định thiếu Chromium trong cache. Lượt chạy lại dùng Edge có sẵn. Một số lượt gặp DNS và timeout kết nối TiDB. Lượt Playwright cuối thoát thành công, và lần kiểm tra tiếp theo của `/health` và `/gio-hang` trên cổng 3000 đều trả HTTP 200.
+
 ## Lượt chuyển sang TiDB Cloud Starter và Cloudinary
 
 Ngày 08/12/2026. Kết nối thực đến TiDB `8.0.11-TiDB-v8.5.3-serverless` dùng TLS 1.3 xác thực certificate và hostname. Schema `givana` có 14 bảng. Seed xác nhận 8 danh mục, 5 thương hiệu, 40 sản phẩm, 6 bài và 3 banner. Test nghiệp vụ chạy trên `givana_test`.

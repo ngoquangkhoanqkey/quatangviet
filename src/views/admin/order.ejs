@@ -1,0 +1,47 @@
+<%- include('layout-start') %>
+<div class="row g-3">
+ <div class="col-lg-8">
+  <div class="card"><div class="card-header"><h2 class="h5 mb-0">Sản phẩm đã đặt</h2></div>
+   <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th scope="col">Sản phẩm</th><th scope="col">SKU</th><th scope="col">Đơn giá</th>
+     <th scope="col">Số lượng</th><th scope="col">Thành tiền</th></tr></thead>
+    <tbody><% for (const item of items) { %>
+     <tr><td>
+      <% if (item.product_id) { %><a href="/admin/products/<%= item.product_id %>/edit"><%= item.product_name %></a>
+      <% } else { %><%= item.product_name %><% } %></td>
+      <td><%= item.sku %></td><td class="text-nowrap"><%= formatMoney(item.unit_price) %></td>
+      <td><%= item.quantity %></td><td class="text-nowrap"><%= formatMoney(item.line_total) %></td></tr>
+    <% } %></tbody>
+   </table></div>
+   <div class="card-body">
+    <dl class="row mb-0"><dt class="col-7">Tạm tính</dt><dd class="col-5 text-end"><%= formatMoney(order.subtotal) %></dd>
+     <dt class="col-7">Phí giao hàng</dt><dd class="col-5 text-end"><%= formatMoney(order.shipping_fee) %></dd>
+     <dt class="col-7">Tổng thanh toán</dt><dd class="col-5 text-end fw-bold"><%= formatMoney(order.total) %></dd></dl>
+   </div>
+  </div>
+ </div>
+ <div class="col-lg-4">
+  <div class="card"><div class="card-header"><h2 class="h5 mb-0">Giao hàng</h2></div>
+   <div class="card-body text-break"><dl>
+    <dt>Người nhận</dt><dd><%= order.full_name %></dd>
+    <dt>Điện thoại</dt><dd><%= order.phone %></dd>
+    <% if (order.email) { %><dt>Email</dt><dd><%= order.email %></dd><% } %>
+    <dt>Địa chỉ</dt><dd><%= order.shipping_address %></dd>
+    <% if (order.customer_note) { %><dt>Ghi chú</dt><dd class="mb-0"><%= order.customer_note %></dd><% } %>
+   </dl></div>
+  </div>
+  <div class="card"><div class="card-header"><h2 class="h5 mb-0">Trạng thái và thanh toán</h2></div>
+   <div class="card-body">
+    <p><strong><%= statuses[order.status] %></strong> · <%= formatDate(order.created_at) %></p>
+    <p>COD · <%= order.payment_status === 'paid' ? 'Đã thu tiền' : 'Chưa thu tiền' %></p>
+    <% const buttons = {confirmed:'Xác nhận đơn',shipping:'Chuyển sang đang giao',completed:'Xác nhận đã thu tiền và hoàn tất',cancelled:'Hủy đơn'}; %>
+    <% if (actions.length) { %><form action="/admin/orders/<%= order.id %>/status" method="post" class="d-flex flex-wrap gap-2">
+     <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="from" value="<%= order.status %>">
+     <% for (const action of actions) { %><button class="btn <%= action === 'cancelled' ? 'btn-outline-danger' : 'btn-givana' %>" name="status" value="<%= action %>"><%= buttons[action] %></button><% } %>
+    </form><% } %>
+   </div>
+  </div>
+ </div>
+</div>
+<a class="btn btn-outline-secondary mb-3" href="/admin/orders">Về danh sách đơn hàng</a>
+<%- include('layout-end') %>

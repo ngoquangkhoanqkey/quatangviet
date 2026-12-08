@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <section class="checkout-panel order-confirmation">
+  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+  <h1><%= title %></h1>
+  <p>Mã đơn hàng <strong><%= order.code %></strong></p>
+  <p><%= order.status === 'cancelled' ? 'Đơn hàng đã hủy.' : order.payment_status === 'paid' ? 'Đơn hàng đã được thanh toán.' : 'Bạn sẽ thanh toán khi nhận hàng (COD).' %></p>
+  <%- include('../partials/order-totals',{ subtotal:order.subtotal,shipping:order.shipping_fee,total:order.total }) %>
+  <a class="button button-primary" href="/san-pham">Tiếp tục mua sắm</a>
+ </section>
+</div>
+<%- include('../partials/footer') %>

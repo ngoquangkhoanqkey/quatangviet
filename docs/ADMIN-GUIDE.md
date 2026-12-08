@@ -12,4 +12,10 @@ Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admi
 8. Trong Liên hệ, tìm theo họ tên, email hoặc điện thoại. Mở yêu cầu, chuyển trạng thái Đang xử lý hoặc Đã xử lý.
 9. Quản trị viên có thể thêm biên tập viên, khóa tài khoản và đặt mật khẩu mới. Đổi mật khẩu yêu cầu đăng nhập lại. Hệ thống giữ ít nhất một admin đang hoạt động.
 
-Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập hồ sơ liên hệ, cấu hình và tài khoản.
+Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập đơn hàng, hồ sơ liên hệ, cấu hình và tài khoản.
+
+## Xử lý đơn COD
+
+1. Mở **Đơn hàng** và tìm theo mã đơn, tên khách hoặc điện thoại. Có thể lọc theo trạng thái.
+2. Mở mã đơn để xem địa chỉ giao hàng, sản phẩm, mã SKU, số lượng, đơn giá và tổng tiền lúc đặt.
+3. Chọn **Xác nhận đơn** rồi **Chuyển sang đang giao** khi bàn giao đơn. Chọn **Xác nhận đã thu tiền và hoàn tất** sau khi nhận tiền COD. Có thể hủy đơn trước khi hoàn tất.

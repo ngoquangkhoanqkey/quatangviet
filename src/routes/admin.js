@@ -5,7 +5,7 @@ import { csrf } from '../middlewares/security.js';
 import { maxImageSize, uploadLimit } from '../services/uploads.js';
 import { rowId } from '../utils/http.js';
 
-export function adminRoutes(admin,web) {
+export function adminRoutes(admin,web,orders) {
   const routes = Router();
   const loginLimit = rateLimit({windowMs:15*60*1000,limit:15,skipSuccessfulRequests:true,
     standardHeaders:'draft-8',legacyHeaders:false,message:'Quá nhiều lần đăng nhập. Vui lòng thử lại sau.'});
@@ -28,6 +28,9 @@ export function adminRoutes(admin,web) {
   routes.get('/contacts',admin.adminOnly,admin.contacts);
   routes.get('/contacts/:id',admin.adminOnly,admin.contact);
   routes.post('/contacts/:id',admin.adminOnly,csrf,admin.contactSave);
+  routes.get('/orders',admin.adminOnly,orders.listing);
+  routes.get('/orders/:id',admin.adminOnly,orders.detail);
+  routes.post('/orders/:id/status',admin.adminOnly,csrf,orders.update);
   routes.get('/products/:id/preview',web.common,(req,res)=>{
     rowId(req.params.id);
     return web.showProduct(req,res,true);

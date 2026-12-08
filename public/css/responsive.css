@@ -1,11 +1,11 @@
 @media (max-width: 1050px) {
- .header-inner { gap: .75rem; grid-template-columns: auto minmax(0,1fr) 175px }
+ .header-inner { gap: .75rem; grid-template-columns: auto minmax(0,1fr) 150px 44px }
  .site-nav { gap: .95rem }
  .catalog-filter { grid-template-columns: repeat(3,minmax(0,1fr)) }
 }
 @media (max-width: 860px) {
  .shell { width: calc(100% - 2rem) }
- .header-inner { min-height: 61px; grid-template-columns: 44px minmax(0,1fr) 44px }
+ .header-inner { min-height: 61px; gap: .25rem; grid-template-columns: 44px minmax(0,1fr) 44px 44px }
  .header-inner .wordmark { justify-self: center }
  .site-nav { position: absolute; inset: 100% 0 auto; display: none; justify-self: stretch; max-height: 78vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--line); padding: .7rem; border-radius: 0 0 var(--radius) var(--radius) }
  .site-nav[data-open=true] { display: grid; gap: .2rem }
