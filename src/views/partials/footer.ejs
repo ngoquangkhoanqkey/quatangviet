@@ -1,7 +1,7 @@
 </main>
 <footer class="site-footer">
  <div class="shell footer-grid">
-  <div><a class="wordmark" href="/"><i class="bi bi-flower1" aria-hidden="true"></i><span><%= site.site_name || 'Givana' %></span></a>
+  <div><a class="wordmark" href="/"><i class="bi bi-flower1" aria-hidden="true"></i><span><%= siteName %></span></a>
    <% if (site.footer) { %><p><%= site.footer %></p><% } %>
   </div>
   <div><h2>Khám phá</h2>
@@ -19,7 +19,7 @@
    <% if (site.instagram && webHref(site.instagram)) { %><a href="<%= site.instagram %>">Instagram</a><% } %>
   </div><% } %>
  </div>
- <div class="shell footer-bottom"><small>© <%= new Date().getFullYear() %> <%= site.site_name || 'Givana' %></small>
+ <div class="shell footer-bottom"><small>© <%= new Date().getFullYear() %> <%= siteName %></small>
   <% if (site.demo === '1') { %><small>Dữ liệu và hình ảnh minh họa.</small><% } %>
  </div>
 </footer>

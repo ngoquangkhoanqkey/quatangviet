@@ -6,7 +6,7 @@ a { color: inherit; text-decoration: none }
 button, input, select, textarea { font: inherit; color: inherit }
 button { cursor: pointer }
 :focus-visible { outline: 3px solid #ad6d2e; outline-offset: 4px }
-::selection { background: var(--gold); color: var(--forest) }
+::selection { background: var(--gold); color: var(--on-accent) }
 h1,h2,h3,p { margin: 0 }
 h1,h2,h3 { font-family: var(--display); line-height: 1.13; font-weight: 500; overflow-wrap: anywhere }
 h1 { font-size: clamp(2.25rem, 5vw, 4.65rem); letter-spacing: -.042em }
@@ -23,23 +23,23 @@ p + p { margin-top: .75em }
 .eyebrow { color: #765029; font: 700 .75rem/1.4 var(--sans); letter-spacing: .13em; text-transform: uppercase; margin-bottom: .6rem }
 .button, .icon-button { display: inline-flex; justify-content: center; align-items: center; gap: .65rem; border: 1px solid transparent; font-weight: 650 }
 .button { min-height: 46px; border-radius: .4rem; padding: .65rem 1.12rem; text-align: center }
-.button-primary { background: var(--moss); color: white }
-.button-primary:hover { background: var(--forest) }
-.button-gold { background: var(--gold); color: var(--forest) }
-.button-cream { background: var(--cream); color: var(--forest) }
-.button-outline { border-color: var(--moss); color: var(--moss) }
+.button-primary { background: var(--moss); color: var(--on-primary) }
+.button-primary:hover { background: var(--forest); color: var(--on-footer) }
+.button-gold { background: var(--gold); color: var(--on-accent) }
+.button-cream { background: var(--cream); color: var(--ink) }
+.button-outline { border-color: var(--brand-text); color: var(--brand-text) }
 .button-outline:hover { background: var(--sand) }
 .icon-button { min-width: 44px; min-height: 44px; background: transparent; border-radius: .35rem }
-.text-link { color: var(--moss); font-weight: 650; display: inline-flex; gap: .55rem; align-items: center; text-underline-offset: .3rem }
+.text-link { color: var(--brand-text); font-weight: 650; display: inline-flex; gap: .55rem; align-items: center; text-underline-offset: .3rem }
 .text-link:hover, .pills a:hover { text-decoration: underline }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: clamp(1.25rem,3vw,2.35rem) }
 .section-heading .text-link { white-space: nowrap }
 .pills { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.35rem }
-.pills a { border: 1px solid var(--line); border-radius: 99px; padding: .42rem .85rem; background: var(--paper); font-size: .9rem }
-.pills a[aria-current] { background: var(--moss); color: white; border-color: var(--moss) }
+.pills a { border: 1px solid var(--line); border-radius: 99px; padding: .42rem .85rem; background: var(--paper); color: var(--surface-text); font-size: .9rem }
+.pills a[aria-current] { background: var(--moss); color: var(--on-primary); border-color: var(--moss) }
 .field { display: grid; align-content: start; gap: .35rem; min-width: 0 }
 .field label { font-size: .9rem; font-weight: 650 }
-.field input,.field select,.field textarea { width: 100%; border: 1px solid #bdb7aa; border-radius: .35rem; min-height: 44px; padding: .6rem .72rem; background: var(--paper) }
+.field input,.field select,.field textarea { width: 100%; border: 1px solid #bdb7aa; border-radius: .35rem; min-height: 44px; padding: .6rem .72rem; background: var(--paper); color: var(--surface-text) }
 .field textarea { resize: vertical }
 .field input[aria-invalid],.field textarea[aria-invalid] { border-color: var(--danger) }
 .field-error { color: var(--danger); font-size: .87rem }
@@ -51,7 +51,7 @@ p + p { margin-top: .75em }
 .skip:focus { width: auto; height: auto; clip-path: none; z-index: 50; padding: .6rem; background: var(--paper) }
 .notice { background: #e4ecd9; border: 1px solid #a9b899; border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: 1rem }
 .notice-error { background: #faece6; color: #7b271a; border-color: #dfa396 }
-.empty { text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem,7vw,4.5rem); overflow-wrap: anywhere }
+.empty { text-align: center; background: var(--paper); color: var(--surface-text); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem,7vw,4.5rem); overflow-wrap: anywhere }
 .empty h2,.empty p,.empty .button { margin-top: .7rem }
 .error-page { margin-block: 4rem }
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; margin-top: 2rem }

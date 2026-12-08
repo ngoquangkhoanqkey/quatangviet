@@ -1,4 +1,4 @@
-<% if (sent) { %><p class="notice" role="status">Đã gửi yêu cầu. Givana sẽ liên hệ qua thông tin bạn cung cấp.</p><% } %>
+<% if (sent) { %><p class="notice" role="status">Đã gửi yêu cầu. <%= siteName %> sẽ liên hệ qua thông tin bạn cung cấp.</p><% } %>
 <% if (Object.keys(errors).length) { %><p class="notice notice-error" role="alert">Kiểm tra các thông tin được đánh dấu bên dưới.</p><% } %>
 <form action="/lien-he" method="post" class="contact-form">
  <input type="hidden" name="_csrf" value="<%= csrf %>">

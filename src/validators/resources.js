@@ -3,6 +3,7 @@ import { slugify, stringValue, safeImage, webHref, youtubeId, sqlDate } from '..
 import { cleanHtml, bodyPresent } from '../services/html.js';
 import { issuesByField } from './contact.js';
 import { validPassword } from '../services/password.js';
+import { isThemeColor, themeFields } from '../services/theme.js';
 
 const text = (name, label, max, required = false, type = 'text') => ({ name, label, max, required, type });
 const choice = (name, label, choices, fallback = Object.keys(choices)[0]) => ({ name, label, type: 'choice', choices, fallback });
@@ -67,14 +68,17 @@ export const settingFields = [
   text('zalo','Liên kết Zalo',250,false,'external'), text('email','Email',254,false,'email'),
   text('address','Địa chỉ',250), text('facebook','Facebook',250,false,'external'),
   text('instagram','Instagram',250,false,'external'), text('footer','Mô tả ở chân trang',350),
-  media('about_image','Ảnh giới thiệu'), text('about','Giới thiệu',60000,false,'rich'),
+  text('utility_text','Thông báo trên đầu trang',120),
+  text('about_title','Tiêu đề trang Giới thiệu',120),
+  media('about_image','Ảnh giới thiệu'), text('about','Nội dung trang Giới thiệu',60000,false,'rich'),
   text('benefits','Ưu điểm dịch vụ trên trang chủ',1200,false,'textarea'),
   text('privacy','Chính sách bảo mật',60000,false,'rich'),
   text('returns','Chính sách đổi trả',60000,false,'rich'),
   text('ordering','Hướng dẫn đặt hàng',60000,false,'rich'),
   checkbox('show_categories','Danh mục trang chủ'), checkbox('show_collections','Bộ sưu tập'),
   checkbox('show_videos','Video'), checkbox('show_posts','Bài viết trang chủ'), checkbox('show_brands','Thương hiệu'),
-  checkbox('show_consultation','Form tư vấn trên trang chủ'), checkbox('demo','Nhãn dữ liệu minh họa')
+  checkbox('show_consultation','Form tư vấn trên trang chủ'), checkbox('demo','Nhãn dữ liệu minh họa'),
+  ...themeFields
 ];
 
 function asDate(value) {
@@ -106,6 +110,8 @@ function buildField(field, creating) {
   if (required) schema = schema.min(1, `${label} là trường bắt buộc.`);
   if (max) schema = schema.max(max, `${label} tối đa ${max} ký tự.`);
   switch (type) {
+    case 'color': return schema.refine(value => !value || isThemeColor(value), `${label} cần ở dạng #RRGGBB.`)
+      .transform(value => value.toLowerCase());
     case 'media': return schema.refine(value => !value || safeImage(value), invalid);
     case 'url': return schema.refine(value => !value || webHref(value), invalid);
     case 'external': return schema.refine(value => !value || (/^https:\/\//.test(value) && webHref(value)), invalid);

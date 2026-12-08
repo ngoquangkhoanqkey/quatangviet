@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 <div class="shell section-inner">
- <div class="page-heading"><h1><%= title %></h1><p>Nhập thông tin để Givana giao hàng và thu tiền khi bạn nhận đơn.</p></div>
+ <div class="page-heading"><h1><%= title %></h1><p>Nhập thông tin để <%= siteName %> giao hàng và thu tiền khi bạn nhận đơn.</p></div>
  <% if (message || Object.keys(errors).length) { %><p class="notice notice-error" role="alert"><%= message || 'Vui lòng kiểm tra thông tin giao hàng.' %></p><% } %>
  <form action="/thanh-toan" method="post" class="checkout-layout">
   <input type="hidden" name="_csrf" value="<%= cartCsrf %>"><input type="hidden" name="checkout_key" value="<%= checkoutKey %>">

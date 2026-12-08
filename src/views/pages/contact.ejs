@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 <div class="shell section-inner">
- <div class="page-heading"><h1>Liên hệ Givana</h1></div>
+ <div class="page-heading"><h1><%= title %></h1></div>
  <section class="contact-layout">
   <div class="contact-intro"><h2>Tư vấn quà tặng</h2><p>Gửi thông tin về nhu cầu của bạn qua biểu mẫu.</p>
    <% if (site.hotline) { %><p><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>"><i class="bi bi-telephone" aria-hidden="true"></i> <%= site.hotline %></a></p><% } %>

@@ -5,12 +5,16 @@
  <div class="card-body"><div class="row g-3">
  <% for (const field of resource.fields) { const value=values[field.name]??field.fallback??''; const fieldId='field-'+field.name;
  const wide=['textarea','rich'].includes(field.type); %>
- <div class="<%= wide?'col-12':'col-md-6' %>">
+ <% if (field.name==='theme_primary') { %><div class="col-12 mt-4"><h2 class="h5 mb-0">Màu giao diện website</h2></div><% } %>
+ <div class="<%= wide?'col-12':field.type==='color'?'col-sm-6 col-lg-4':'col-md-6' %>">
   <% if(field.type==='checkbox'){ %>
    <div class="form-check pt-2"><input class="form-check-input" type="checkbox" id="<%= fieldId %>" name="<%= field.name %>" value="1" <%= Number(value)===1?'checked':'' %>><label class="form-check-label" for="<%= fieldId %>"><%= field.label %></label></div>
   <% } else { %>
    <label class="form-label" for="<%= fieldId %>"><%= field.label %><%= field.required?' *':'' %></label>
-   <% if(field.type==='choice'){ %><select class="form-select" id="<%= fieldId %>" name="<%= field.name %>">
+   <% if(field.type==='color'){ %>
+    <input class="form-control form-control-color" id="<%= fieldId %>" name="<%= field.name %>" type="color"
+     value="<%= /^#[0-9a-f]{6}$/i.test(value) ? value : field.fallback %>">
+   <% } else if(field.type==='choice'){ %><select class="form-select" id="<%= fieldId %>" name="<%= field.name %>">
     <% for (const [option,label] of Object.entries(field.choices)) { %><option value="<%= option %>" <%= value===option?'selected':'' %>><%= label %></option><% } %>
    </select>
    <% } else if(field.type==='relation' || field.type==='media'){ %><div class="input-group">

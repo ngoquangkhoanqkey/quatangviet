@@ -3,6 +3,7 @@ import { assetUrl, localHref, stringValue, sqlDate } from '../../utils/text.js';
 import { cleanHtml } from '../../services/html.js';
 import { validateContact } from '../../validators/contact.js';
 import { formToken } from '../../middlewares/security.js';
+import { themeStyles } from '../../services/theme.js';
 
 const pageSize = 12;
 const cartFormPage = /^\/(?:$|(?:san-pham|danh-muc|thuong-hieu)(?:\/|$)|(?:tim-kiem|gio-hang|thanh-toan)\/?$)/;
@@ -26,6 +27,8 @@ function schemaBreadcrumb(crumbs, origin) {
 }
 
 const sitemapPages = ['/', '/san-pham', '/bai-viet', '/gioi-thieu', '/lien-he'];
+const aboutIntro = ' giới thiệu những lựa chọn quà tặng và hương vị để sẻ chia.';
+
 function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;'}[c]));
 }
@@ -33,7 +36,8 @@ function escapeXml(value) {
 export function storeController(model, config) {
   async function common(req, res, next) {
     const [site, categories, brands] = await Promise.all([model.settings(),model.categories(),model.brands()]);
-    Object.assign(res.locals, { site, categories, brands, search: '' });
+    Object.assign(res.locals, { site, siteName:site.site_name || 'Givana', theme:themeStyles(site),
+      categories, brands, search:'' });
     res.set('Cache-Control','private, no-store');
     if (cartFormPage.test(req.path) && !res.locals.path.startsWith('/admin/')) res.locals.cartCsrf = formToken(req);
     next();
@@ -102,7 +106,7 @@ export function storeController(model, config) {
     const list = await model.postCategories();
     const cat = req.params.category ? list.find(c => c.slug === req.params.category) : null;
     if (req.params.category && !cat) throw notFound();
-    const title = cat?.name || 'Cẩm nang Givana';
+    const title = cat?.name || 'Cẩm nang ' + res.locals.siteName;
     const page = pageNumber(req.query.page);
     const items = await model.posts({ category:cat?.slug, limit:pageSize+1, offset:(page-1)*pageSize });
     res.render('pages/articles', { title, items:items.slice(0,pageSize), list, cat, page, hasNext:items.length>pageSize });
@@ -125,7 +129,7 @@ export function storeController(model, config) {
   }
 
   function contact(req, res, data = {}) {
-    res.render('pages/contact', { title:'Liên hệ Givana', csrf:formToken(req), sent:req.query.sent === '1',
+    res.render('pages/contact', { title:'Liên hệ ' + res.locals.siteName, csrf:formToken(req), sent:req.query.sent === '1',
       values:{ message:stringValue(req.query.san_pham).slice(0,174) ? 'Tôi muốn nhận tư vấn về ' + stringValue(req.query.san_pham).slice(0,174) + '.' : '' },
       errors:{}, ...data });
   }
@@ -142,9 +146,14 @@ export function storeController(model, config) {
     const about = req.path === '/gioi-thieu';
     const route = req.path.slice(1);
     if (!about && !Object.hasOwn(policies,route)) throw notFound();
-    const [key,title] = about ? ['about','Giới thiệu Givana'] : policies[route];
-    const site = res.locals.site;
-    const rich = cleanHtml(site[key] || '');
+    const { site, siteName } = res.locals;
+    const [key,title] = about ? ['about',site.about_title || 'Giới thiệu ' + siteName] : policies[route];
+    let rich = cleanHtml(site[key] || '');
+    if (about) {
+      // Use the current name in the original demo paragraph and preserve custom copy.
+      rich = rich.replace('<p>Givana' + aboutIntro + '</p>',
+        () => '<p>' + escapeXml(siteName) + aboutIntro + '</p>');
+    }
     res.render('pages/info', { title, rich, picture:about ? site.about_image : '', noindex:!rich });
   }
 

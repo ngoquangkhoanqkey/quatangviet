@@ -1,5 +1,5 @@
 .hero { margin-top: 1.3rem }
-.service-list { padding: 1.15rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.75rem; list-style: none; color: var(--moss); font-size: .9rem }
+.service-list { padding: 1.15rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.75rem; list-style: none; color: var(--brand-text); font-size: .9rem }
 .service-list li { display: flex; align-items: baseline; gap: .45rem }
 .givana-hero { border-radius: 1.1rem; background: var(--forest); color: white; overflow: hidden }
 .hero-slide { position: relative; isolation: isolate; min-height: clamp(400px,44vw,610px); display: flex; align-items: center; overflow: hidden }
@@ -14,12 +14,12 @@
 .hero-dots .swiper-pagination-bullet { background: #fff7e6; opacity: .62; width: 10px; height: 10px }
 .hero-dots .swiper-pagination-bullet-active { opacity: 1; background: var(--gold) }
 .category-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.65rem,2vw,1.6rem) }
-.category-card { display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; min-width: 0; background: var(--paper) }
+.category-card { display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; min-width: 0; background: var(--paper); color: var(--surface-text) }
 .category-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--sand) }
 .category-card div { display: flex; justify-content: space-between; align-items: center; padding: clamp(.65rem,2vw,1.1rem); gap: .4rem }
 .category-card:hover h3 { color: var(--bronze) }
 .collection-grid { display: grid; gap: 1rem }
-.collection { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; overflow: hidden; background: var(--moss); color: var(--cream); border-radius: var(--radius) }
+.collection { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; overflow: hidden; background: var(--moss); color: var(--collection-text); border-radius: var(--radius) }
 .collection img { width: 100%; height: 100%; max-height: 430px; min-height: 270px; object-fit: cover }
 .collection div { align-self: center; padding: clamp(1.3rem,5vw,4rem) }
 .collection h3 { font-size: clamp(1.55rem,3.5vw,2.6rem) }
@@ -29,7 +29,7 @@
 .consultation p,.contact-intro p { margin-top: .65rem; max-width: 42ch }
 .contact-intro { padding: 1.35rem; background: var(--sand); border-radius: var(--radius) }
 .brand-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .65rem }
-.brand-list a { border: 1px solid var(--line); background: var(--paper); border-radius: .6rem; text-align: center; min-height: 80px; display: grid; place-items: center; min-width: 0; padding: .8rem; font-family: var(--display) }
+.brand-list a { border: 1px solid var(--line); background: var(--paper); color: var(--surface-text); border-radius: .6rem; text-align: center; min-height: 80px; display: grid; place-items: center; min-width: 0; padding: .8rem; font-family: var(--display) }
 .brand-list img { height: 48px; width: auto; object-fit: contain }
 .video-frame { aspect-ratio: 16/10; overflow: hidden; background: var(--forest) }
 .video-frame iframe { border: 0; width: 100%; height: 100% }

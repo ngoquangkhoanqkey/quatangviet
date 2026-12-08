@@ -1,5 +1,10 @@
 # Báo cáo kiểm thử Givana
 
+## Cấu hình nhận diện website
+
+- 10 unit test và 11 kết quả integration đạt. TiDB thử nghiệm đã lưu tên, tiêu đề Giới thiệu, thông báo và màu giao diện. Kiểm thử xác minh tiêu đề dùng tên mới, giữ nội dung tự soạn, từ chối giá trị màu sai và hiển thị trang 404 đúng.
+- Playwright trên Edge kiểm tra màu mặc định, màu tùy chỉnh, nội dung và tên dài ở các chiều rộng desktop và mobile.
+
 ## Kiểm tra kết nối lưu trữ ảnh
 
 - `npm test` có 9 kết quả đạt. `npm run test:integration` có 11 kết quả đạt trên TiDB thật với Cloudinary mô phỏng, gồm tải ảnh và gắn ảnh vào sản phẩm, bài viết và banner.

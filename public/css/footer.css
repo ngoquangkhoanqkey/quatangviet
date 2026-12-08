@@ -1,11 +1,11 @@
-.site-footer { background: var(--forest); color: #f8f0dd; padding-top: clamp(2rem,5vw,4rem) }
-.site-footer .wordmark { color: white; margin-bottom: 1rem }
+.site-footer { background: var(--forest); color: var(--footer-text); padding-top: clamp(2rem,5vw,4rem) }
+.site-footer .wordmark { color: var(--on-footer); margin-bottom: 1rem; align-items: baseline; max-width: 100%; white-space: normal; overflow-wrap: anywhere }
 .site-footer .wordmark i { color: var(--gold) }
 .footer-grid { display: grid; grid-template-columns: minmax(0,1.65fr) repeat(3,minmax(0,1fr)); gap: 1.25rem }
-.footer-grid p { color: #ddd9ca; max-width: 33ch }
+.footer-grid p { color: var(--footer-muted); max-width: 33ch }
 .footer-grid h2 { font: 700 .92rem var(--sans); margin-bottom: .65rem }
-.footer-grid div>a:not(.wordmark) { display: block; padding-block: .13rem; color: #ede5d7; overflow-wrap: anywhere }
+.footer-grid div>a:not(.wordmark) { display: block; padding-block: .13rem; color: var(--footer-link); overflow-wrap: anywhere }
 .footer-grid div>a:hover { text-decoration: underline }
-.footer-bottom { display: flex; justify-content: space-between; gap: .6rem; border-top: 1px solid #ffffff38; margin-top: 2rem; padding-block: .9rem; color: #ddd9ca }
+.footer-bottom { display: flex; justify-content: space-between; gap: .6rem; border-top: 1px solid #ffffff38; margin-top: 2rem; padding-block: .9rem; color: var(--footer-muted) }
 .floating-contact { position: fixed; bottom: .8rem; right: .8rem; z-index: 9; display: grid; gap: .35rem }
-.floating-contact a { display: grid; place-items: center; min-width: 46px; height: 46px; padding-inline: .4rem; border: 1px solid #e1d8bf; border-radius: 100px; background: var(--forest); color: white; font-weight: 750 }
+.floating-contact a { display: grid; place-items: center; min-width: 46px; height: 46px; padding-inline: .4rem; border: 1px solid #e1d8bf; border-radius: 100px; background: var(--forest); color: var(--on-footer); font-weight: 750 }

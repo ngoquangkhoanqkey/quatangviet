@@ -6,9 +6,9 @@
 @media (max-width: 860px) {
  .shell { width: calc(100% - 2rem) }
  .header-inner { min-height: 61px; gap: .25rem; grid-template-columns: 44px minmax(0,1fr) 44px 44px }
- .header-inner .wordmark { justify-self: center }
+ .header-inner .wordmark { justify-self: center; max-width: 100% }
  .site-nav { position: absolute; inset: 100% 0 auto; display: none; justify-self: stretch; max-height: 78vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--line); padding: .7rem; border-radius: 0 0 var(--radius) var(--radius) }
- .site-nav[data-open=true] { display: grid; gap: .2rem }
+ .site-nav[data-open=true] { display: grid; gap: .2rem; color: var(--surface-text); --nav-active: var(--brand-on-surface) }
  .site-nav>a,.nav-dropdown summary { padding: .7rem .55rem }
  .dropdown-panel { position: static; max-height: none; overflow-y: visible; border: 0; box-shadow: none; padding: .5rem; border-top: 1px solid var(--line) }
  .dropdown-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }

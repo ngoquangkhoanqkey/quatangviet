@@ -1,16 +1,22 @@
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid var(--line) }
-.utility { background: var(--forest); color: #fff4df; font-size: .79rem }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); color: var(--header-ink); border-bottom: 1px solid var(--line) }
+.utility { background: var(--forest); color: var(--utility-text); font-size: .79rem }
 .utility-inner { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.utility-inner span { min-width: 0; overflow-wrap: anywhere }
+.utility-inner > a { flex-shrink: 0 }
 .header-inner { min-height: 74px; display: grid; grid-template-columns: auto minmax(0,1fr) minmax(130px,230px) 44px; gap: 1.1rem; align-items: center; position: relative }
 .wordmark { font: 500 clamp(1.4rem,3vw,2.15rem)/1 var(--display); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .42rem; white-space: nowrap }
+.header-inner .wordmark { min-width: 0; max-width: min(22vw,19rem) }
+.header-inner .wordmark span { overflow: hidden; text-overflow: ellipsis }
 .wordmark i { color: var(--bronze); font-size: 1.03em; line-height: 1 }
 .wordmark img { width: auto; max-width: 148px; max-height: 43px; object-fit: contain }
 .site-nav { justify-self: center; display: flex; align-items: center; gap: clamp(.8rem,2vw,1.7rem); white-space: nowrap; font-size: .92rem; font-weight: 650 }
-.site-nav a:hover,.site-nav a[aria-current] { color: #80572e }
+.site-nav a:hover,.site-nav a[aria-current] { color: var(--nav-active) }
 .nav-dropdown summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .42rem }
 .nav-dropdown summary::-webkit-details-marker { display: none }
 .nav-dropdown summary i { font-size: .7em }
 .dropdown-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: 68vh; overflow-y: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); padding: 1.2rem; box-shadow: 0 .7rem 1.8rem #202c1e22; white-space: normal }
+.dropdown-panel,.header-search { color: var(--surface-text) }
+.dropdown-panel a:hover { color: var(--brand-on-surface) }
 .dropdown-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem }
 .dropdown-grid ul { list-style: none; padding: 0; margin: .4rem 0 }
 .dropdown-grid li a { display: block; font-weight: 450; padding-block: .24rem }
@@ -21,4 +27,4 @@
 .menu-toggle,.mobile-search { display: none }
 .header-cart { position: relative; font-size: 1.3rem }
 .header-cart:hover,.header-cart[aria-current] { background: var(--sand) }
-.header-cart span { position: absolute; top: 0; right: 0; min-width: 1.15rem; padding-inline: .18rem; border-radius: 1rem; background: var(--moss); color: white; text-align: center; font-size: .65rem; line-height: 1.15rem }
+.header-cart span { position: absolute; top: 0; right: 0; min-width: 1.15rem; padding-inline: .18rem; border-radius: 1rem; background: var(--moss); color: var(--on-primary); text-align: center; font-size: .65rem; line-height: 1.15rem }

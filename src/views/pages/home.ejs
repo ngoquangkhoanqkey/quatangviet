@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 <%- include('../partials/banner-slider',{hero:banners.filter(item=>item.position==='hero')}) %>
-<% if (benefits.length) { %><ul class="shell service-list" aria-label="Dịch vụ Givana">
+<% if (benefits.length) { %><ul class="shell service-list" aria-label="Dịch vụ <%= siteName %>">
  <% for (const benefit of benefits) { %><li><i class="bi bi-check2-circle" aria-hidden="true"></i><%= benefit %></li><% } %>
 </ul><% } %>
 <% if (site.show_categories !== '0' && highlighted.length) { %>
@@ -10,7 +10,7 @@
 </section>
 <% } %>
 <% if (featured.length) { %><section class="band"><div class="section shell">
- <%- include('../partials/section-heading',{eyebrow:'Givana tuyển chọn',heading:'Những món quà nổi bật',href:'/san-pham',action:'Xem catalogue'}) %>
+ <%- include('../partials/section-heading',{eyebrow:siteName+' tuyển chọn',heading:'Những món quà nổi bật',href:'/san-pham',action:'Xem catalogue'}) %>
  <div class="product-grid"><% for (const item of featured.slice(0,4)) { %><%- include('../partials/product-card',{item}) %><% } %></div>
 </div></section><% } %>
 <% if (site.show_collections !== '0' && collections.length) { %><section class="section shell">
@@ -48,7 +48,7 @@
  <div class="article-grid"><% for (const item of posts) { %><%- include('../partials/article-card',{item}) %><% } %></div>
 </section><% } %>
 <% if (site.show_consultation !== '0') { %><section class="band"><div class="section shell consultation">
- <div><p class="eyebrow">Liên hệ</p><h2>Cùng chọn món quà phù hợp</h2><p>Chia sẻ về dịp tặng, người nhận và ngân sách để Givana tư vấn.</p>
+ <div><p class="eyebrow">Liên hệ</p><h2>Cùng chọn món quà phù hợp</h2><p>Chia sẻ về dịp tặng, người nhận và ngân sách để <%= siteName %> tư vấn.</p>
  <% if (site.hotline) { %><a class="text-link" href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>"><i class="bi bi-telephone" aria-hidden="true"></i> <%= site.hotline %></a><% } %>
  </div>
  <%- include('../partials/contact-form') %>

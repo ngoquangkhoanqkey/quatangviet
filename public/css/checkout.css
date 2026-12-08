@@ -4,7 +4,7 @@
 .add-to-cart-detail .field { width: 5rem }
 .add-to-cart-detail .button { width: auto; min-height: 44px; padding-inline: 1rem; font-size: 1rem }
 .checkout-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(270px,1fr); align-items: start; gap: clamp(1rem,3vw,2rem) }
-.checkout-panel,.cart-line { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(.9rem,2.6vw,1.5rem) }
+.checkout-panel,.cart-line { background: var(--paper); color: var(--surface-text); --brand-text: var(--brand-on-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(.9rem,2.6vw,1.5rem) }
 .checkout-panel h2 { font-size: clamp(1.5rem,2vw,1.9rem) }
 .checkout-panel > .button { width: 100%; margin-top: .85rem }
 .checkout-panel > .text-link { margin-top: .65rem }
@@ -13,8 +13,8 @@
 .cart-line img { width: 76px; height: 76px; object-fit: cover; border-radius: .4rem; background: var(--sand) }
 .cart-line h2 { font-size: clamp(1.15rem,2vw,1.5rem) }
 .cart-line h2 a:hover { text-decoration: underline }
-.cart-muted { color: var(--muted); font-size: .9rem }
-.cart-line-total { grid-column: 3; grid-row: 1; justify-self: end; color: var(--moss) }
+.cart-muted { color: var(--surface-muted); font-size: .9rem }
+.cart-line-total { grid-column: 3; grid-row: 1; justify-self: end; color: var(--brand-text) }
 .cart-quantity { grid-column: 2; display: flex; flex-wrap: wrap; align-items: end; gap: .4rem }
 .cart-quantity .field { width: 4.8rem }
 .cart-quantity .button { min-height: 44px; padding: .5rem .65rem; font-size: .88rem }
@@ -27,10 +27,10 @@
 .checkout-items li span,.order-totals dt { overflow-wrap: anywhere }
 .checkout-items li strong,.order-totals dd { white-space: nowrap; margin: 0 }
 .order-totals { margin: .9rem 0 0 }
-.order-grand-total { border-top: 1px solid var(--line); margin-top: .4rem; color: var(--moss); font-weight: 750 }
+.order-grand-total { border-top: 1px solid var(--line); margin-top: .4rem; color: var(--brand-text); font-weight: 750 }
 .payment-summary { display: flex; gap: .55rem; align-items: center; padding: .7rem; margin-top: .7rem; background: var(--sand); border-radius: .4rem }
 .order-confirmation { max-width: 34rem; margin-inline: auto; text-align: center }
-.order-confirmation > i { color: var(--moss); font-size: 2.2rem }
+.order-confirmation > i { color: var(--brand-text); font-size: 2.2rem }
 .order-confirmation h1 { margin-bottom: .8rem }
 @media (max-width: 860px) {
  .checkout-layout { grid-template-columns: minmax(0,1fr) }

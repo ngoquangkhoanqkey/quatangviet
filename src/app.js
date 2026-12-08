@@ -62,7 +62,7 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
   app.use((req,res,next)=>{
     const path=req.path;
     if (['/','/lien-he'].includes(path)) res.set('Cache-Control','no-store');
-    Object.assign(res.locals,{origin:config.origin,path,site:{},categories:[],brands:[],search:'',
+    Object.assign(res.locals,{origin:config.origin,path,site:{},siteName:'Givana',theme:'',categories:[],brands:[],search:'',
       description:'',ogImage:'',noindex:false,structured:[],crumbs:[],cartCount:cartCount(req.session.cart),cartCsrf:'',
       assetUrl,formatDate,formatMoney,youtubeId,webHref});
     next();
@@ -80,11 +80,13 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
         ...(config.production ? [] : [error.message]));
     }
     const message = isMulter ? 'Chỉ nhận tối đa 6 ảnh mỗi lần, 5 MB mỗi ảnh.'
-      : status>=500 ? 'Givana đang gặp sự cố. Vui lòng thử lại sau.' : status===404
+      : status>=500 ? 'Website đang gặp sự cố. Vui lòng thử lại sau.' : status===404
         ? 'Không tìm thấy nội dung bạn yêu cầu.' : error.expose===false ? 'Yêu cầu không hợp lệ.' : error.message;
     res.set({'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
     if (req.headers.accept?.includes('application/json')) return res.status(status).json({error:message});
-    res.status(status).render(status===404?'errors/404':'errors/500',{ title:'Lỗi ' + status,status,message,noindex:true });
+    res.status(status).render(status===404?'errors/404':'errors/500',{
+      title:'Lỗi ' + status,status,message,noindex:true,siteName:res.locals.siteName || 'Givana'
+    });
   });
   return app;
 }

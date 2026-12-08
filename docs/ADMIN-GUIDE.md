@@ -8,11 +8,13 @@ Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admi
 4. Thêm danh mục bài viết rồi đăng bài. Nhập giờ xuất bản theo giờ Việt Nam. Nếu chọn Đã xuất bản và để trống giờ, hệ thống dùng thời điểm lưu.
 5. Tạo banner với ảnh desktop và mobile, vị trí hero hoặc banner phụ, thứ tự và đường dẫn. Tạo bộ sưu tập hoặc video từ URL YouTube hợp lệ.
 6. Dùng Thư viện ảnh hoặc nút Tải ảnh ngay trong form. Hỗ trợ JPG, PNG, WebP tối đa 5 MB, sáu ảnh mỗi lượt. Ảnh mới chuyển thành WebP và lưu tại Cloudinary. Gallery tối đa 12 ảnh mỗi sản phẩm. Phần biên tập Quill chấp nhận chèn ảnh từ trình tải lên và liên kết.
-7. Trong Cấu hình, dùng logo/favicon Givana đã duyệt, thông tin liên hệ, mạng xã hội, giới thiệu, chính sách và các công tắc phần trang chủ. Tắt nhãn minh họa sau khi thay dữ liệu demo bằng dữ liệu công ty.
+7. Trong **Cấu hình**, chỉnh tên website, logo, favicon, thông tin liên hệ, mạng xã hội, giới thiệu, chính sách và các phần trang chủ. Để trống **Tiêu đề trang Giới thiệu** nếu muốn dùng “Giới thiệu” kèm tên website. Dùng **Thông báo trên đầu trang** để nhập thông báo riêng và tắt **Nhãn dữ liệu minh họa** khi đã cập nhật nội dung công ty.
 8. Trong Liên hệ, tìm theo họ tên, email hoặc điện thoại. Mở yêu cầu, chuyển trạng thái Đang xử lý hoặc Đã xử lý.
 9. Quản trị viên có thể thêm biên tập viên, khóa tài khoản và đặt mật khẩu mới. Đổi mật khẩu yêu cầu đăng nhập lại. Hệ thống giữ ít nhất một admin đang hoạt động.
 
 Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập đơn hàng, hồ sơ liên hệ, cấu hình và tài khoản.
+
+Trong **Cấu hình → Màu giao diện website**, chọn màu chính, điểm nhấn, nền, thẻ, chữ, menu và chân trang. Màu được lưu cùng thông tin website trong TiDB và áp dụng khi tải lại trang.
 
 ## Xử lý đơn COD
 

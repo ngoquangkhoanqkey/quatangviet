@@ -1,4 +1,4 @@
 <% if (site.hotline || site.zalo) { %><aside class="floating-contact" aria-label="Hỗ trợ nhanh">
- <% if (site.hotline) { %><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>" aria-label="Gọi Givana"><i class="bi bi-telephone" aria-hidden="true"></i></a><% } %>
+ <% if (site.hotline) { %><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>" aria-label="Gọi <%= siteName %>"><i class="bi bi-telephone" aria-hidden="true"></i></a><% } %>
  <% if (site.zalo && webHref(site.zalo)) { %><a href="<%= site.zalo %>">Zalo</a><% } %>
 </aside><% } %>
