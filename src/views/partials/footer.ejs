@@ -1,0 +1,27 @@
+</main>
+<footer class="site-footer">
+ <div class="shell footer-grid">
+  <div><a class="wordmark" href="/"><i class="bi bi-flower1" aria-hidden="true"></i><span><%= site.site_name || 'Givana' %></span></a>
+   <% if (site.footer) { %><p><%= site.footer %></p><% } %>
+  </div>
+  <div><h2>Khám phá</h2>
+   <a href="/san-pham">Catalogue sản phẩm</a><a href="/bai-viet">Cẩm nang</a><a href="/gioi-thieu">Giới thiệu</a>
+  </div>
+  <div><h2>Hỗ trợ</h2><a href="/lien-he">Liên hệ tư vấn</a>
+   <% if (site.privacy) { %><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><% } %>
+   <% if (site.returns) { %><a href="/chinh-sach-doi-tra">Chính sách đổi trả</a><% } %>
+   <% if (site.ordering) { %><a href="/huong-dan-dat-hang">Hướng dẫn đặt hàng</a><% } %>
+   <% if (site.email) { %><a href="mailto:<%= site.email %>"><%= site.email %></a><% } %>
+  </div>
+  <% if (site.address || site.facebook || site.instagram) { %><div><h2>Thông tin</h2>
+   <% if (site.address) { %><p><%= site.address %></p><% } %>
+   <% if (site.facebook && webHref(site.facebook)) { %><a href="<%= site.facebook %>">Facebook</a><% } %>
+   <% if (site.instagram && webHref(site.instagram)) { %><a href="<%= site.instagram %>">Instagram</a><% } %>
+  </div><% } %>
+ </div>
+ <div class="shell footer-bottom"><small>© <%= new Date().getFullYear() %> <%= site.site_name || 'Givana' %></small>
+  <% if (site.demo === '1') { %><small>Dữ liệu và hình ảnh minh họa.</small><% } %>
+ </div>
+</footer>
+<%- include('floating-contact') %>
+</body></html>

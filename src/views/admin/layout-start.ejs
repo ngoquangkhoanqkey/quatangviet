@@ -1,0 +1,28 @@
+<%- include('head') %>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<div class="app-wrapper">
+ <nav class="app-header navbar navbar-expand bg-body"><div class="container-fluid">
+  <button type="button" class="btn btn-outline-secondary me-2" data-lte-toggle="sidebar" aria-controls="admin-sidebar" aria-label="Mở hoặc đóng menu quản trị"><i class="bi bi-list" aria-hidden="true"></i></button>
+  <a class="navbar-brand" href="/admin">Givana Admin</a>
+  <ul class="navbar-nav ms-auto align-items-center"><li class="nav-item d-none d-md-block"><a class="nav-link" href="/">Xem website</a></li>
+   <li class="nav-item"><form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <button class="btn btn-sm btn-outline-secondary">Đăng xuất</button></form></li></ul>
+ </div></nav>
+ <aside class="app-sidebar bg-givana shadow" id="admin-sidebar" data-bs-theme="dark">
+  <div class="sidebar-brand"><a href="/admin" class="brand-link"><i class="bi bi-flower1" aria-hidden="true"></i> <span class="brand-text">GIVANA</span></a></div>
+  <div class="sidebar-wrapper"><nav class="mt-2" aria-label="Quản trị">
+   <% const items = [['','Tổng quan','speedometer2'],['products','Sản phẩm','bag'],['categories','Danh mục','grid'],['brands','Thương hiệu','bookmark-star'],['posts','Bài viết','file-text'],['post-categories','Danh mục bài viết','folder'],['banners','Banner','images'],['collections','Bộ sưu tập','grid-3x3-gap'],['videos','Video','play-btn'],['media','Thư viện ảnh','image']];
+   if (admin.role==='admin') items.push(['contacts','Liên hệ','envelope'],['settings','Cấu hình','gear'],['users','Tài khoản','people']); %>
+   <ul class="nav sidebar-menu flex-column" role="list">
+   <% for (const [key,label,icon] of items) { const target='/admin'+(key?'/'+key:''); %><li class="nav-item">
+    <a href="<%= target %>" class="nav-link <%= path===target || (key && path.startsWith(target+'/'))?'active':'' %>">
+     <i class="nav-icon bi bi-<%= icon %>" aria-hidden="true"></i><p><%= label %></p></a>
+   </li><% } %></ul>
+  </nav></div>
+ </aside>
+ <main class="app-main">
+  <div class="app-content-header"><div class="container-fluid"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+   <h1 class="h3 mb-0"><%= title %></h1><nav aria-label="Đường dẫn quản trị"><ol class="breadcrumb m-0"><li class="breadcrumb-item"><a href="/admin">Quản trị</a></li><li class="breadcrumb-item active"><%= title %></li></ol></nav>
+  </div></div></div>
+  <div class="app-content"><div class="container-fluid">
+  <% if (flash) { %><div class="alert alert-<%= flash.type %>" role="status"><%= flash.text %></div><% } %>

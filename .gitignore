@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+# Project-local secrets and optional downloaded database CA bundle.
+.envrc
+certs/
+node_modules/
+.local/
+public/vendor/*
+!public/vendor/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+*.log
+playwright-report/
+test-results/
+backups/

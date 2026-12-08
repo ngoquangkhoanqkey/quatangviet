@@ -1,0 +1,5 @@
+<% if(pages>1||page>1){ %><nav class="my-3 d-flex flex-wrap gap-2 align-items-center justify-content-center" aria-label="Phân trang">
+ <% if(page>1){ %><a class="btn btn-outline-secondary btn-sm" href="<%= pageLink(Math.min(page-1,Math.max(pages,1))) %>">Trang trước</a><% } %>
+ <span>Trang <%= page %> / <%= Math.max(pages,1) %></span>
+ <% if(page<pages){ %><a class="btn btn-outline-secondary btn-sm" href="<%= pageLink(page+1) %>">Trang sau</a><% } %>
+</nav><% } %>

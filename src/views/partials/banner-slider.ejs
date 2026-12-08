@@ -1,0 +1,24 @@
+<% if (hero.length) { %>
+<section class="hero shell" aria-label="Bộ sưu tập nổi bật">
+ <div class="swiper givana-hero" data-hero>
+  <div class="swiper-wrapper">
+   <% for (const [index,slide] of hero.entries()) { %><div class="swiper-slide hero-slide">
+    <picture><% if (slide.image_mobile) { %><source media="(max-width: 600px)" srcset="<%= assetUrl(slide.image_mobile) %>"><% } %>
+     <img src="<%= assetUrl(slide.image_desktop) %>" alt="" width="1536" height="1024" <%= index === 0 ? 'fetchpriority=high' : 'loading=lazy' %>></picture>
+    <div class="hero-content">
+     <% const heading = index === 0 ? 'h1' : 'h2'; %>
+     <<%= heading %>><%= slide.title %></<%= heading %>>
+     <% if (slide.subtitle) { %><p><%= slide.subtitle %></p><% } %>
+     <% if (slide.link && webHref(slide.link)) { %><a class="button button-gold" href="<%= slide.link %>">Khám phá bộ sưu tập <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><% } %>
+    </div>
+   </div><% } %>
+  </div>
+  <% if (hero.length > 1) { %><div class="hero-controls">
+   <div class="hero-dots"></div>
+   <button class="icon-button" type="button" data-hero-prev aria-label="Slide trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+   <button class="icon-button" type="button" data-hero-next aria-label="Slide sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+   <button class="icon-button" type="button" data-hero-pause aria-label="Tạm dừng tự động chuyển"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+  </div><% } %>
+ </div>
+</section>
+<% } else { %><section class="shell page-heading"><h1><%= site.site_name || 'Givana' %></h1><% if (site.site_description) { %><p><%= site.site_description %></p><% } %></section><% } %>

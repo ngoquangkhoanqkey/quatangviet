@@ -1,0 +1,15 @@
+# Hướng dẫn quản trị
+
+Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admin:create`. Sidebar có các mục quản lý nội dung theo quyền.
+
+1. Tạo danh mục và thương hiệu trước khi thêm sản phẩm. Chọn danh mục cha nếu cần, bật hoạt động và dành vị trí trang chủ cho nhóm phù hợp.
+2. Thêm sản phẩm với tên, SKU và danh mục. Slug có thể tự tạo từ tên. Để trống giá nếu sản phẩm cần báo giá. Nhập giá giảm nhỏ hơn giá gốc khi có chương trình. Tải ảnh đại diện, thêm gallery và điều chỉnh thứ tự. Dùng Quill cho mô tả chi tiết.
+3. Lưu bản nháp và mở Xem trước để kiểm tra. Chuyển sang Đã xuất bản để hiển thị công khai, hoặc Đã ẩn khi tạm ngưng. Thay đổi có hiệu lực ngay.
+4. Thêm danh mục bài viết rồi đăng bài. Nhập giờ xuất bản theo giờ Việt Nam. Nếu chọn Đã xuất bản và để trống giờ, hệ thống dùng thời điểm lưu.
+5. Tạo banner với ảnh desktop và mobile, vị trí hero hoặc banner phụ, thứ tự và đường dẫn. Tạo bộ sưu tập hoặc video từ URL YouTube hợp lệ.
+6. Dùng Thư viện ảnh hoặc nút Tải ảnh ngay trong form. Hỗ trợ JPG, PNG, WebP tối đa 5 MB, sáu ảnh mỗi lượt. Ảnh mới chuyển thành WebP và lưu tại Cloudinary. Gallery tối đa 12 ảnh mỗi sản phẩm. Phần biên tập Quill chấp nhận chèn ảnh từ trình tải lên và liên kết.
+7. Trong Cấu hình, dùng logo/favicon Givana đã duyệt, thông tin liên hệ, mạng xã hội, giới thiệu, chính sách và các công tắc phần trang chủ. Tắt nhãn minh họa sau khi thay dữ liệu demo bằng dữ liệu công ty.
+8. Trong Liên hệ, tìm theo họ tên, email hoặc điện thoại. Mở yêu cầu, chuyển trạng thái Đang xử lý hoặc Đã xử lý.
+9. Quản trị viên có thể thêm biên tập viên, khóa tài khoản và đặt mật khẩu mới. Đổi mật khẩu yêu cầu đăng nhập lại. Hệ thống giữ ít nhất một admin đang hoạt động.
+
+Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập hồ sơ liên hệ, cấu hình và tài khoản.

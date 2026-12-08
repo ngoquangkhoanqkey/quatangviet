@@ -1,0 +1,2 @@
+<% const labels={draft:'Bản nháp',published:'Đã xuất bản',hidden:'Đã ẩn',active:'Hoạt động',inactive:'Đã tắt',locked:'Đã khóa',new:'Mới',processing:'Đang xử lý',resolved:'Đã xử lý'}; %>
+<span class="badge <%= ['published','active','resolved'].includes(value)?'text-bg-success':['hidden','locked','inactive'].includes(value)?'text-bg-secondary':'text-bg-warning' %>"><%= labels[value] || value %></span>

@@ -1,0 +1,17 @@
+.bg-givana { background:#273420 }
+.btn-givana { --bs-btn-bg:#36472e;--bs-btn-border-color:#36472e;--bs-btn-color:#fff;--bs-btn-hover-bg:#273420;--bs-btn-hover-color:#fff;--bs-btn-focus-shadow-rgb:130,95,56 }
+.app-sidebar .brand-link .bi { color:#d6ab68 }
+.login-page { min-height:100dvh;background:linear-gradient(140deg,#f9f3e2,#e3e9d9);display:grid;place-items:center;padding:1rem }
+.login-box { width:min(100%,410px);margin:0 }
+.login-brand,.back-to-site { display:block;text-align:center;margin:1rem 0;color:#32422c;text-decoration:none }
+.login-brand { font:2rem Georgia,serif;letter-spacing:.2em }
+.metric { color:#2f4325 }
+.metric i { font-size:1.4rem }
+.metric strong,.metric span { display:block }
+.metric strong { font-size:1.8rem }
+.admin-preview { object-fit:cover;border-radius:.3rem }
+.media-tile { object-fit:cover;aspect-ratio:3/2;height:auto }
+.admin-message { white-space:pre-wrap;overflow-wrap:anywhere }
+.ql-editor { min-height:9rem }
+.ql-container { font-size:1rem;background:white }
+:focus-visible { outline:2px solid #a67331;outline-offset:2px }

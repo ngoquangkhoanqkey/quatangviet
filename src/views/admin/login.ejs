@@ -1,0 +1,13 @@
+<%- include('head') %>
+<body class="login-page"><main class="login-box">
+ <a class="login-brand" href="/"><i class="bi bi-flower1" aria-hidden="true"></i> GIVANA</a>
+ <div class="card"><div class="card-body p-4">
+ <h1 class="h4 mb-3">Đăng nhập quản trị</h1>
+ <% if (errors.general) { %><div class="alert alert-danger" role="alert"><%= errors.general %></div><% } %>
+ <form action="/admin/login" method="post">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" type="email" name="email" value="<%= email %>" autocomplete="username" required maxlength="254"></div>
+  <div class="mb-3"><label class="form-label" for="password">Mật khẩu</label><input class="form-control" id="password" type="password" name="password" autocomplete="current-password" required maxlength="256"></div>
+  <button class="btn btn-givana w-100">Đăng nhập</button>
+ </form></div></div><a class="back-to-site" href="/">Về website</a>
+</main></body></html>

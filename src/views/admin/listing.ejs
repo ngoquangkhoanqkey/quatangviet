@@ -1,0 +1,20 @@
+<%- include('layout-start') %>
+<div class="card"><div class="card-header d-flex justify-content-between flex-wrap gap-2 align-items-start">
+ <%- include('filter') %><a class="btn btn-givana" href="/admin/<%= key %>/new">Thêm <%= resource.label.toLowerCase() %></a>
+</div><div class="card-body pb-0"><p><%= total %> mục</p></div>
+ <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th scope="col">Tên</th><th scope="col"><%= key==='products'?'SKU':key==='users'?'Email':'Thông tin' %></th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+  <tbody><% for (const item of items) { %>
+  <tr><td><a href="/admin/<%= key %>/<%= item.id %>/edit"><%= item[resource.titleField] %></a></td>
+   <td><%= item.sku || item.email || item.slug || item.position || '—' %></td>
+   <td><%- include('status',{value:item.status}) %></td>
+   <td><div class="d-flex align-items-center flex-wrap gap-1">
+    <a class="btn btn-sm btn-outline-secondary" href="/admin/<%= key %>/<%= item.id %>/edit">Sửa</a>
+    <% if(resource.preview){ %><a class="btn btn-sm btn-outline-secondary" href="/admin/<%= key %>/<%= item.id %>/preview">Xem trước</a><% } %>
+    <% if(key!=='users'){ %><form action="/admin/<%= key %>/<%= item.id %>/delete" method="post" data-confirm="Xóa mục này?">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline-danger">Xóa</button></form><% } %>
+   </div></td>
+  </tr><% } %>
+  <% if (!items.length) { %><tr><td colspan="4">Không tìm thấy mục phù hợp.</td></tr><% } %>
+  </tbody></table></div></div>
+<%- include('pager') %><%- include('layout-end') %>

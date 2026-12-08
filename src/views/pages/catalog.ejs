@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <%- include('../partials/breadcrumbs') %>
+ <div class="page-heading"><h1><%= title %></h1>
+ <% if (description) { %><p><%= description %></p><% } %></div>
+ <% if (children.length) { %><div class="pills" aria-label="Danh mục">
+ <% for (const child of children) { %><a href="/danh-muc/<%= child.slug %>"><%= child.name %></a><% } %>
+ </div><% } %>
+ <form class="catalog-filter" action="<%= path %>">
+  <div class="field filter-search"><label for="filter-q">Tên hoặc SKU</label><input type="search" name="q" id="filter-q" value="<%= query.q %>" maxlength="100"></div>
+  <% if (!brandPage) { %><div class="field"><label for="filter-brand">Thương hiệu</label><select name="brand" id="filter-brand">
+   <option value="">Tất cả</option><% for (const brand of brands) { %><option value="<%= brand.slug %>" <%= query.brand===brand.slug?'selected':'' %>><%= brand.name %></option><% } %>
+  </select></div><% } %>
+  <div class="field"><label for="filter-min">Giá từ (₫)</label><input type="number" min="0" max="4294967295" name="min" id="filter-min" value="<%= query.min %>"></div>
+  <div class="field"><label for="filter-max">Giá đến (₫)</label><input type="number" min="0" max="4294967295" name="max" id="filter-max" value="<%= query.max %>"></div>
+  <div class="field"><label for="filter-sort">Sắp xếp</label><select name="sort" id="filter-sort">
+  <% for (const [value,label] of Object.entries({standard:'Đề xuất',newest:'Mới nhất',priceAsc:'Giá tăng dần',priceDesc:'Giá giảm dần'})) { %>
+   <option value="<%= value %>" <%= query.sort===value?'selected':'' %>><%= label %></option>
+  <% } %>
+  </select></div>
+  <button class="button button-primary">Áp dụng</button>
+ </form>
+ <% if (!validRange) { %><p class="notice notice-error" role="alert">Khoảng giá chưa hợp lệ. Kết quả đang bỏ qua lọc theo giá.</p><% } %>
+ <div class="catalog-count"><p><%= total %> sản phẩm<% if (query.q) { %> cho “<%= query.q %>”<% } %></p><% if (query.q || query.brand || query.min!=='' || query.max!=='' || query.sort!=='standard') { %><a href="<%= path %>">Xóa lọc</a><% } %></div>
+ <% if (items.length) { %><div class="product-grid"><% for (const item of items) { %><%- include('../partials/product-card',{item}) %><% } %></div><% }
+ else { %><div class="empty"><i class="bi bi-search" aria-hidden="true"></i><h2>Không tìm thấy sản phẩm</h2><p>Thử từ khóa hoặc bộ lọc khác.</p><a class="button button-primary" href="/san-pham">Xem catalogue</a></div><% } %>
+ <% if (pages > 1 || page > 1) { %><nav class="pager" aria-label="Phân trang">
+  <% if (page > 1) { %><a href="<%= pageLink(Math.min(page-1,Math.max(1,pages))) %>">Trang trước</a><% } %>
+  <span>Trang <%= page %> / <%= Math.max(1,pages) %></span>
+  <% if (page < pages) { %><a href="<%= pageLink(page+1) %>">Trang sau</a><% } %>
+ </nav><% } %>
+</div>
+<%- include('../partials/footer') %>

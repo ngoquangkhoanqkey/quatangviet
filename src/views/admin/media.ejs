@@ -1,0 +1,19 @@
+<%- include('layout-start') %>
+<div class="card"><div class="card-body">
+ <form action="/admin/media/upload" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="form-label" for="images">Ảnh JPG, PNG, WebP</label>
+  <div class="input-group"><input class="form-control" id="images" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple required>
+  <button class="btn btn-givana">Tải ảnh lên</button></div><p class="form-text">Tối đa 6 ảnh, 5 MB mỗi ảnh. Ảnh được lưu dưới dạng WebP.</p>
+ </form>
+ <%- include('filter') %>
+</div></div>
+<div class="row g-3">
+ <% for(const item of items){ %><div class="col-6 col-md-4 col-xl-3"><article class="card h-100">
+  <img class="media-tile card-img-top" src="<%= assetUrl(item.path) %>" alt="" width="350" height="240" loading="lazy">
+  <div class="card-body"><p class="mb-1 text-break"><%= mediaLabel(item) %></p>
+   <a class="d-block" href="<%= assetUrl(item.path) %>">Mở ảnh</a></div>
+ </article></div><% } %>
+</div>
+<% if(!items.length){ %><p>Chưa có ảnh phù hợp.</p><% } %><%- include('pager') %>
+<%- include('layout-end') %>

@@ -1,0 +1,12 @@
+<article class="product-card">
+ <a class="product-shot" href="/san-pham/<%= item.slug %>">
+  <img loading="lazy" decoding="async" src="<%= assetUrl(item.thumbnail) %>" alt="<%= item.name %>" width="480" height="480">
+  <% if (item.sale_price != null && item.price > 0) { const discount=Math.floor((item.price-item.sale_price)/item.price*100); %><span class="sale-label"><%= discount ? '−' + discount + '%' : 'Giảm giá' %></span><% } %>
+ </a>
+ <div class="product-card-body">
+  <% if (item.brand_name) { %><a class="card-brand" href="/thuong-hieu/<%= item.brand_slug %>"><%= item.brand_name %></a><% } %>
+  <h3><a href="/san-pham/<%= item.slug %>"><%= item.name %></a></h3>
+  <%- include('price',{item}) %>
+  <a class="product-action" href="/san-pham/<%= item.slug %>" aria-label="Xem chi tiết <%= item.name %>">Xem chi tiết <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+ </div>
+</article>

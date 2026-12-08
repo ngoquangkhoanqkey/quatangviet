@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<article class="shell section-inner">
+ <div class="page-heading"><h1><%= title %></h1></div>
+ <% if (picture) { %><img class="article-cover" src="<%= assetUrl(picture) %>" alt="" width="900" height="480"><% } %>
+ <div class="rich page-rich">
+  <% if (rich) { %><%- rich %><% } else { %><p>Nội dung đang được cập nhật. Bạn có thể <a href="/lien-he">liên hệ Givana</a> để biết thêm thông tin.</p><% } %>
+ </div>
+</article>
+<%- include('../partials/footer') %>

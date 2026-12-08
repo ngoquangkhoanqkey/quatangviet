@@ -1,0 +1,8 @@
+<%- include('layout-start') %>
+<div class="card"><div class="card-header"><%- include('filter') %></div>
+ <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr>
+ <th scope="col">Họ tên</th><th scope="col">Email</th><th scope="col">Điện thoại</th><th scope="col">Ngày gửi</th><th scope="col">Trạng thái</th></tr></thead>
+ <tbody><% for (const item of items) { %><tr><td><a href="/admin/contacts/<%= item.id %>"><%= item.full_name %></a></td>
+ <td><%= item.email %></td><td><%= item.phone %></td><td><%= formatDate(item.created_at) %></td><td><%- include('status',{value:item.status}) %></td></tr><% } %>
+ <% if(!items.length){ %><tr><td colspan="5">Chưa có yêu cầu phù hợp.</td></tr><% } %></tbody></table></div></div>
+<%- include('pager') %><%- include('layout-end') %>

@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  --cream: #fbf8f0;
+  --paper: #fffdf8;
+  --sand: #f1ebdd;
+  --line: #ddd7c8;
+  --ink: #282c22;
+  --muted: #5e6456;
+  --moss: #36472e;
+  --forest: #202c1e;
+  --bronze: #986536;
+  --gold: #e9bf82;
+  --danger: #9e3428;
+  --radius: .85rem;
+  --display: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shell: 82.5rem;
+}

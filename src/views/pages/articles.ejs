@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <div class="page-heading"><h1><%= title %></h1></div>
+ <nav class="pills" aria-label="Danh mục bài viết"><a href="/bai-viet" <%- !cat?'aria-current="page"':'' %>>Tất cả</a>
+ <% for (const category of list) { %><a href="/danh-muc-bai-viet/<%= category.slug %>" <%- cat?.id===category.id?'aria-current="page"':'' %>><%= category.name %></a><% } %></nav>
+ <% if (items.length) { %><div class="article-grid"><% for (const item of items) { %><%- include('../partials/article-card',{item}) %><% } %></div>
+ <% } else { %><div class="empty"><p>Chưa có bài viết trong danh mục này.</p></div><% } %>
+ <% if (page>1 || hasNext) { %><nav class="pager" aria-label="Phân trang">
+ <% if(page>1){ %><a href="<%= path %>?page=<%= page-1 %>">Trang trước</a><% } %>
+ <span>Trang <%= page %></span><% if(hasNext){ %><a href="<%= path %>?page=<%= page+1 %>">Trang sau</a><% } %>
+ </nav><% } %>
+</div>
+<%- include('../partials/footer') %>

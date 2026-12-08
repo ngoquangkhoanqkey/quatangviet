@@ -1,0 +1,5 @@
+<div class="price">
+ <% if (item.price == null) { %><strong>Liên hệ</strong>
+ <% } else if (item.sale_price != null) { %><strong><%= formatMoney(item.sale_price) %></strong><del><%= formatMoney(item.price) %></del>
+ <% } else { %><strong><%= formatMoney(item.price) %></strong><% } %>
+</div>

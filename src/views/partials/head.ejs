@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title><%= title %> | <%= site.site_name || 'Givana' %></title>
+ <% const summary = description || site.site_description; const canonical = new URL(path, origin).href; %>
+ <% if (summary) { %><meta name="description" content="<%= summary %>"><meta property="og:description" content="<%= summary %>"><% } %>
+ <meta property="og:title" content="<%= title %>">
+ <meta property="og:url" content="<%= canonical %>">
+ <meta property="og:type" content="<%= path.startsWith('/bai-viet/') ? 'article' : 'website' %>">
+ <% if (ogImage) { %><meta property="og:image" content="<%= new URL(assetUrl(ogImage),origin).href %>"><% } %>
+ <% if (noindex) { %><meta name="robots" content="noindex,nofollow"><% } else { %><link rel="canonical" href="<%= canonical %>"><% } %>
+ <link rel="icon" href="<%= site.favicon ? assetUrl(site.favicon) : '/vendor/bootstrap-icons/flower1.svg' %>">
+ <% for (const data of structured) { if (!noindex) { %>
+ <script type="application/ld+json"><%- JSON.stringify(data).replace(/</g,'\\u003c') %></script>
+ <% }} %>
+ <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+ <link rel="stylesheet" href="/vendor/swiper.min.css">
+ <link rel="stylesheet" href="/css/variables.css">
+ <link rel="stylesheet" href="/css/base.css">
+ <link rel="stylesheet" href="/css/header.css">
+ <link rel="stylesheet" href="/css/home.css">
+ <link rel="stylesheet" href="/css/product.css">
+ <link rel="stylesheet" href="/css/footer.css">
+ <link rel="stylesheet" href="/css/responsive.css">
+ <% if (path === '/') { %><script src="/vendor/swiper.min.js" defer></script><% } %>
+ <script src="/js/store.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Chuyển đến nội dung</a>

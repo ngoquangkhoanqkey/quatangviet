@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <div class="page-heading"><h1>Liên hệ Givana</h1></div>
+ <section class="contact-layout">
+  <div class="contact-intro"><h2>Tư vấn quà tặng</h2><p>Gửi thông tin về nhu cầu của bạn qua biểu mẫu.</p>
+   <% if (site.hotline) { %><p><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>"><i class="bi bi-telephone" aria-hidden="true"></i> <%= site.hotline %></a></p><% } %>
+   <% if (site.email) { %><p><a href="mailto:<%= site.email %>"><i class="bi bi-envelope" aria-hidden="true"></i> <%= site.email %></a></p><% } %>
+   <% if (site.address) { %><p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= site.address %></p><% } %>
+   <% if (site.zalo && webHref(site.zalo)) { %><a href="<%= site.zalo %>">Nhắn qua Zalo</a><% } %>
+  </div>
+  <%- include('../partials/contact-form') %>
+ </section>
+</div>
+<%- include('../partials/footer') %>

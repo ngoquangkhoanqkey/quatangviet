@@ -1,0 +1,19 @@
+<%- include('layout-start') %>
+<div class="row g-3 mb-3">
+ <% for (const [name,label,icon,url] of [
+ ['products','Sản phẩm','bag','products'],['published','Sản phẩm đã xuất bản','eye','products?status=published'],
+ ['draft','Sản phẩm bản nháp','pencil-square','products?status=draft'],['categories','Danh mục','grid','categories'],
+ ['posts','Bài viết','file-text','posts'],['contacts','Liên hệ mới','envelope','contacts?status=new']
+ ]) { if (name==='contacts' && admin.role!=='admin') continue; %>
+ <div class="col-6 col-lg-4 col-xl-2"><a href="/admin/<%= url %>" class="card metric text-decoration-none h-100">
+ <div class="card-body"><i class="bi bi-<%= icon %>" aria-hidden="true"></i><strong><%= count[name] %></strong><span><%= label %></span></div></a></div>
+ <% } %>
+</div>
+<div class="card"><div class="card-header"><h2 class="card-title">Nội dung cập nhật gần đây</h2></div>
+ <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+ <thead><tr><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Ngày cập nhật</th></tr></thead>
+ <tbody><% for (const item of latest) { %><tr><td><a href="/admin/<%= item.resource %>/<%= item.id %>/edit"><%= item.title %></a></td><td><%- include('status',{value:item.status}) %></td><td><%= formatDate(item.updated_at) %></td></tr><% } %>
+ <% if (!latest.length) { %><tr><td colspan="3">Chưa có nội dung.</td></tr><% } %></tbody>
+ </table></div>
+</div>
+<%- include('layout-end') %>

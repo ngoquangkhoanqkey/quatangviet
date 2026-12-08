@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <%- include('../partials/breadcrumbs') %>
+ <% if (noindex) { %><p class="notice">Bản xem trước dành cho quản trị.</p><% } %>
+ <article class="article-detail">
+  <p class="eyebrow"><%= formatDate(item.published_at) %></p><h1><%= item.title %></h1>
+  <% if (item.excerpt) { %><p class="article-lede"><%= item.excerpt %></p><% } %>
+  <% if (item.thumbnail) { %><img class="article-cover" src="<%= assetUrl(item.thumbnail) %>" alt="" width="900" height="480"><% } %>
+  <div class="rich"><%- rich %></div>
+ </article>
+ <% if (related.length) { %><section class="related"><%- include('../partials/section-heading',{eyebrow:'',heading:'Bài viết liên quan',href:'/bai-viet',action:'Xem cẩm nang'}) %>
+ <div class="article-grid"><% for (const item of related) { %><%- include('../partials/article-card',{item}) %><% } %></div></section><% } %>
+</div>
+<%- include('../partials/footer') %>

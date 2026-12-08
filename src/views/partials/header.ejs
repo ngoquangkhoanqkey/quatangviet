@@ -1,0 +1,23 @@
+<%- include('head') %>
+<header class="site-header">
+ <% if (site.hotline || site.demo === '1') { %>
+ <div class="utility"><div class="shell utility-inner">
+  <span><%= site.demo === '1' ? 'Catalogue minh họa' : 'Tư vấn quà tặng' %></span>
+  <% if (site.hotline) { %><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>"><i class="bi bi-telephone" aria-hidden="true"></i> <%= site.hotline %></a><% } %>
+ </div></div>
+ <% } %>
+ <div class="shell header-inner">
+  <button class="menu-toggle icon-button" type="button" aria-label="Mở menu" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle><i class="bi bi-list" aria-hidden="true"></i></button>
+  <a class="wordmark" href="/" aria-label="Trang chủ <%= site.site_name || 'Givana' %>">
+   <% if (site.logo) { %><img src="<%= assetUrl(site.logo) %>" width="138" height="44" alt="<%= site.site_name || 'Givana' %>"><% } else { %>
+   <i class="bi bi-flower1" aria-hidden="true"></i><span><%= site.site_name || 'Givana' %></span><% } %>
+  </a>
+  <%- include('navigation') %>
+  <form class="header-search" action="/tim-kiem" role="search">
+   <input aria-label="Tìm tên sản phẩm hoặc SKU" name="q" placeholder="Tìm sản phẩm..." type="search" maxlength="100" value="<%= search %>" required>
+   <button class="icon-button" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></button>
+  </form>
+  <a class="mobile-search icon-button" href="/tim-kiem" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></a>
+ </div>
+</header>
+<main id="main-content">

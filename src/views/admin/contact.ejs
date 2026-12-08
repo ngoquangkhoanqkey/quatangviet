@@ -1,0 +1,16 @@
+<%- include('layout-start') %>
+<div class="card"><div class="card-body"><dl class="row">
+ <dt class="col-sm-3">Họ tên</dt><dd class="col-sm-9"><%= item.full_name %></dd>
+ <dt class="col-sm-3">Công ty</dt><dd class="col-sm-9"><%= item.company_name || '—' %></dd>
+ <dt class="col-sm-3">Điện thoại</dt><dd class="col-sm-9"><%= item.phone %></dd>
+ <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><%= item.email %></dd>
+ <dt class="col-sm-3">Nội dung</dt><dd class="col-sm-9 admin-message"><%= item.message %></dd>
+ <dt class="col-sm-3">Ngày gửi</dt><dd class="col-sm-9"><%= formatDate(item.created_at) %></dd>
+</dl><form method="post" action="/admin/contacts/<%= item.id %>">
+ <input type="hidden" name="_csrf" value="<%= csrf %>">
+ <label class="form-label" for="contact-status">Trạng thái</label>
+ <select class="form-select mb-3" id="contact-status" name="status">
+ <% for (const [key,label] of Object.entries(contactStatus)){ %><option value="<%= key %>" <%= item.status===key?'selected':'' %>><%= label %></option><% } %></select>
+ <button class="btn btn-givana">Lưu trạng thái</button> <a class="btn btn-outline-secondary" href="/admin/contacts">Quay lại</a>
+</form></div></div>
+<%- include('layout-end') %>

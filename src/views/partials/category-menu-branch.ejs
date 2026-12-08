@@ -1,0 +1,11 @@
+<% const children = childrenByParent.get(parentId); %>
+<% if (children?.length) { %>
+ <ul>
+  <% for (const child of children) { %>
+   <li>
+    <a href="/danh-muc/<%= child.slug %>"><%= child.name %></a>
+    <%- include('category-menu-branch', { parentId: child.id, childrenByParent }) %>
+   </li>
+  <% } %>
+ </ul>
+<% } %>

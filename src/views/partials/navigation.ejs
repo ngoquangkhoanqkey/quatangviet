@@ -1,0 +1,26 @@
+<nav id="site-navigation" class="site-nav" aria-label="Điều hướng chính">
+ <a href="/" <%- path === '/' ? 'aria-current="page"' : '' %>>Trang chủ</a>
+ <details class="nav-dropdown">
+  <summary>Danh mục <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+  <div class="dropdown-panel">
+   <a class="all-products" href="/san-pham">Tất cả sản phẩm <i class="bi bi-grid" aria-hidden="true"></i></a>
+   <div class="dropdown-grid">
+   <% const childrenByParent = new Map();
+      for (const category of categories) {
+        if (!childrenByParent.has(category.parent_id)) childrenByParent.set(category.parent_id, []);
+        childrenByParent.get(category.parent_id).push(category);
+      }
+   %>
+   <% for (const category of childrenByParent.get(null) || []) { %>
+    <div>
+     <a class="parent-category" href="/danh-muc/<%= category.slug %>"><%= category.name %></a>
+     <%- include('category-menu-branch', { parentId: category.id, childrenByParent }) %>
+    </div>
+   <% } %>
+   </div>
+  </div>
+ </details>
+ <a href="/bai-viet" <%- path === '/bai-viet' ? 'aria-current="page"' : '' %>>Cẩm nang</a>
+ <a href="/gioi-thieu" <%- path === '/gioi-thieu' ? 'aria-current="page"' : '' %>>Giới thiệu</a>
+ <a href="/lien-he" <%- path === '/lien-he' ? 'aria-current="page"' : '' %>>Liên hệ</a>
+</nav>

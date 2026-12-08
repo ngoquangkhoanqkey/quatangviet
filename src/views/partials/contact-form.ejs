@@ -1,0 +1,21 @@
+<% if (sent) { %><p class="notice" role="status">Đã gửi yêu cầu. Givana sẽ liên hệ qua thông tin bạn cung cấp.</p><% } %>
+<% if (Object.keys(errors).length) { %><p class="notice notice-error" role="alert">Kiểm tra các thông tin được đánh dấu bên dưới.</p><% } %>
+<form action="/lien-he" method="post" class="contact-form">
+ <input type="hidden" name="_csrf" value="<%= csrf %>">
+ <div class="honeypot" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+ <% const formFields = [
+ ['company_name','Tên công ty','text','organization',120,false],['full_name','Họ và tên','text','name',120,true],
+ ['phone','Điện thoại','tel','tel',32,true],['email','Email','email','email',254,true],['message','Nội dung','textarea','off',4000,true]
+ ]; %>
+ <div class="form-grid">
+ <% for (const [name,label,type,autocomplete,max,required] of formFields) { %>
+  <div class="field <%= type === 'textarea' ? 'full' : '' %>">
+   <label for="contact-<%= name %>"><%= label %><%= required ? ' *' : '' %></label>
+   <% if (type === 'textarea') { %><textarea id="contact-<%= name %>" name="<%= name %>" rows="4" required minlength="5" maxlength="<%= max %>" <%- errors[name] ? 'aria-invalid="true" aria-describedby="contact-'+name+'-error"' : '' %>><%= values[name] || '' %></textarea>
+   <% } else { %><input id="contact-<%= name %>" name="<%= name %>" type="<%= type %>" autocomplete="<%= autocomplete %>" maxlength="<%= max %>" value="<%= values[name] || '' %>" <%= required ? 'required' : '' %> <%- type === 'tel' ? 'minlength="7" inputmode="tel"' : '' %> <%- errors[name] ? 'aria-invalid="true" aria-describedby="contact-'+name+'-error"' : '' %>><% } %>
+   <% if (errors[name]) { %><span class="field-error" id="contact-<%= name %>-error"><%= errors[name] %></span><% } %>
+  </div>
+ <% } %>
+ </div>
+ <button class="button button-primary">Gửi yêu cầu</button>
+</form>

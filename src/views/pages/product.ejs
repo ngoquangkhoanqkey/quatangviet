@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<div class="shell section-inner">
+ <%- include('../partials/breadcrumbs') %>
+ <% if (noindex) { %><p class="notice">Bản xem trước dành cho quản trị.</p><% } %>
+ <div class="product-detail">
+  <div class="gallery" data-gallery>
+   <button class="gallery-main" type="button" data-zoom aria-label="Phóng to ảnh sản phẩm">
+    <img data-main-image src="<%= assetUrl(images[0]?.image_path) %>" alt="<%= images[0]?.alt_text || item.name %>" width="720" height="720">
+    <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+   </button>
+   <% if (images.length>1) { %><div class="thumbs" aria-label="Ảnh sản phẩm">
+    <% for (const [index,image] of images.entries()) { %><button type="button" data-thumb="<%= assetUrl(image.image_path) %>" data-alt="<%= image.alt_text || item.name %>" aria-pressed="<%= index===0 %>" aria-label="Ảnh <%= index+1 %>">
+     <img src="<%= assetUrl(image.image_path) %>" alt="" width="90" height="90" loading="lazy"></button><% } %>
+   </div><% } %>
+   <dialog data-image-dialog aria-label="Ảnh sản phẩm phóng to">
+    <form method="dialog"><button class="icon-button" aria-label="Đóng ảnh"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+    <img alt="" width="720" height="720">
+   </dialog>
+  </div>
+  <div class="product-summary">
+   <% if (item.brand_name) { %><a class="eyebrow" href="/thuong-hieu/<%= item.brand_slug %>"><%= item.brand_name %></a><% } %>
+   <h1><%= item.name %></h1><p class="product-sku">SKU <%= item.sku %></p>
+   <%- include('../partials/price',{item}) %>
+   <% if(item.short_description){ %><p><%= item.short_description %></p><% } %>
+   <div class="cta-group">
+    <a class="button button-primary" href="/lien-he?san_pham=<%= encodeURIComponent(item.name) %>">Nhận tư vấn</a>
+    <% if (site.hotline) { %><a class="button button-outline" href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>">Gọi Givana</a><% } %>
+    <% if (site.zalo && webHref(site.zalo)) { %><a class="button button-outline" href="<%= site.zalo %>">Nhắn Zalo</a><% } %>
+   </div>
+  </div>
+ </div>
+ <% if (rich) { %><section class="rich rich-section"><h2>Thông tin sản phẩm</h2><%- rich %></section><% } %>
+ <% if (related.length) { %><section class="related">
+  <%- include('../partials/section-heading',{eyebrow:'',heading:'Sản phẩm liên quan',href:'/danh-muc/'+item.category_slug,action:'Xem danh mục'}) %>
+  <div class="product-grid"><% for (const item of related) { %><%- include('../partials/product-card',{item}) %><% } %></div>
+ </section><% } %>
+</div>
+<%- include('../partials/footer') %>

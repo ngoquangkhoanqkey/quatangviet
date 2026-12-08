@@ -1,0 +1,14 @@
+# Tài nguyên giao diện Givana
+
+- [Ảnh hero desktop](../public/images/demo-hero.webp) và [ảnh hero mobile](../public/images/demo-hero-mobile.webp) dùng công cụ ImageGen tích hợp. Ảnh mobile được cắt theo chủ thể từ cùng ảnh gốc.
+- [Ảnh sản phẩm mẫu](../public/images/demo-product-1.webp) là một trong tám ảnh tĩnh vật `demo-product-1.webp` đến `demo-product-8.webp`. Bộ bốn ảnh danh mục `demo-category-*.webp` dùng lại các ô tương ứng. Các ô được tách và lưu WebP.
+- [Ảnh thiếu tài nguyên](../public/images/placeholder.svg) là ảnh minh họa tự tạo có nhãn. Icon và favicon mặc định thuộc bộ Bootstrap Icons theo giấy phép MIT. [Bootstrap Icons](https://icons.getbootstrap.com/).
+- Chữ hiệu mặc định dựng bằng typography và icon. Logo thật, thông tin doanh nghiệp và quyền sử dụng ảnh sản phẩm thực được nhập qua Admin. Ảnh Sagourmet chỉ dùng làm tài liệu đối chiếu nội bộ.
+
+## Prompt ảnh hero
+
+> Create one completely original ultra-wide editorial product photograph for the Vietnamese gourmet gifting website Givana, landscape 3:2 source for crop to 2.4:1. Premium moss green, warm ivory and muted bronze gifts: an open deep olive green rigid gift box with fine bronze ribbon and a refined arrangement of Vietnamese tea, cashews, dark chocolate and dried citrus on the right side, linen and graceful botanical shadows. On the left keep simple very dark olive textured background with soft natural shadow, low visual activity. Strong subject separation and tactile product-photo realism, refined cinematic natural lighting. No text, no letters, no brand mark, no people, no references to existing brands. Arrange to keep key products within middle vertical 60%.
+
+## Prompt bộ ảnh
+
+> Generate one exceptionally clean 4 by 2 contact sheet; exactly eight equal square cells filling a wide 2:1 image, four columns and two rows from edge to edge, no gutters or borders or text. Each cell is its own high-end photo on warm pale ivory limestone, lightly shadowed with bold independent centered composition, generous 12% safe margins in each cell. TOP row left to right: 1 olive-green gift box with golden ribbon and arranged tea and nuts, 2 warm burgundy festive gift hamper with satin ribbon, 3 stack of ivory gift boxes with green ribbon and sprig, 4 natural kraft gourmet gift box with dried orange slices. BOTTOM row left to right: 5 tea leaves and elegant ceramic bottle on stone, 6 assorted cashews and pistachios in little ceramic bowl, 7 broken artisanal dark chocolate bars and cocoa beans, 8 dried orange, mango and pineapple arranged neatly. The cells will be mechanically sliced into eight separate square photographs. Every cell contains only its own subject; never cross any column or row boundary. Slate moody studio accents, consistent upscale Vietnamese gifting branding without logos or letters, photorealism. Four columns, two rows.
