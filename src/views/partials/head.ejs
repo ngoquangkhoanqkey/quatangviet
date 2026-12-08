@@ -11,23 +11,23 @@
  <meta property="og:type" content="<%= path.startsWith('/bai-viet/') ? 'article' : 'website' %>">
  <% if (ogImage) { %><meta property="og:image" content="<%= new URL(assetUrl(ogImage),origin).href %>"><% } %>
  <% if (noindex) { %><meta name="robots" content="noindex,nofollow"><% } else { %><link rel="canonical" href="<%= canonical %>"><% } %>
- <link rel="icon" href="<%= site.favicon ? assetUrl(site.favicon) : '/vendor/bootstrap-icons/flower1.svg' %>">
+ <link rel="icon" href="<%= site.favicon ? assetUrl(site.favicon) : staticAssetUrl('/vendor/bootstrap-icons/flower1.svg') %>">
  <% for (const data of structured) { if (!noindex) { %>
  <script type="application/ld+json"><%- JSON.stringify(data).replace(/</g,'\\u003c') %></script>
  <% }} %>
- <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
- <link rel="stylesheet" href="/vendor/swiper.min.css">
- <link rel="stylesheet" href="/css/variables.css">
- <link rel="stylesheet" href="/css/base.css">
- <link rel="stylesheet" href="/css/header.css">
- <link rel="stylesheet" href="/css/home.css">
- <link rel="stylesheet" href="/css/product.css">
- <link rel="stylesheet" href="/css/checkout.css">
- <link rel="stylesheet" href="/css/footer.css">
- <link rel="stylesheet" href="/css/responsive.css">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/vendor/bootstrap-icons/bootstrap-icons.min.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/vendor/swiper.min.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/variables.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/base.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/header.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/home.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/product.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/checkout.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/footer.css') %>">
+ <link rel="stylesheet" href="<%= staticAssetUrl('/css/responsive.css') %>">
  <% if (theme) { %><style>:root{<%= theme %>}</style><% } %>
- <% if (path === '/') { %><script src="/vendor/swiper.min.js" defer></script><% } %>
- <script src="/js/store.js" defer></script>
+ <% if (path === '/') { %><script src="<%= staticAssetUrl('/vendor/swiper.min.js') %>" defer></script><% } %>
+ <script src="<%= staticAssetUrl('/js/store.js') %>" defer></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Chuyển đến nội dung</a>

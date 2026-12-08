@@ -8,6 +8,8 @@ Kết nối kho mã và chọn **Start Command** là `npm start`, **Health Check
 
 Với bản deploy cũ báo “APP_URL phải dùng HTTPS trong production”, đặt `APP_URL` thành URL HTTPS công khai hiển thị trên trang dịch vụ và đặt `HOST=0.0.0.0`, `TRUST_PROXY=1`. Nếu các biến đó đã được đặt, chúng được ưu tiên. Sau khi tên miền riêng hoạt động với HTTPS, đổi `APP_URL` sang tên miền chính.
 
+CSS và JavaScript trên production có mã phiên bản theo nội dung tệp. Sau khi cập nhật mã và deploy, trang mới tải đúng phiên bản ngay cả khi trình duyệt còn lưu tệp của bản trước.
+
 ## Ubuntu
 
 ### 1. Chuẩn bị

@@ -1,5 +1,10 @@
 # Báo cáo kiểm thử Givana
 
+## Cache CSS và JavaScript sau deploy
+
+- Sau deploy, `quatangbal.vn` trả CSS Admin mới với cache trình duyệt 24 giờ. Đường dẫn cũ trên trang Admin có thể tiếp tục sử dụng bản tải trước đó.
+- Kiểm thử production đối chiếu URL theo nội dung và tệp CSS/JS trả về. Playwright trên Edge nạp sẵn CSS cũ, đăng nhập Admin và xác nhận bảng Tổng quan hiển thị đúng với CSS mới.
+
 ## Giao diện quản trị
 
 - 10 unit test và 11 kết quả integration đạt trên TiDB thử nghiệm. Các kiểm thử bao gồm đăng nhập, phân quyền, CRUD, ảnh, liên hệ và đơn hàng.

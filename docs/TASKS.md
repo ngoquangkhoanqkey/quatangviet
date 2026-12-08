@@ -31,3 +31,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Render đã build thành công. Sửa cấu hình cục bộ để dùng `RENDER_EXTERNAL_URL` khi `APP_URL` trống. Unit test và mô phỏng production với TiDB thật đã đạt. Lượt deploy trên Render cần lưu cấu hình hoặc nhận bản sửa từ kho mã.
 - Bổ sung bảy màu giao diện, tiêu đề Giới thiệu và thông báo đầu trang trong Admin. Tên website được dùng trên các trang công khai và trong đoạn Giới thiệu mẫu. Các trường mới dùng bảng settings hiện có.
 - Cập nhật giao diện Admin gồm đăng nhập, menu theo nhóm, tổng quan với lối tắt tạo nội dung, danh sách có ảnh thu nhỏ và biểu mẫu Cấu hình chia theo nhóm.
+- Sửa việc trình duyệt giữ CSS cũ sau khi Render deploy HTML mới. URL CSS và JavaScript trên production mang dấu nhận diện theo nội dung tệp.

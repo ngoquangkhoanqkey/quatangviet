@@ -16,8 +16,10 @@ import { assetUrl, formatDate, formatMoney, youtubeId, webHref } from './utils/t
 import { notFound } from './utils/http.js';
 import { createCloudinaryStorage } from './services/cloudinary.js';
 import { cartCount } from './services/cart.js';
+import { createStaticAssetUrl } from './utils/static-assets.js';
 
 const root = new URL('../',import.meta.url);
+const publicRoot = new URL('public/',root);
 
 export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(config.cloudinary) } = {}) {
   if (config.sessionSecret.length < 32) throw new Error('SESSION_SECRET cần ít nhất 32 ký tự.');
@@ -30,6 +32,7 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
   const admin = adminController(adminModel(pool),config,mediaStorage);
   const orderAdmin = orderAdminController(orders);
   app.locals.sessionStore = store;
+  app.locals.staticAssetUrl = createStaticAssetUrl(publicRoot,config.production);
   app.set('views',fileURLToPath(new URL('src/views',root)));
   app.set('view engine','ejs');
   app.set('trust proxy',config.trustProxy);
@@ -41,7 +44,7 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
       frameSrc:['https://www.youtube-nocookie.com'], styleSrc:["'self'","'unsafe-inline'"]
     }}
   }));
-  app.use(express.static(fileURLToPath(new URL('public',root)),{maxAge:config.production?'1d':0}));
+  app.use(express.static(fileURLToPath(publicRoot),{maxAge:config.production?'1d':0}));
   const uploads=express.static(config.legacyUploadDir,{maxAge:config.production?'30d':0,immutable:config.production,
     index:false,fallthrough:false,dotfiles:'deny'});
   app.use('/uploads',(req,res,next)=>{

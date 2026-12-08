@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import sharp from 'sharp';
 import { createApp } from '../src/app.js';
@@ -136,4 +138,35 @@ test('unreachable SQL renders 503 readiness and generic 500 storefront',async t=
   const page=await fetch(url+'/');
   assert.equal(page.status,500);
   assert.doesNotMatch(await page.text(),/private internal detail|ECONNREFUSED/);
+});
+
+test('production pages serve CSS and JS under content-versioned URLs',async t=>{
+  const config=readConfig({...testEnv,SESSION_SECRET:'unit-session-key-for-local-verification-only',
+    NODE_ENV:'production',APP_URL:'https://givana.example',TRUST_PROXY:'1'});
+  const pool={execute:async()=>[[]]};
+  const server=createApp(config,pool,{mediaStorage:null}).listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const origin='http://127.0.0.1:'+server.address().port;
+  const login=await fetch(origin+'/admin/login',{headers:{'X-Forwarded-Proto':'https'}});
+  assert.equal(login.status,200);
+  assert.match(login.headers.get('cache-control'),/no-store/);
+  const adminHtml=await login.text();
+  const about=await fetch(origin+'/gioi-thieu');
+  assert.equal(about.status,200);
+  const publicHtml=await about.text();
+  const assets=[
+    [adminHtml,'href','/css/admin.css'],[adminHtml,'src','/js/admin.js'],
+    [publicHtml,'href','/css/base.css'],[publicHtml,'src','/js/store.js']
+  ];
+  for (const [html,attribute,path] of assets) {
+    const expected=await readFile(new URL('../public'+path,import.meta.url));
+    const revision=createHash('sha256').update(expected).digest('hex').slice(0,16);
+    const url=path+'?v='+revision;
+    assert.ok(html.includes(attribute+'="'+url+'"'));
+    assert.ok(!html.includes(attribute+'="'+path+'"'));
+    const file=await fetch(origin+url);
+    assert.equal(file.status,200);
+    assert.deepEqual(Buffer.from(await file.arrayBuffer()),expected);
+  }
 });
