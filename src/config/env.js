@@ -48,6 +48,14 @@ export function readDatabaseConfig(env = process.env) {
   };
 }
 
+export function readCloudinaryConfig(env = process.env) {
+  return {
+    cloudName:env.CLOUDINARY_CLOUD_NAME?.trim(),
+    apiKey:env.CLOUDINARY_API_KEY?.trim(),
+    apiSecret:env.CLOUDINARY_API_SECRET?.trim()
+  };
+}
+
 export function readConfig(env = process.env) {
   const host = env.HOST || '127.0.0.1';
   const port = integer(env.PORT, 3000, 0, 65535, 'PORT');
@@ -64,11 +72,7 @@ export function readConfig(env = process.env) {
     checkoutShippingFee: integer(env.CHECKOUT_SHIPPING_FEE_VND, 0, 0, 4294967295, 'CHECKOUT_SHIPPING_FEE_VND'),
     trustProxy: integer(env.TRUST_PROXY, 0, 0, 10, 'TRUST_PROXY'),
     legacyUploadDir:resolve(env.LEGACY_UPLOAD_DIR || 'storage/uploads'),
-    cloudinary:{
-      cloudName:env.CLOUDINARY_CLOUD_NAME?.trim(),
-      apiKey:env.CLOUDINARY_API_KEY?.trim(),
-      apiSecret:env.CLOUDINARY_API_SECRET
-    },
+    cloudinary:readCloudinaryConfig(env),
     db:readDatabaseConfig(env)
   };
 }

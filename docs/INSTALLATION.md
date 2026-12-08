@@ -42,4 +42,6 @@ npm run test:browser
 npm run cloudinary:test
 ```
 
-Hai bộ integration và browser cần `TEST_DB_NAME` kết thúc bằng `_test`, khác `DB_NAME`. Lệnh Cloudinary thực tạo một ảnh WebP 2×2 và dọn sau kiểm tra. Playwright dùng Chromium do `npx playwright install chromium` cài hoặc Chrome hiện có với `GIVANA_BROWSER_CHANNEL=chrome`. Chạy integration và browser tuần tự nếu dùng chung schema test. [Cài browser Playwright](https://playwright.dev/docs/browsers).
+Hai bộ integration và browser cần `TEST_DB_NAME` kết thúc bằng `_test`, khác `DB_NAME`. Playwright dùng Chromium do `npx playwright install chromium` cài hoặc Chrome hiện có với `GIVANA_BROWSER_CHANNEL=chrome`. Chạy integration và browser tuần tự nếu dùng chung schema test. [Cài browser Playwright](https://playwright.dev/docs/browsers).
+
+Lấy ba biến Cloudinary trong Console, mục **Settings → API Keys**, và điền vào `.env` cục bộ hoặc biến môi trường của hosting. Khởi động lại ứng dụng sau khi lưu. Lệnh `npm run cloudinary:test` tạo một ảnh WebP 2×2, kiểm tra CDN rồi xóa ảnh thử. Dùng `node scripts/test-cloudinary.js --with-db` để kiểm tra dịch vụ tải ảnh của Admin và xác minh URL cùng `public_id` trong schema thử nghiệm. Lệnh này chỉ dọn ảnh và bản ghi do chính nó tạo. [Hướng dẫn Cloudinary](https://cloudinary.com/documentation/finding_your_credentials_tutorial).

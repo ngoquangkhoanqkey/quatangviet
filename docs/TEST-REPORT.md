@@ -1,5 +1,13 @@
 # Báo cáo kiểm thử Givana
 
+## Kiểm tra kết nối lưu trữ ảnh
+
+- `npm test` có 9 kết quả đạt. `npm run test:integration` có 11 kết quả đạt trên TiDB thật với Cloudinary mô phỏng, gồm tải ảnh và gắn ảnh vào sản phẩm, bài viết và banner.
+- `npm run cloudinary:test` đạt trên Cloudinary thật. Ảnh WebP đọc được từ CDN và ảnh thử đã được dọn.
+- `node scripts/test-cloudinary.js --with-db` đạt trên Cloudinary và TiDB thật. Xác minh URL và public ID trong `media` của `givana_test`. Một lần tải đầu lỗi kết nối, sau đó thử lại thành công và xác nhận đã dọn ảnh thử cũ.
+- Kiểm thử HTTP dùng Admin và schema thử nghiệm xác nhận tải ảnh thật qua biểu mẫu, thấy ảnh trong Thư viện ảnh, gắn ảnh vào sản phẩm, bài viết và banner, rồi đọc ảnh WebP từ CDN. Đã dọn bản ghi và ảnh thử.
+- Admin cục bộ trên cổng 3000 đã nạp cấu hình Cloudinary. Đăng nhập, mở Thư viện ảnh và từ chối tệp ảnh sai định dạng đều đạt.
+
 ## Giỏ hàng và thanh toán COD
 
 | Phép thử | Kết quả |

@@ -17,7 +17,7 @@ npm run dev
 
 - Storefront tại [trang chủ cục bộ](http://127.0.0.1:3000/), Admin tại [màn hình quản trị](http://127.0.0.1:3000/admin). `GET /health` kiểm tra kết nối SQL.
 - Bỏ `--seed` để tạo một schema trống. Dữ liệu demo gồm 8 danh mục, 5 thương hiệu, 40 sản phẩm, 6 bài và 3 banner.
-- Điền `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` và chạy `npm run cloudinary:test` để tải, đọc và dọn một ảnh WebP thử. Ảnh mới qua Multer/Sharp lên Cloudinary. TiDB giữ URL HTTPS và `public_id`.
+- Điền `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` từ **Cloudinary Console → Settings → API Keys**. Chạy `npm run cloudinary:test` để kiểm tra riêng kết nối Cloudinary, hoặc `node scripts/test-cloudinary.js --with-db` để kiểm tra cùng TiDB thử nghiệm. Ảnh mới qua Multer/Sharp lên Cloudinary. TiDB giữ URL HTTPS và `public_id`.
 - `admin:create` tạo tài khoản đầu tiên bằng email và mật khẩu nhập từ terminal. Mật khẩu cần ít nhất 12 ký tự và tối đa 72 byte UTF-8. `npm start` chạy không watch.
 - Khi cập nhật bản đã có database, chạy `node scripts/init-db.js` trước khi khởi động lại ứng dụng. Lệnh thêm hai bảng đơn hàng và giữ dữ liệu hiện có. Cấu hình `CHECKOUT_SHIPPING_FEE_VND` là phí giao hàng cố định, mặc định 0 đồng.
 - Khách chọn sản phẩm có giá, mở [giỏ hàng](http://127.0.0.1:3000/gio-hang) và hoàn tất thông tin giao hàng. Theo dõi sản phẩm, giao hàng và thu tiền COD tại [Admin → Đơn hàng](http://127.0.0.1:3000/admin/orders).

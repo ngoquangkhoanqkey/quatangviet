@@ -14,7 +14,8 @@ try {
   process.exitCode=1;
 }
 if (!process.exitCode) {
-  const server=app.listen(config.port,config.host,()=>{
+  const server=app.listen(config.port,config.host);
+  server.once('listening',()=>{
     console.log(`Givana đang chạy tại http://${config.host}:${server.address().port}`);
   });
   const prune=setInterval(()=>app.locals.sessionStore.prune().catch(error=>console.error('Session cleanup',error.code)),21600000);

@@ -11,8 +11,8 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 | 03 · Trang chủ | Đạt Playwright | 02 | Hero, danh mục, sản phẩm, bộ sưu tập, tư vấn, bài viết, video và logo/ảnh có nguồn. `src/views/pages/home.ejs`, `src/views/partials/`, `public/`. |
 | 04 · Trang khách | Đạt kiểm thử HTTP | 02, 03 | Catalogue, chi tiết, thương hiệu, bài viết, liên hệ, giới thiệu và chính sách; 404 đúng; liên hệ ghi SQL. `src/controllers/web/store.js`, `src/routes/web.js`, `src/views/pages/`. |
 | 05 · Admin | Đạt kiểm thử HTTP | 02 | Admin/editor, CRUD nội dung, Quill, preview, media, liên hệ, settings và tài khoản. `src/controllers/admin/manage.js`, `src/routes/admin.js`, `src/views/admin/`. |
-| 06 · Bảo mật, SEO, media | Đạt kiểm thử ứng dụng. Upload thật chờ Cloudinary credentials | 04, 05 | TiDB TLS xác thực, session, CSRF, kiểm tra ảnh trước khi upload, lưu URL/public ID, allowlist image và SEO. `src/services/`, `src/config/`, [SECURITY-REPORT.md](SECURITY-REPORT.md). |
-| 07 · Kiểm thử | Đạt trên TiDB, Cloudinary mô phỏng | 03–06 | Unit, integration, Playwright bảy viewport và ảnh desktop/mobile/admin. `tests/`, `scripts/browser-test.js`, `scripts/test-cloudinary.js`, `screenshots/`. |
+| 06 · Bảo mật, SEO, media | Đạt trên Cloudinary và TiDB thật | 04, 05 | TiDB TLS xác thực, session, CSRF, kiểm tra ảnh trước khi upload, lưu URL/public ID, allowlist image và SEO. `src/services/`, `src/config/`, [SECURITY-REPORT.md](SECURITY-REPORT.md). |
+| 07 · Kiểm thử | Đạt TiDB, Cloudinary và Playwright | 03–06 | Unit, integration, Playwright bảy viewport và kiểm tra riêng với dịch vụ ảnh thật. `tests/`, `scripts/browser-test.js`, `scripts/test-cloudinary.js`, `screenshots/`. |
 | 08 · Bàn giao | Đạt backup/restore trên TiDB | 07 | Tài liệu cài đặt và sản phẩm kết nối TiDB. Ubuntu/HTTPS chờ staging được cấp quyền. `ecosystem.config.cjs`, `scripts/backup.js`, `docs/`. |
 | Giỏ hàng và COD | Đạt trên TiDB và Playwright | 02–05 | Thêm, sửa, xóa hàng và đặt COD. Gửi lại cùng biểu mẫu chỉ ghi một đơn. Admin xem từng mặt hàng, tiến độ giao hàng và trạng thái thu tiền. `database/schema.sql`, `src/controllers/web/checkout.js`, `src/controllers/admin/orders.js`. |
  
@@ -27,3 +27,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Chuyển cấu hình sang TiDB Starter hiện có. Sửa phân trang để TiDB dùng số nguyên hợp lệ. Kiểm thử TLS 1.3, seed, session, Admin, storefront và khôi phục SQL trên TiDB.
 - Chuyển upload sang Cloudinary. TiDB giữ URL và public ID. Kiểm thử luồng Admin bằng Cloudinary mô phỏng trong khi chờ key của tài khoản thật.
 - Bổ sung giỏ hàng và thanh toán COD. Áp dụng schema đơn hàng vào hai database hiện có. Kiểm thử giá thay đổi, gửi đơn đồng thời, bảo vệ thông tin đơn theo phiên và luồng mua hàng trên mobile.
+- Đã kết nối Cloudinary trong môi trường cục bộ. Lệnh `node scripts/test-cloudinary.js --with-db` tải ảnh WebP thật, đọc từ CDN, xác minh URL và public ID trên TiDB thử nghiệm rồi dọn dữ liệu thử. Đã nạp cấu hình vào Admin cổng 3000.
