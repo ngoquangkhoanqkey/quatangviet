@@ -1,5 +1,10 @@
 # Báo cáo kiểm thử Givana
 
+## Giao diện quản trị
+
+- 10 unit test và 11 kết quả integration đạt trên TiDB thử nghiệm. Các kiểm thử bao gồm đăng nhập, phân quyền, CRUD, ảnh, liên hệ và đơn hàng.
+- Playwright trên Edge xác minh hiện và ẩn mật khẩu, menu mobile, lọc sản phẩm và các trang Admin ở độ rộng 1440, 390 và 360 px. Lỗi DNS TiDB ở lượt đầu đã qua sau khi chạy lại.
+
 ## Cấu hình nhận diện website
 
 - 10 unit test và 11 kết quả integration đạt. TiDB thử nghiệm đã lưu tên, tiêu đề Giới thiệu, thông báo và màu giao diện. Kiểm thử xác minh tiêu đề dùng tên mới, giữ nội dung tự soạn, từ chối giá trị màu sai và hiển thị trang 404 đúng.

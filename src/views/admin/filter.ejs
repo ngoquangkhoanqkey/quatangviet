@@ -1,8 +1,10 @@
-<form class="d-flex gap-2 flex-wrap" method="get" action="<%= path %>">
+<form class="admin-filter" method="get" action="<%= path %>">
  <label class="visually-hidden" for="table-search">Tìm kiếm</label>
- <input id="table-search" class="form-control w-auto flex-grow-1" name="q" value="<%= search %>" type="search" placeholder="Tìm kiếm" maxlength="100">
+ <div class="admin-search"><i class="bi bi-search" aria-hidden="true"></i>
+  <input id="table-search" class="form-control" name="q" value="<%= search %>" type="search" placeholder="Tìm kiếm" maxlength="100">
+ </div>
  <% if (Object.keys(statuses).length) { %><label class="visually-hidden" for="table-status">Trạng thái</label>
- <select class="form-select w-auto" id="table-status" name="status">
+ <select class="form-select" id="table-status" name="status">
   <option value="">Tất cả trạng thái</option><% for (const [key,label] of Object.entries(statuses)) { %><option value="<%= key %>" <%= key===status?'selected':'' %>><%= label %></option><% } %>
  </select><% } %>
  <button class="btn btn-outline-secondary">Lọc</button>

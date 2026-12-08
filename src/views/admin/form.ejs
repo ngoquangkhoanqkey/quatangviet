@@ -1,11 +1,31 @@
 <%- include('layout-start') %>
 <% if (errors.general) { %><div class="alert alert-danger" role="alert"><%= errors.general %></div><% } %>
-<form action="<%= action %>" method="post" class="card" data-editor-form>
+<%
+ const contactFields=['hotline','zalo','email','address','facebook','instagram'];
+ const contentFields=['about_title','about_image','about','benefits','privacy','returns','ordering'];
+ const settingsSections=[
+  ['identity','Thông tin website',field=>!contactFields.includes(field.name) && !contentFields.includes(field.name) && !['checkbox','color'].includes(field.type)],
+  ['contact','Thông tin liên hệ',field=>contactFields.includes(field.name)],
+  ['content','Nội dung và chính sách',field=>contentFields.includes(field.name)],
+  ['display','Hiển thị trang chủ',field=>field.type==='checkbox'],
+  ['colors','Màu giao diện website',field=>field.type==='color']
+ ];
+ const sections=key==='settings'
+  ? settingsSections.map(([id,label,filter])=>({id,label,fields:resource.fields.filter(filter)}))
+  : [{fields:resource.fields}];
+%>
+<form action="<%= action %>" method="post" class="card admin-edit-card" data-editor-form>
  <input type="hidden" name="_csrf" value="<%= csrf %>">
+ <% if (key==='settings') { %>
+ <nav class="admin-settings-nav card-header" aria-label="Mục cấu hình">
+  <% for (const {id,label} of sections) { %><a href="#settings-<%= id %>"><%= label %></a><% } %>
+ </nav>
+ <% } %>
  <div class="card-body"><div class="row g-3">
- <% for (const field of resource.fields) { const value=values[field.name]??field.fallback??''; const fieldId='field-'+field.name;
+ <% for (const section of sections) { %>
+ <% if (section.label) { %><div class="col-12 admin-form-section" id="settings-<%= section.id %>"><h2><%= section.label %></h2></div><% } %>
+ <% for (const field of section.fields) { const value=values[field.name]??field.fallback??''; const fieldId='field-'+field.name;
  const wide=['textarea','rich'].includes(field.type); %>
- <% if (field.name==='theme_primary') { %><div class="col-12 mt-4"><h2 class="h5 mb-0">Màu giao diện website</h2></div><% } %>
  <div class="<%= wide?'col-12':field.type==='color'?'col-sm-6 col-lg-4':'col-md-6' %>">
   <% if(field.type==='checkbox'){ %>
    <div class="form-check pt-2"><input class="form-check-input" type="checkbox" id="<%= fieldId %>" name="<%= field.name %>" value="1" <%= Number(value)===1?'checked':'' %>><label class="form-check-label" for="<%= fieldId %>"><%= field.label %></label></div>
@@ -38,8 +58,9 @@
   <% if(errors[field.name]){ %><span class="text-danger small" role="alert"><%= errors[field.name] %></span><% } %>
  </div>
  <% } %>
- <% if(key==='products'){ %><div class="col-12">
-  <h2 class="h5">Gallery sản phẩm</h2><p class="text-secondary small">Chọn ảnh từ thư viện, nhập mô tả và thứ tự hiển thị.</p>
+ <% } %>
+ <% if(key==='products'){ %><div class="col-12 admin-form-section">
+  <h2>Gallery sản phẩm</h2><p class="text-secondary small">Chọn ảnh từ thư viện, nhập mô tả và thứ tự hiển thị.</p>
   <textarea hidden name="gallery" data-gallery-value><%= JSON.stringify(gallery) %></textarea>
   <div data-gallery-rows></div>
   <template data-gallery-row><div class="row g-2 mb-2 align-items-end" data-image-row>
@@ -55,8 +76,8 @@
   <% if(errors.gallery){ %><span class="text-danger" role="alert"><%= errors.gallery %></span><% } %>
  </div><% } %>
  </div><p class="mt-3 mb-0" data-upload-status aria-live="polite"></p></div>
- <div class="card-footer d-flex gap-2">
-  <button class="btn btn-givana">Lưu thay đổi</button>
+ <div class="card-footer admin-form-actions">
+  <button class="btn btn-givana"><i class="bi bi-check2" aria-hidden="true"></i> Lưu thay đổi</button>
   <% if(key!=='settings'){ %><a class="btn btn-outline-secondary" href="/admin/<%= key %>">Quay lại danh sách</a><% } %>
   <% if(id && resource.preview){ %><a class="btn btn-outline-secondary" href="/admin/<%= key %>/<%= id %>/preview">Xem trước</a><% } %>
  </div>

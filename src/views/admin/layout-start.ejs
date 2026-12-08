@@ -1,31 +1,81 @@
 <%- include('head') %>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<%
+ const groups = [
+  { items:[['','Tổng quan','grid-1x2']] },
+  { label:'Bán hàng', items:[
+   ...(admin.role==='admin' ? [['orders','Đơn hàng','receipt']] : []),
+   ['products','Sản phẩm','bag'], ['categories','Danh mục','grid'], ['brands','Thương hiệu','tag'],
+   ...(admin.role==='admin' ? [['contacts','Liên hệ','envelope']] : [])
+  ] },
+  { label:'Nội dung', items:[
+   ['posts','Bài viết','file-text'], ['post-categories','Danh mục bài viết','folder'],
+   ['banners','Banner','images'], ['collections','Bộ sưu tập','collection'],
+   ['videos','Video','play-btn'], ['media','Thư viện ảnh','image']
+  ] }
+ ];
+ if (admin.role==='admin') groups.push({label:'Thiết lập',items:[['settings','Cấu hình','gear'],['users','Tài khoản','people']]});
+ const pagePath = path.replace(/\/$/, '');
+ const parent = groups.flatMap(group=>group.items).find(([key])=>key && pagePath.startsWith('/admin/'+key+'/'));
+%>
+<body class="admin-layout layout-fixed sidebar-expand-lg">
+<a class="admin-skip visually-hidden-focusable" href="#admin-main">Chuyển đến nội dung</a>
 <div class="app-wrapper">
- <nav class="app-header navbar navbar-expand bg-body"><div class="container-fluid">
-  <button type="button" class="btn btn-outline-secondary me-2" data-lte-toggle="sidebar" aria-controls="admin-sidebar" aria-label="Mở hoặc đóng menu quản trị"><i class="bi bi-list" aria-hidden="true"></i></button>
-  <a class="navbar-brand" href="/admin">Givana Admin</a>
-  <ul class="navbar-nav ms-auto align-items-center"><li class="nav-item d-none d-md-block"><a class="nav-link" href="/">Xem website</a></li>
-   <li class="nav-item"><form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>">
-    <button class="btn btn-sm btn-outline-secondary">Đăng xuất</button></form></li></ul>
- </div></nav>
- <aside class="app-sidebar bg-givana shadow" id="admin-sidebar" data-bs-theme="dark">
-  <div class="sidebar-brand"><a href="/admin" class="brand-link"><i class="bi bi-flower1" aria-hidden="true"></i> <span class="brand-text">GIVANA</span></a></div>
-  <div class="sidebar-wrapper"><nav class="mt-2" aria-label="Quản trị">
-   <% const items = [['','Tổng quan','speedometer2'],['products','Sản phẩm','bag'],['categories','Danh mục','grid'],['brands','Thương hiệu','bookmark-star'],['posts','Bài viết','file-text'],['post-categories','Danh mục bài viết','folder'],['banners','Banner','images'],['collections','Bộ sưu tập','grid-3x3-gap'],['videos','Video','play-btn'],['media','Thư viện ảnh','image']];
-   if (admin.role==='admin') {
-     items.splice(1,0,['orders','Đơn hàng','receipt']);
-     items.push(['contacts','Liên hệ','envelope'],['settings','Cấu hình','gear'],['users','Tài khoản','people']);
-   } %>
-   <ul class="nav sidebar-menu flex-column" role="list">
-   <% for (const [key,label,icon] of items) { const target='/admin'+(key?'/'+key:''); %><li class="nav-item">
-    <a href="<%= target %>" class="nav-link <%= path===target || (key && path.startsWith(target+'/'))?'active':'' %>">
-     <i class="nav-icon bi bi-<%= icon %>" aria-hidden="true"></i><p><%= label %></p></a>
-   </li><% } %></ul>
+ <header class="app-header navbar admin-topbar">
+  <div class="admin-shell admin-topbar-inner">
+   <div class="admin-topbar-group">
+    <button type="button" class="btn admin-menu-toggle" data-lte-toggle="sidebar" aria-controls="admin-sidebar" aria-label="Mở hoặc đóng menu quản trị"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <a class="admin-mobile-brand" href="/admin">Quản trị website</a>
+   </div>
+   <div class="admin-topbar-group">
+    <a class="btn admin-store-link" href="/"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Xem website</a>
+    <div class="admin-account">
+     <i class="bi bi-person-circle" aria-hidden="true"></i>
+     <div><span><%= admin.name %></span><small><%= admin.role==='admin'?'Quản trị viên':'Biên tập viên' %></small></div>
+    </div>
+    <form method="post" action="/admin/logout">
+     <input type="hidden" name="_csrf" value="<%= csrf %>">
+     <button class="btn admin-logout" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Đăng xuất</button>
+    </form>
+   </div>
+  </div>
+ </header>
+ <aside class="app-sidebar admin-sidebar" id="admin-sidebar">
+  <div class="sidebar-brand"><a href="/admin" class="brand-link">
+   <span class="admin-brand-mark"><i class="bi bi-flower1" aria-hidden="true"></i></span>
+   <span class="brand-text">Quản trị website</span>
+  </a></div>
+  <div class="sidebar-wrapper"><nav aria-label="Quản trị">
+   <% for (const group of groups) { %>
+   <div class="admin-nav-group">
+    <% if (group.label) { %><p class="admin-nav-label"><%= group.label %></p><% } %>
+    <ul class="nav sidebar-menu flex-column">
+     <% for (const [key,label,icon] of group.items) {
+       const target='/admin'+(key ? '/'+key : '');
+       const active=pagePath===target || (key && pagePath.startsWith(target+'/'));
+     %><li class="nav-item">
+      <a href="<%= target %>" class="nav-link<%= active?' active':'' %>" <%- active?'aria-current="page"':'' %>>
+       <i class="nav-icon bi bi-<%= icon %>" aria-hidden="true"></i><p><%= label %></p>
+      </a>
+     </li><% } %>
+    </ul>
+   </div>
+   <% } %>
   </nav></div>
  </aside>
- <main class="app-main">
-  <div class="app-content-header"><div class="container-fluid"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-   <h1 class="h3 mb-0"><%= title %></h1><nav aria-label="Đường dẫn quản trị"><ol class="breadcrumb m-0"><li class="breadcrumb-item"><a href="/admin">Quản trị</a></li><li class="breadcrumb-item active"><%= title %></li></ol></nav>
-  </div></div></div>
-  <div class="app-content"><div class="container-fluid">
+ <main class="app-main" id="admin-main">
+  <div class="admin-shell admin-page-header">
+   <% if (parent) { %><div class="admin-back-row"><a class="admin-back-link" href="/admin/<%= parent[0] %>">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> <%= parent[1] %>
+   </a></div><% } %>
+   <div class="admin-page-heading">
+    <h1><%= title %></h1>
+    <% if (pagePath==='/admin') { %>
+    <div class="admin-page-actions">
+     <a class="btn btn-outline-secondary" href="/admin/posts/new"><i class="bi bi-pencil-square" aria-hidden="true"></i> Thêm bài viết</a>
+     <a class="btn btn-givana" href="/admin/products/new"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm sản phẩm</a>
+    </div>
+    <% } %>
+   </div>
+  </div>
+  <div class="admin-shell admin-content">
   <% if (flash) { %><div class="alert alert-<%= flash.type %>" role="status"><%= flash.text %></div><% } %>

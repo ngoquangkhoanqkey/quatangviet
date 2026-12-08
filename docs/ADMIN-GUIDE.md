@@ -1,6 +1,6 @@
 # Hướng dẫn quản trị
 
-Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admin:create`. Sidebar có các mục quản lý nội dung theo quyền.
+Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admin:create`. Menu chia theo **Bán hàng**, **Nội dung** và **Thiết lập** dựa trên quyền hiện có. Từ **Tổng quan**, bạn có thể thêm sản phẩm, thêm bài viết hoặc mở danh sách tương ứng từ các thẻ thống kê.
 
 1. Tạo danh mục và thương hiệu trước khi thêm sản phẩm. Chọn danh mục cha nếu cần, bật hoạt động và dành vị trí trang chủ cho nhóm phù hợp.
 2. Thêm sản phẩm với tên, SKU và danh mục. Slug có thể tự tạo từ tên. Để trống giá nếu sản phẩm cần báo giá. Nhập giá giảm nhỏ hơn giá gốc khi có chương trình. Tải ảnh đại diện, thêm gallery và điều chỉnh thứ tự. Dùng Quill cho mô tả chi tiết.
@@ -14,7 +14,7 @@ Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admi
 
 Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập đơn hàng, hồ sơ liên hệ, cấu hình và tài khoản.
 
-Trong **Cấu hình → Màu giao diện website**, chọn màu chính, điểm nhấn, nền, thẻ, chữ, menu và chân trang. Màu được lưu cùng thông tin website trong TiDB và áp dụng khi tải lại trang.
+Trong **Cấu hình**, dùng các liên kết trên đầu biểu mẫu để đến đúng nhóm thông tin. Chọn **Màu giao diện website** để chỉnh màu chính, điểm nhấn, nền, thẻ, chữ, menu và chân trang. Sau khi bấm **Lưu thay đổi**, màu được lưu vào TiDB và áp dụng khi tải lại website.
 
 ## Xử lý đơn COD
 

@@ -1,19 +1,40 @@
 <%- include('layout-start') %>
-<div class="row g-3 mb-3">
+<section class="admin-metrics" aria-label="Thống kê website">
  <% for (const [name,label,icon,url] of [
- ['products','Sản phẩm','bag','products'],['published','Sản phẩm đã xuất bản','eye','products?status=published'],
- ['draft','Sản phẩm bản nháp','pencil-square','products?status=draft'],['categories','Danh mục','grid','categories'],
- ['posts','Bài viết','file-text','posts'],['contacts','Liên hệ mới','envelope','contacts?status=new']
+ ['products','Sản phẩm','bag','products'],
+ ['published','Đã xuất bản','check2-circle','products?status=published'],
+ ['draft','Bản nháp','pencil-square','products?status=draft'],
+ ['categories','Danh mục','grid','categories'],
+ ['posts','Bài viết','file-text','posts'],
+ ['contacts','Liên hệ mới','envelope','contacts?status=new']
  ]) { if (name==='contacts' && admin.role!=='admin') continue; %>
- <div class="col-6 col-lg-4 col-xl-2"><a href="/admin/<%= url %>" class="card metric text-decoration-none h-100">
- <div class="card-body"><i class="bi bi-<%= icon %>" aria-hidden="true"></i><strong><%= count[name] %></strong><span><%= label %></span></div></a></div>
+  <a href="/admin/<%= url %>" class="admin-metric">
+   <div class="admin-metric-top">
+    <span class="admin-metric-icon"><i class="bi bi-<%= icon %>" aria-hidden="true"></i></span>
+    <i class="bi bi-arrow-up-right admin-metric-arrow" aria-hidden="true"></i>
+   </div>
+   <strong><%= count[name] %></strong>
+   <span class="admin-metric-label"><%= label %></span>
+  </a>
  <% } %>
-</div>
-<div class="card"><div class="card-header"><h2 class="card-title">Nội dung cập nhật gần đây</h2></div>
+</section>
+<section class="card admin-recent" aria-labelledby="recent-heading">
+ <div class="card-header admin-section-header"><h2 id="recent-heading">Nội dung cập nhật gần đây</h2></div>
  <div class="table-responsive"><table class="table table-hover align-middle mb-0">
- <thead><tr><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Ngày cập nhật</th></tr></thead>
- <tbody><% for (const item of latest) { %><tr><td><a href="/admin/<%= item.resource %>/<%= item.id %>/edit"><%= item.title %></a></td><td><%- include('status',{value:item.status}) %></td><td><%= formatDate(item.updated_at) %></td></tr><% } %>
- <% if (!latest.length) { %><tr><td colspan="3">Chưa có nội dung.</td></tr><% } %></tbody>
+  <thead><tr><th scope="col">Nội dung</th><th scope="col">Trạng thái</th><th scope="col" class="d-none d-sm-table-cell">Cập nhật</th></tr></thead>
+  <tbody><% for (const item of latest) {
+   const product=item.resource==='products';
+  %><tr>
+   <td><div class="admin-entity">
+    <span class="admin-entity-icon d-none d-md-grid"><i class="bi bi-<%= product?'bag':'file-text' %>" aria-hidden="true"></i></span>
+    <div><a class="admin-row-link" href="/admin/<%= item.resource %>/<%= item.id %>/edit"><%= item.title %></a>
+     <small class="admin-subtext"><%= product?'Sản phẩm':'Bài viết' %><span class="d-sm-none"> · <%= formatDate(item.updated_at) %></span></small></div>
+   </div></td>
+   <td><%- include('status',{value:item.status}) %></td>
+   <td class="text-body-secondary d-none d-sm-table-cell"><%= formatDate(item.updated_at) %></td>
+  </tr><% } %>
+  <% if (!latest.length) { %><tr><td colspan="3" class="admin-empty">Chưa có nội dung.</td></tr><% } %>
+  </tbody>
  </table></div>
-</div>
+</section>
 <%- include('layout-end') %>

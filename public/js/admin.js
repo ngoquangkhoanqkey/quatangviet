@@ -1,10 +1,35 @@
 const sidebarButton=document.querySelector('[data-lte-toggle="sidebar"]');
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&document.body.classList.contains('sidebar-open')&&window.matchMedia('(max-width: 991px)').matches){
-    document.querySelector('.sidebar-overlay')?.click();
-    sidebarButton?.focus();
-  }
-});
+if (sidebarButton) {
+  const smallScreen=window.matchMedia('(max-width: 991.98px)');
+  const syncSidebar=()=>{
+    const open=smallScreen.matches ? document.body.classList.contains('sidebar-open')
+      : !document.body.classList.contains('sidebar-collapse');
+    sidebarButton.setAttribute('aria-expanded',String(open));
+  };
+  new MutationObserver(syncSidebar).observe(document.body,{attributes:true,attributeFilter:['class']});
+  smallScreen.addEventListener('change',syncSidebar);
+  syncSidebar();
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape'&&smallScreen.matches&&document.body.classList.contains('sidebar-open')) {
+      document.querySelector('.sidebar-overlay')?.click();
+      sidebarButton.focus();
+    }
+  });
+}
+const passwordToggle=document.querySelector('[data-password-toggle]');
+if (passwordToggle) {
+  const password=document.getElementById(passwordToggle.getAttribute('aria-controls'));
+  const icon=passwordToggle.querySelector('i');
+  passwordToggle.hidden=false;
+  passwordToggle.addEventListener('click',()=>{
+    const visible=password.type==='password';
+    password.type=visible?'text':'password';
+    passwordToggle.setAttribute('aria-pressed',String(visible));
+    passwordToggle.setAttribute('aria-label',visible?'Ẩn mật khẩu':'Hiện mật khẩu');
+    icon.classList.toggle('bi-eye',!visible);
+    icon.classList.toggle('bi-eye-slash',visible);
+  });
+}
 for (const form of document.querySelectorAll('form[data-confirm]')) {
   form.addEventListener('submit',event=>{
     if (!window.confirm(form.dataset.confirm)) event.preventDefault();
