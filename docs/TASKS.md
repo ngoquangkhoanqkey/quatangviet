@@ -32,3 +32,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Bổ sung bảy màu giao diện, tiêu đề Giới thiệu và thông báo đầu trang trong Admin. Tên website được dùng trên các trang công khai và trong đoạn Giới thiệu mẫu. Các trường mới dùng bảng settings hiện có.
 - Cập nhật giao diện Admin gồm đăng nhập, menu theo nhóm, tổng quan với lối tắt tạo nội dung, danh sách có ảnh thu nhỏ và biểu mẫu Cấu hình chia theo nhóm.
 - Sửa việc trình duyệt giữ CSS cũ sau khi Render deploy HTML mới. URL CSS và JavaScript trên production mang dấu nhận diện theo nội dung tệp.
+- Bỏ thông báo mặc định ở đầu trang. Thanh trên cùng hiển thị khi có hotline hoặc thông báo được thiết lập trong Admin.

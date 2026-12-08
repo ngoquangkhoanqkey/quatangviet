@@ -1,8 +1,8 @@
 <%- include('head') %>
 <header class="site-header">
- <% if (site.hotline || site.demo === '1' || site.utility_text) { %>
+ <% if (site.hotline || site.utility_text) { %>
  <div class="utility"><div class="shell utility-inner">
-  <span><%= site.utility_text || (site.demo === '1' ? 'Catalogue minh họa' : 'Tư vấn quà tặng') %></span>
+  <% if (site.utility_text) { %><span><%= site.utility_text %></span><% } %>
   <% if (site.hotline) { %><a href="tel:<%= site.hotline.replace(/[^+\d]/g,'') %>"><i class="bi bi-telephone" aria-hidden="true"></i> <%= site.hotline %></a><% } %>
  </div></div>
  <% } %>

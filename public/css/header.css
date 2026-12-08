@@ -2,7 +2,7 @@
 .utility { background: var(--forest); color: var(--utility-text); font-size: .79rem }
 .utility-inner { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
 .utility-inner span { min-width: 0; overflow-wrap: anywhere }
-.utility-inner > a { flex-shrink: 0 }
+.utility-inner > a { flex-shrink: 0; margin-inline-start: auto }
 .header-inner { min-height: 74px; display: grid; grid-template-columns: auto minmax(0,1fr) minmax(130px,230px) 44px; gap: 1.1rem; align-items: center; position: relative }
 .wordmark { font: 500 clamp(1.4rem,3vw,2.15rem)/1 var(--display); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .42rem; white-space: nowrap }
 .header-inner .wordmark { min-width: 0; max-width: min(22vw,19rem) }
