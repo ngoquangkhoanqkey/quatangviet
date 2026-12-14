@@ -108,7 +108,7 @@ export function storefront(pool) {
       ['/danh-muc-bai-viet/', postCats], ['/bai-viet/', posts]];
   }
 
-  function saveContact({ company_name, full_name, phone, email, message }) {
+  function saveContact({ company_name = '', full_name = '', phone = '', email = '', message = '' }) {
     return pool.execute('INSERT INTO contacts (company_name,full_name,phone,email,message) VALUES (?,?,?,?,?)',
       [company_name,full_name,phone,email,message]);
   }

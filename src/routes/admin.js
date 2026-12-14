@@ -26,6 +26,8 @@ export function adminRoutes(admin,web,orders) {
   routes.get('/media',admin.media);
   routes.post('/media/upload',upload.array('images',uploadLimit),csrf,admin.upload);
   routes.get('/contacts',admin.adminOnly,admin.contacts);
+  routes.get('/contacts/form',admin.adminOnly,admin.contactForm);
+  routes.post('/contacts/form',admin.adminOnly,csrf,admin.contactFormSave);
   routes.get('/contacts/:id',admin.adminOnly,admin.contact);
   routes.post('/contacts/:id',admin.adminOnly,csrf,admin.contactSave);
   routes.get('/orders',admin.adminOnly,orders.listing);

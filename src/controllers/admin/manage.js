@@ -1,13 +1,13 @@
 import { HttpError, notFound, pageNumber, rowId } from '../../utils/http.js';
 import { cloudinaryImage, foldVietnamese, mediaLabel, stringValue } from '../../utils/text.js';
 import { formToken } from '../../middlewares/security.js';
-import { isEmail } from '../../validators/contact.js';
+import { contactDateLimits, contactFields, contactFieldModes, contactFormKey, contactLabelMax, contactOrderMax, contactPlaceholderMax,
+  contactStatus, isEmail, readContactForm, validateContactEdit, validateContactForm } from '../../validators/contact.js';
 import { resources, settingFields, validateFields, validateGallery, datetimeDisplay } from '../../validators/resources.js';
 import { hashPassword, verifyPassword } from '../../services/password.js';
 import { uploadImages } from '../../services/uploads.js';
 import { cleanHtml } from '../../services/html.js';
 
-const contactStatus = { new:'Mới', processing:'Đang xử lý', resolved:'Đã xử lý' };
 const limit = 20;
 
 function resourceFor(req) {
@@ -197,17 +197,34 @@ export function adminController(model, config, mediaStorage) {
     view(req,res,'contacts',{title:'Liên hệ',...state,...result,pages:Math.ceil(result.total/limit)});
   }
 
-  async function contact(req,res) {
-    view(req,res,'contact',{title:'Chi tiết liên hệ',item:await model.get('contacts',rowId(req.params.id)),contactStatus});
+  async function contact(req,res,override) {
+    const item = await model.get('contacts',rowId(req.params.id));
+    const values = {...item,created_at:datetimeDisplay(item.created_at,true),...override?.raw};
+    view(req,res,'contact',{title:'Chi tiết liên hệ',item,values,errors:override?.errors ?? {},
+      contactDateLimits,contactFields,contactStatus});
   }
 
   async function contactSave(req,res) {
     const id = rowId(req.params.id);
-    const status = stringValue(req.body.status);
-    if (!Object.hasOwn(contactStatus,status)) throw new HttpError(422,'Trạng thái liên hệ không hợp lệ.');
-    await model.update('contacts',id,{status});
-    req.session.flash = { type:'success',text:'Đã cập nhật trạng thái.' };
+    const result = validateContactEdit(req.body);
+    if (Object.keys(result.errors).length) return contact(req,res.status(422),result);
+    await model.update('contacts',id,result.values);
+    req.session.flash = { type:'success',text:'Đã cập nhật liên hệ.' };
     res.redirect(303,'/admin/contacts/' + id);
+  }
+
+  async function contactForm(req,res,override) {
+    const values = override?.values ?? readContactForm((await model.settingValues())[contactFormKey]);
+    view(req,res,'contact-form',{title:'Cấu hình biểu mẫu liên hệ',values,errors:override?.errors ?? {},
+      contactFields,contactFieldModes,contactLabelMax,contactPlaceholderMax,contactOrderMax});
+  }
+
+  async function contactFormSave(req,res) {
+    const result = validateContactForm(req.body);
+    if (Object.keys(result.errors).length) return contactForm(req,res.status(422),result);
+    await model.saveSettings({[contactFormKey]:JSON.stringify(result.values)});
+    req.session.flash = { type:'success',text:'Đã cập nhật biểu mẫu liên hệ.' };
+    res.redirect(303,'/admin/contacts/form');
   }
 
   async function settings(req,res,override) {
@@ -252,5 +269,5 @@ export function adminController(model, config, mediaStorage) {
   }
 
   return { authenticate,adminOnly,login,loginSubmit,logout,dashboard,listing,editor,save,remove,
-    contacts,contact,contactSave,settings,settingsSave,media,upload };
+    contacts,contact,contactSave,contactForm,contactFormSave,settings,settingsSave,media,upload };
 }

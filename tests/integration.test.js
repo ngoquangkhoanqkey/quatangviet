@@ -228,7 +228,9 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.doesNotMatch((await guest('/',{expected:200})).text,new RegExp('Banner sửa '+prefix));
   });
 
-  await t.test('contact invalid, honeypot, successful persistence and status',async()=>{
+  await t.test('contact validation, honeypot, persistence and Admin editing',async()=>{
+    settingsChanged=true;
+    await pool.execute('UPDATE settings SET setting_value=? WHERE setting_key=?',['','contact_form']);
     const contactToken=csrf(await guest('/lien-he',{expected:200}));
     const form={_csrf:contactToken,full_name:'Khách '+prefix,email:prefix+'-lead@example.test',phone:'0901234567',message:'Nhu cầu tư vấn.'};
     await guest('/lien-he',{form:{...form,email:'invalid'},expected:422});
@@ -238,9 +240,61 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.equal(response.location,'/lien-he?sent=1');
     contactId=(await pool.execute('SELECT id FROM contacts WHERE email=?',[form.email]))[0][0].id;
     owned.contacts.push(contactId);
-    assert.match((await admin('/admin/contacts?q='+form.email,{expected:200})).text,new RegExp(prefix));
-    await admin('/admin/contacts/'+contactId,{form:{_csrf:token,status:'resolved'},expected:303});
-    assert.equal((await pool.execute('SELECT status FROM contacts WHERE id=?',[contactId]))[0][0].status,'resolved');
+    const inbox=(await admin('/admin/contacts?q='+form.email,{expected:200})).text;
+    assert.match(inbox,new RegExp(prefix));
+    assert.match(inbox,/href="\/admin\/contacts\/form"/);
+    const path='/admin/contacts/'+contactId;
+    const edit={company_name:'Công ty '+prefix,full_name:'Khách sửa '+prefix,phone:'0909876543',
+      email:prefix+'-edited@example.test',message:'Nội dung sửa',created_at:'2026-12-08T09:10:42',status:'processing'};
+    const invalid=await admin(path,{form:{_csrf:token,...edit,created_at:'2026-02-30T10:00'},expected:422});
+    assert.match(invalid.text,/Nhập ngày giờ gửi hợp lệ/);
+    assert.match(invalid.text,/Nội dung sửa/);
+    const [[original]]=await pool.execute('SELECT email,status FROM contacts WHERE id=?',[contactId]);
+    assert.deepEqual(original,{email:form.email,status:'new'});
+    await admin(path,{form:{_csrf:token,...edit},expected:303});
+    const [[saved]]=await pool.execute(`SELECT company_name,full_name,phone,email,message,status,
+      DATE_FORMAT(created_at,'%Y-%m-%d %H:%i:%s') AS created_at FROM contacts WHERE id=?`,[contactId]);
+    assert.deepEqual(saved,{...edit,created_at:'2026-12-08 02:10:42'});
+    assert.match((await admin(path,{expected:200})).text,/value="2026-12-08T09:10:42"/);
+    await admin(path,{form:{_csrf:token,status:'resolved'},expected:303});
+    const [[resolved]]=await pool.execute('SELECT email,status FROM contacts WHERE id=?',[contactId]);
+    assert.deepEqual(resolved,{email:edit.email,status:'resolved'});
+  });
+
+  await t.test('contact form configuration applies to both pages and public submissions',async()=>{
+    const path='/admin/contacts/form';
+    assert.match((await admin(path,{expected:200})).text,/Cấu hình biểu mẫu liên hệ/);
+    const settingsForm=(fields)=>Object.fromEntries(fields.flatMap(([name,label,mode,order,placeholder=''])=>[
+      [name+'_label',label],[name+'_mode',mode],[name+'_order',order],[name+'_placeholder',placeholder]
+    ]));
+    const fields=[['company_name','Đơn vị & đối tác','required','1','Tên doanh nghiệp của bạn'],
+      ['full_name','Họ và tên','hidden','2'],['phone','Điện thoại','hidden','3'],
+      ['email','Email nhận phản hồi','optional','4'],['message','Yêu cầu tư vấn','optional','2']];
+    const custom=settingsForm(fields);
+    await admin(path,{form:custom,expected:403});
+    await admin(path,{form:{_csrf:token,...custom},expected:303});
+    const hidden=settingsForm(fields.map(([name,label,,order])=>[name,label,'hidden',order]));
+    assert.match((await admin(path,{form:{_csrf:token,...hidden},expected:422})).text,/Hiển thị ít nhất một trường/);
+    assert.match((await admin(path,{expected:200})).text,/Đơn vị &amp; đối tác/);
+    const contactToken=csrf(await guest('/lien-he',{expected:200}));
+    for (const url of ['/','/lien-he']) {
+      const html=(await guest(url,{expected:200})).text;
+      assert.match(html,/Đơn vị &amp; đối tác \*/);
+      assert.match(html,/placeholder="Tên doanh nghiệp của bạn"/);
+      assert.doesNotMatch(html,/id="contact-(full_name|phone)"/);
+      assert.ok(html.indexOf('id="contact-message"') < html.indexOf('id="contact-email"'));
+      assert.doesNotMatch(html,/id="contact-(message|email)"[^>]*\brequired\b/);
+    }
+    assert.match((await guest('/lien-he',{form:{_csrf:contactToken},expected:422})).text,/Đơn vị &amp; đối tác là trường bắt buộc/);
+    const company='Đơn vị '+prefix;
+    await guest('/lien-he',{form:{_csrf:contactToken,company_name:company,full_name:'Trường đã ẩn',phone:'bad'},expected:303});
+    const [[saved]]=await pool.execute('SELECT id,full_name,email,phone,message FROM contacts WHERE company_name=?',[company]);
+    assert.ok(saved);
+    owned.contacts.push(saved.id);
+    assert.deepEqual(saved,{id:saved.id,full_name:'',email:'',phone:'',message:''});
+    assert.match((await admin('/admin/contacts',{expected:200})).text,new RegExp('Liên hệ #'+saved.id));
+    await admin('/admin/contacts/'+saved.id,{form:{_csrf:token,full_name:'',phone:'',email:'',message:'',status:'resolved'},expected:303});
+    assert.match((await admin('/admin/contacts/'+contactId,{expected:200})).text,new RegExp(prefix+'-edited@example.test'));
   });
 
   await t.test('cart, COD checkout, idempotent TiDB orders and Admin fulfillment',async()=>{
@@ -329,7 +383,8 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     await editor('/admin/login',{form:{_csrf:editToken,email:editorEmail,password},expected:303});
     const editSession=csrf(await editor('/admin',{expected:200}));
     await editor('/admin/products',{expected:200});
-    for(const path of ['/admin/users','/admin/settings','/admin/contacts','/admin/orders']) await editor(path,{expected:403});
+    for(const path of ['/admin/users','/admin/settings','/admin/contacts','/admin/contacts/form','/admin/orders']) await editor(path,{expected:403});
+    await editor('/admin/contacts/form',{form:{_csrf:editSession},expected:403});
     await editor('/admin/users',{form:{_csrf:editSession,name:'No'},expected:403});
     const adminCount=(await pool.query("SELECT COUNT(*) AS total FROM users WHERE role='admin' AND status='active'"))[0][0].total;
     if(adminCount===1) {

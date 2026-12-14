@@ -1,7 +1,7 @@
 import { notFound, pageNumber } from '../../utils/http.js';
 import { assetUrl, localHref, stringValue, sqlDate } from '../../utils/text.js';
 import { cleanHtml } from '../../services/html.js';
-import { validateContact } from '../../validators/contact.js';
+import { contactFormKey, validateContact, visibleContactFields } from '../../validators/contact.js';
 import { formToken } from '../../middlewares/security.js';
 import { themeStyles } from '../../services/theme.js';
 
@@ -51,7 +51,7 @@ export function storeController(model, config) {
     res.render('pages/home', { title:'Quà tặng & hương vị tuyển chọn', ...data, highlighted, groups,
       benefits:(site.benefits || '').split('\n').map(line=>line.trim()).filter(Boolean).slice(0,6),
       csrf: site.show_consultation !== '0' ? formToken(req) : '',
-      values:{}, errors:{}, sent: false });
+      formFields:visibleContactFields(site[contactFormKey]), values:{}, errors:{}, sent:false });
   }
 
   async function catalog(req, res) {
@@ -129,15 +129,17 @@ export function storeController(model, config) {
   }
 
   function contact(req, res, data = {}) {
+    const formFields = data.formFields ?? visibleContactFields(res.locals.site[contactFormKey]);
     res.render('pages/contact', { title:'Liên hệ ' + res.locals.siteName, csrf:formToken(req), sent:req.query.sent === '1',
       values:{ message:stringValue(req.query.san_pham).slice(0,174) ? 'Tôi muốn nhận tư vấn về ' + stringValue(req.query.san_pham).slice(0,174) + '.' : '' },
-      errors:{}, ...data });
+      errors:{}, ...data, formFields });
   }
 
   async function submitContact(req, res) {
     if (stringValue(req.body.website)) return res.redirect(303, '/lien-he?sent=1');
-    const { values, errors } = validateContact(req.body);
-    if (Object.keys(errors).length) return contact(req,res.status(422),{ values, errors, sent:false });
+    const formFields = visibleContactFields(res.locals.site[contactFormKey]);
+    const { values, errors } = validateContact(req.body,formFields);
+    if (Object.keys(errors).length) return contact(req,res.status(422),{ formFields, values, errors, sent:false });
     await model.saveContact(values);
     res.redirect(303, '/lien-he?sent=1');
   }

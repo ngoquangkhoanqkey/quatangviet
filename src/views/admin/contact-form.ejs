@@ -1,0 +1,41 @@
+<%- include('layout-start') %>
+<form class="card" method="post" action="/admin/contacts/form">
+ <input type="hidden" name="_csrf" value="<%= csrf %>">
+ <div class="card-body">
+  <p class="text-secondary">Áp dụng cho biểu mẫu trên trang chủ và trang Liên hệ. Trường có số thứ tự nhỏ hơn sẽ xuất hiện trước.</p>
+  <% if (errors.general) { %><div class="alert alert-danger" role="alert"><%= errors.general %></div><% } %>
+  <% for (const {name,label} of contactFields) { const field = values[name]; %>
+   <fieldset class="border-top pt-2 pb-3">
+    <legend class="float-none w-auto pe-2 h6"><%= label %></legend>
+    <div class="row g-2">
+     <% for (const [key,caption,columns,type] of [
+      ['label','Nhãn hiển thị','col-md-3','text'], ['placeholder','Gợi ý nhập','col-md-4','text'],
+      ['mode','Hiển thị','col-8 col-md-3','select'], ['order','Thứ tự','col-4 col-md-2','number']
+     ]) { const id = `${name}_${key}`; %>
+      <div class="<%= columns %>">
+       <label class="form-label" for="<%= id %>"><%= caption %></label>
+       <% if (type === 'select') { %>
+        <select class="form-select" id="<%= id %>" name="<%= id %>" required
+         <% if (errors[id]) { %>aria-invalid="true" aria-describedby="<%= id %>-error"<% } %>>
+         <% if (!Object.hasOwn(contactFieldModes,field.mode)) { %><option value="" selected>Chọn</option><% } %>
+         <% for (const [mode,text] of Object.entries(contactFieldModes)) { %><option value="<%= mode %>" <%= field.mode === mode ? 'selected' : '' %>><%= text %></option><% } %>
+        </select>
+       <% } else { %>
+        <input class="form-control" id="<%= id %>" name="<%= id %>" type="<%= type %>" value="<%= field[key] %>"
+         <%= key !== 'placeholder' ? 'required' : '' %>
+         <% if (type === 'number') { %>min="1" max="<%= contactOrderMax %>"<% } else { %>maxlength="<%= key === 'label' ? contactLabelMax : contactPlaceholderMax %>"<% } %>
+         <% if (errors[id]) { %>aria-invalid="true" aria-describedby="<%= id %>-error"<% } %>>
+       <% } %>
+       <% if (errors[id]) { %><div class="text-danger small" id="<%= id %>-error"><%= errors[id] %></div><% } %>
+      </div>
+     <% } %>
+    </div>
+   </fieldset>
+  <% } %>
+ </div>
+ <div class="card-footer admin-form-actions">
+  <button class="btn btn-givana">Lưu cấu hình</button>
+  <a class="btn btn-outline-secondary" href="/lien-he" target="_blank" rel="noopener">Xem biểu mẫu trên web <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+ </div>
+</form>
+<%- include('layout-end') %>

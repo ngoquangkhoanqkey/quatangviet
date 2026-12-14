@@ -1,16 +1,38 @@
 <%- include('layout-start') %>
-<div class="card"><div class="card-body"><dl class="row">
- <dt class="col-sm-3">Họ tên</dt><dd class="col-sm-9"><%= item.full_name %></dd>
- <dt class="col-sm-3">Công ty</dt><dd class="col-sm-9"><%= item.company_name || '—' %></dd>
- <dt class="col-sm-3">Điện thoại</dt><dd class="col-sm-9"><%= item.phone %></dd>
- <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><%= item.email %></dd>
- <dt class="col-sm-3">Nội dung</dt><dd class="col-sm-9 admin-message"><%= item.message %></dd>
- <dt class="col-sm-3">Ngày gửi</dt><dd class="col-sm-9"><%= formatDate(item.created_at) %></dd>
-</dl><form method="post" action="/admin/contacts/<%= item.id %>">
+<form class="card" method="post" action="/admin/contacts/<%= item.id %>" autocomplete="off">
  <input type="hidden" name="_csrf" value="<%= csrf %>">
- <label class="form-label" for="contact-status">Trạng thái</label>
- <select class="form-select mb-3" id="contact-status" name="status">
- <% for (const [key,label] of Object.entries(contactStatus)){ %><option value="<%= key %>" <%= item.status===key?'selected':'' %>><%= label %></option><% } %></select>
- <button class="btn btn-givana">Lưu trạng thái</button> <a class="btn btn-outline-secondary" href="/admin/contacts">Quay lại</a>
-</form></div></div>
+ <div class="card-body"><div class="row g-3">
+  <% for (const {name,label,type,min,max} of contactFields) { %>
+   <div class="<%= type === 'textarea' ? 'col-12' : 'col-md-6' %>">
+    <label class="form-label" for="contact-<%= name %>"><%= label %></label>
+    <% if (type === 'textarea') { %><textarea class="form-control" rows="5"
+    <% } else { %><input class="form-control" type="<%= type %>" value="<%= values[name] %>"<% } %>
+     id="contact-<%= name %>" name="<%= name %>" maxlength="<%= max %>"
+     <% if (min) { %>minlength="<%= min %>"<% } %>
+     <% if (errors[name]) { %>aria-invalid="true" aria-describedby="contact-<%= name %>-error"<% } %>><% if (type === 'textarea') { %><%= values[name] %></textarea><% } %>
+    <% if (errors[name]) { %><div class="text-danger small" id="contact-<%= name %>-error"><%= errors[name] %></div><% } %>
+   </div>
+  <% } %>
+  <div class="col-md-6">
+   <label class="form-label" for="contact-created-at">Ngày gửi (giờ Việt Nam)</label>
+   <input class="form-control" id="contact-created-at" name="created_at" type="datetime-local" step="1" required
+    min="<%= contactDateLimits.min %>" max="<%= contactDateLimits.max %>" value="<%= values.created_at %>"
+    <% if (errors.created_at) { %>aria-invalid="true" aria-describedby="contact-created-at-error"<% } %>>
+   <% if (errors.created_at) { %><div class="text-danger small" id="contact-created-at-error"><%= errors.created_at %></div><% } %>
+  </div>
+  <div class="col-md-6">
+   <label class="form-label" for="contact-status">Trạng thái</label>
+   <select class="form-select" id="contact-status" name="status" required
+    <% if (errors.status) { %>aria-invalid="true" aria-describedby="contact-status-error"<% } %>>
+    <% if (!Object.hasOwn(contactStatus,values.status)) { %><option value="" selected>Chọn trạng thái</option><% } %>
+    <% for (const [key,label] of Object.entries(contactStatus)) { %><option value="<%= key %>" <%= values.status === key ? 'selected' : '' %>><%= label %></option><% } %>
+   </select>
+   <% if (errors.status) { %><div class="text-danger small" id="contact-status-error"><%= errors.status %></div><% } %>
+  </div>
+ </div></div>
+ <div class="card-footer admin-form-actions">
+  <button class="btn btn-givana">Lưu thay đổi</button>
+  <a class="btn btn-outline-secondary" href="/admin/contacts">Quay lại</a>
+ </div>
+</form>
 <%- include('layout-end') %>

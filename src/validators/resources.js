@@ -1,9 +1,11 @@
 import { z } from 'zod';
-import { slugify, stringValue, safeImage, webHref, youtubeId, sqlDate } from '../utils/text.js';
+import { slugify, stringValue, safeImage, webHref, youtubeId, datetimeDisplay } from '../utils/text.js';
 import { cleanHtml, bodyPresent } from '../services/html.js';
 import { issuesByField } from './contact.js';
 import { validPassword } from '../services/password.js';
 import { isThemeColor, themeFields } from '../services/theme.js';
+
+export { datetimeDisplay };
 
 const text = (name, label, max, required = false, type = 'text') => ({ name, label, max, required, type });
 const choice = (name, label, choices, fallback = Object.keys(choices)[0]) => ({ name, label, type: 'choice', choices, fallback });
@@ -85,13 +87,7 @@ function asDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;
   const date = new Date(value + ':00+07:00');
   if (!Number.isFinite(date.getTime()) || +value.slice(0, 4) < 1971) return false;
-  const local = new Date(date.getTime() + 25200000).toISOString().slice(0, 16);
-  return value === local;
-}
-
-export function datetimeDisplay(value) {
-  if (!value) return '';
-  return new Date(sqlDate(value).getTime() + 25200000).toISOString().slice(0,16);
+  return value === datetimeDisplay(date);
 }
 
 function buildField(field, creating) {

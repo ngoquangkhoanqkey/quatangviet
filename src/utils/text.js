@@ -5,6 +5,11 @@ export const formatMoney = value => money.format(value);
 export const sqlDate = value => value instanceof Date ? value : new Date(value.replace(' ', 'T') + 'Z');
 export const formatDate = value => value ? date.format(sqlDate(value)) : '';
 
+export function datetimeDisplay(value, withSeconds = false) {
+  if (!value) return '';
+  return new Date(sqlDate(value).getTime() + 25200000).toISOString().slice(0, withSeconds ? 19 : 16);
+}
+
 export const foldVietnamese = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd');
 
 export function slugify(value) {

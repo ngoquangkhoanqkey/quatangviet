@@ -15,6 +15,7 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 | 07 · Kiểm thử | Đạt TiDB, Cloudinary và Playwright | 03–06 | Unit, integration, Playwright bảy viewport và kiểm tra riêng với dịch vụ ảnh thật. `tests/`, `scripts/browser-test.js`, `scripts/test-cloudinary.js`, `screenshots/`. |
 | 08 · Bàn giao | Đạt backup/restore trên TiDB | 07 | Tài liệu cài đặt và sản phẩm kết nối TiDB. Ubuntu/HTTPS chờ staging được cấp quyền. `ecosystem.config.cjs`, `scripts/backup.js`, `docs/`. |
 | Giỏ hàng và COD | Đạt trên TiDB và Playwright | 02–05 | Thêm, sửa, xóa hàng và đặt COD. Gửi lại cùng biểu mẫu chỉ ghi một đơn. Admin xem từng mặt hàng, tiến độ giao hàng và trạng thái thu tiền. `database/schema.sql`, `src/controllers/web/checkout.js`, `src/controllers/admin/orders.js`. |
+| Chỉnh sửa liên hệ và cấu hình biểu mẫu | Đạt trên TiDB và Playwright | 04, 05 | Admin sửa dữ liệu và ngày giờ gửi của từng yêu cầu. Cấu hình nhãn, gợi ý, thứ tự và chế độ hiển thị dùng chung cho trang chủ và trang Liên hệ. `src/controllers/admin/manage.js`, `src/validators/contact.js`. |
  
 ## Nhật ký
 
@@ -33,3 +34,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Cập nhật giao diện Admin gồm đăng nhập, menu theo nhóm, tổng quan với lối tắt tạo nội dung, danh sách có ảnh thu nhỏ và biểu mẫu Cấu hình chia theo nhóm.
 - Sửa việc trình duyệt giữ CSS cũ sau khi Render deploy HTML mới. URL CSS và JavaScript trên production mang dấu nhận diện theo nội dung tệp.
 - Bỏ thông báo mặc định ở đầu trang. Thanh trên cùng hiển thị khi có hotline hoặc thông báo được thiết lập trong Admin.
+- Ngày 14/12/2026, `npm test` đạt 11/11 và `npm run test:integration` đạt 12/12 trên `givana_test`. Playwright với Chrome đã lưu cấu hình qua Admin, gửi yêu cầu từ website, sửa yêu cầu đã lưu và kiểm tra bố cục trên màn hình 390 px và 1440 px.
