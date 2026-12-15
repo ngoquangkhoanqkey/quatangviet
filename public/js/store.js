@@ -44,16 +44,65 @@ if (hero && window.Swiper && hero.querySelectorAll('.swiper-slide').length>1) {
   });
   toggleLabel();
 }
+const productMotion=window.matchMedia('(prefers-reduced-motion: no-preference)');
+if (productMotion.matches && 'IntersectionObserver' in window) {
+  const observer=new IntersectionObserver(entries=>{
+    for (const {isIntersecting,target} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.add('product-card-enter');
+    }
+  },{threshold:.08});
+  for (const card of document.querySelectorAll('.product-card')) {
+    if (card.getBoundingClientRect().top>=window.innerHeight) observer.observe(card);
+  }
+}
+
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
-  const main=gallery.querySelector('[data-main-image]');
+  const zoom=gallery.querySelector('[data-zoom]');
   const dialog=gallery.querySelector('[data-image-dialog]');
-  for (const thumb of gallery.querySelectorAll('[data-thumb]')) thumb.addEventListener('click',()=>{
-    main.src=thumb.dataset.thumb;
-    main.alt=thumb.dataset.alt;
-    gallery.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+  let main=gallery.querySelector('[data-main-image]');
+  let selected=gallery.querySelector('[data-thumb][aria-pressed=true]');
+  let outgoing;
+  let selection=0;
+  for (const thumb of gallery.querySelectorAll('[data-thumb]')) thumb.addEventListener('click',async()=>{
+    const request=++selection;
+    if (thumb===selected) {
+      zoom.removeAttribute('aria-busy');
+      return;
+    }
+
+    zoom.setAttribute('aria-busy','true');
+    const next=main.cloneNode(false);
+    next.src=thumb.dataset.thumb;
+    next.alt=thumb.dataset.alt;
+    const ready=await next.decode().then(()=>true,()=>false);
+    if (request!==selection) return;
+    zoom.removeAttribute('aria-busy');
+    if (!ready) return;
+
+    outgoing?.remove();
+    const previous=main;
+    previous.replaceWith(next);
+    main=next;
+    selected?.setAttribute('aria-pressed','false');
     thumb.setAttribute('aria-pressed','true');
+    selected=thumb;
+
+    if (productMotion.matches && previous.naturalWidth) {
+      previous.classList.add('gallery-outgoing-image');
+      previous.removeAttribute('data-main-image');
+      previous.setAttribute('aria-hidden','true');
+      main.after(previous);
+      outgoing=previous;
+      const fade=previous.animate({opacity:[1,0]},{duration:220,easing:'ease-out',fill:'forwards'});
+      fade.onfinish=()=>{
+        previous.remove();
+        if (outgoing===previous) outgoing=null;
+      };
+    }
   });
-  gallery.querySelector('[data-zoom]').addEventListener('click',()=>{
+  zoom.addEventListener('click',()=>{
     const image=dialog.querySelector('img');
     image.src=main.src;
     image.alt=main.alt;

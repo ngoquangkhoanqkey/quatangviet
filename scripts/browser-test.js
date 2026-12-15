@@ -107,10 +107,14 @@ async function viewport([width,height]) {
       if(path==='/san-pham/hop-qua-an-nhien') {
         const thumbnails=page.locator('[data-thumb]');
         assert.ok(await thumbnails.count()>1);
+        const selectedImage=await thumbnails.nth(1).getAttribute('data-thumb');
         await thumbnails.nth(1).click();
+        await page.waitForFunction(src=>document.querySelector('[data-main-image]')?.getAttribute('src')===src,selectedImage);
         assert.equal(await thumbnails.nth(1).getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('.gallery-outgoing-image').count(),0);
         await page.getByRole('button',{name:'Phóng to ảnh sản phẩm'}).click();
         assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
+        assert.equal(await page.locator('dialog img').getAttribute('src'),new URL(selectedImage,origin).href);
         await page.keyboard.press('Escape');
       }
     }
@@ -139,7 +143,7 @@ try {
   watch(page,'Admin');
   await open(page,'/admin/login');
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Mật khẩu').fill(password);
+  await page.locator('input[name=password]').fill(password);
   await page.getByRole('button',{name:'Đăng nhập'}).click();
   await page.waitForURL('**/admin');
   assert.match(await page.title(),/Tổng quan/);
