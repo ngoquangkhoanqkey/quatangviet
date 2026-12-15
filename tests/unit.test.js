@@ -35,6 +35,9 @@ test('Render uses its public HTTPS origin when APP_URL is unset',()=>{
   assert.equal(config.host,'0.0.0.0');
   assert.equal(config.trustProxy,1);
   assert.equal(readConfig({...render,APP_URL:'  '}).origin,render.RENDER_EXTERNAL_URL);
+  const shop={...render,RENDER_EXTERNAL_URL:'https://quatangviet.onrender.com'};
+  assert.equal(readConfig(shop).origin,'https://quatangbal.vn');
+  assert.equal(readConfig({...shop,APP_URL:shop.RENDER_EXTERNAL_URL}).origin,'https://quatangbal.vn');
   const custom=readConfig({...render,APP_URL:'https://givana.example',HOST:'127.0.0.1',TRUST_PROXY:'0'});
   assert.equal(custom.origin,'https://givana.example');
   assert.equal(custom.host,'127.0.0.1');

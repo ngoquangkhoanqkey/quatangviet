@@ -3,20 +3,29 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
- <title><%= title %> | <%= siteName %></title>
- <% const summary = description || site.site_description; const canonical = new URL(path, origin).href; %>
+ <% const headline = searchTitle(seoTitle || title,siteName);
+ const summary = (description || site.site_description || '').replace(/\s+/gu,' ').trim();
+ const canonical = new URL(canonicalPath,origin).href;
+ const shareImage = searchImage(ogImage,origin) || searchImage(site.logo,origin); %>
+ <title><%= headline %></title>
  <% if (summary) { %><meta name="description" content="<%= summary %>"><meta property="og:description" content="<%= summary %>"><% } %>
- <meta property="og:title" content="<%= title %>">
+ <meta property="og:title" content="<%= headline %>">
  <meta property="og:url" content="<%= canonical %>">
- <meta property="og:type" content="<%= path.startsWith('/bai-viet/') ? 'article' : 'website' %>">
- <% if (ogImage) { %><meta property="og:image" content="<%= new URL(assetUrl(ogImage),origin).href %>"><% } %>
- <% if (noindex) { %><meta name="robots" content="noindex,nofollow"><% } else { %><link rel="canonical" href="<%= canonical %>"><% } %>
+ <meta property="og:type" content="<%= ogType %>">
+ <meta property="og:site_name" content="<%= siteName %>">
+ <meta property="og:locale" content="vi_VN">
+ <% if (shareImage) { %><meta property="og:image" content="<%= shareImage %>"><% } %>
+ <% if (noindex) { %><meta name="robots" content="<%= followLinks ? 'noindex,follow' : 'noindex,nofollow' %>"><% } else { %>
+ <meta name="robots" content="max-image-preview:large">
+ <link rel="canonical" href="<%= canonical %>">
+ <% if (canonicalPath === '/' && isGoogleVerification(site.google_site_verification)) { %><meta name="google-site-verification" content="<%= site.google_site_verification %>"><% } %>
+ <% } %>
  <link rel="icon" href="<%= site.favicon ? assetUrl(site.favicon) : staticAssetUrl('/vendor/bootstrap-icons/flower1.svg') %>">
  <% for (const data of structured) { if (!noindex) { %>
  <script type="application/ld+json"><%- JSON.stringify(data).replace(/</g,'\\u003c') %></script>
  <% }} %>
  <link rel="stylesheet" href="<%= staticAssetUrl('/vendor/bootstrap-icons/bootstrap-icons.min.css') %>">
- <link rel="stylesheet" href="<%= staticAssetUrl('/vendor/swiper.min.css') %>">
+ <% if (path === '/') { %><link rel="stylesheet" href="<%= staticAssetUrl('/vendor/swiper.min.css') %>"><% } %>
  <link rel="stylesheet" href="<%= staticAssetUrl('/css/variables.css') %>">
  <link rel="stylesheet" href="<%= staticAssetUrl('/css/base.css') %>">
  <link rel="stylesheet" href="<%= staticAssetUrl('/css/header.css') %>">

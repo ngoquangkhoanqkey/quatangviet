@@ -82,6 +82,29 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
       '/gioi-thieu','/lien-he','/chinh-sach-bao-mat','/chinh-sach-doi-tra','/huong-dan-dat-hang','/robots.txt','/sitemap.xml']) {
       await guest(path,{expected:200});
     }
+    const home = (await guest('/',{expected:200})).text;
+    assert.match(home,/"@type":"WebSite"/);
+    assert.match(home,/"@type":"Organization"/);
+    assert.match(home,/<meta name="description" content="[^"]+"/);
+    const second = (await guest('/san-pham?page=2&utm_source=qa',{expected:200})).text;
+    assert.ok(second.includes(`<link rel="canonical" href="${config.origin}/san-pham?page=2">`));
+    assert.match(second,/<a href="\/san-pham">Trang trước<\/a>/);
+    const first = (await guest('/san-pham/?page=1&sort=standard',{expected:200})).text;
+    assert.ok(first.includes(`<link rel="canonical" href="${config.origin}/san-pham">`));
+    for (const path of ['/san-pham?sort=priceAsc','/san-pham?brand=givana-selection','/tim-kiem?q=tra']) {
+      const html=(await guest(path,{expected:200})).text;
+      assert.match(html,/name="robots" content="noindex,follow"/);
+      assert.doesNotMatch(html,/rel="canonical"/);
+    }
+    await guest('/san-pham?page=999',{expected:404});
+    await guest('/bai-viet?page=999',{expected:404});
+    const robots = (await guest('/robots.txt',{expected:200})).text;
+    assert.ok(robots.includes(`Sitemap: ${config.origin}/sitemap.xml`));
+    assert.doesNotMatch(robots,/Disallow: \/tim-kiem/);
+    const sitemap=(await guest('/sitemap.xml',{expected:200})).text;
+    assert.ok(sitemap.includes(`<loc>${config.origin}/san-pham/hop-qua-an-nhien</loc>`));
+    assert.match(sitemap,/<image:image><image:loc>/);
+    assert.doesNotMatch(sitemap,/\/tim-kiem|\/admin|\/gio-hang/);
     assert.match((await guest('/tim-kiem?q=hat+dieu',{expected:200})).text,/Hạt điều rang mộc/);
     assert.match((await guest('/tim-kiem?q=GV-001',{expected:200})).text,/Hộp quà An Nhiên/);
     assert.match((await guest('/san-pham?min=20&max=1&sort=invalid',{expected:200})).text,/Khoảng giá chưa hợp lệ/);
@@ -165,6 +188,9 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     const detail=await guest('/san-pham/'+prefix,{expected:200});
     assert.match(detail.text,/105\.000/);
     assert.match(detail.text,new RegExp(mediaPaths[1]));
+    assert.ok(detail.text.includes(`<link rel="canonical" href="${config.origin}/san-pham/${prefix}">`));
+    assert.match(detail.text,/<meta name="description" content="Chi tiết thử nghiệm\."/);
+    assert.match(detail.text,/"offers":\{"@type":"Offer","price":105000,"priceCurrency":"VND"/);
     assert.match((await guest('/tim-kiem?q='+prefix,{expected:200})).text,/1 sản phẩm/);
     assert.match((await guest('/danh-muc/'+prefix+'?min=100000&max=110000&brand='+prefix,{expected:200})).text,/1 sản phẩm/);
     await admin('/admin/categories/'+child+'/delete',{form:{_csrf:token},expected:303});
@@ -185,6 +211,8 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.match((await guest('/danh-muc-bai-viet/'+prefix,{expected:200})).text,/Bài cập nhật/);
     const detail=await guest('/bai-viet/'+prefix,{expected:200});
     assert.match(detail.text,/Nội dung bài/);
+    assert.match(detail.text,/"@type":"Article"/);
+    assert.match(detail.text,/"dateModified":"\d{4}-\d{2}-\d{2}T/);
     assert.doesNotMatch(detail.text,/qa-only-marker/);
     assert.match((await guest('/sitemap.xml',{expected:200})).text,new RegExp('/bai-viet/'+prefix));
     await admin('/admin/posts/'+post+'/delete',{form:{_csrf:token},expected:303});
@@ -207,6 +235,8 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.match(settingsPage,/id="settings-contact-headings"/);
     const branding={...settings,_csrf:token,site_name:'BAL & '+prefix,logo:mediaPaths[0],
       utility_text:'Quà doanh nghiệp '+prefix,theme_primary:'#A51E28',theme_footer:'#ffffff',
+      home_meta_title:'Giỏ quà doanh nghiệp',site_description:'Danh mục quà tặng theo dịp.',
+      google_site_verification:'qa_verify-'+prefix,
       contact_page_title:'',contact_page_size:'',contact_page_color:'',
       contact_intro_title:'',contact_intro_size:'',contact_intro_color:''};
     await admin('/admin/settings',{form:{...branding,about_title:'',
@@ -234,6 +264,10 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.ok(customAbout.includes(authoredAbout));
     assert.ok(customAbout.includes('--moss:#a51e28'));
     const home=(await guest('/',{expected:200})).text;
+    assert.ok(home.includes('<title>Giỏ quà doanh nghiệp | BAL &amp; '+prefix+'</title>'));
+    assert.match(home,/name="description" content="Danh mục quà tặng theo dịp\."/);
+    assert.ok(home.includes('name="google-site-verification" content="qa_verify-'+prefix+'"'));
+    assert.doesNotMatch((await guest('/san-pham',{expected:200})).text,/name="google-site-verification"/);
     assert.doesNotMatch(home,/Kết nối &amp; hỗ trợ|Tư vấn &lt;theo yêu cầu&gt;/);
     for(const fragment of [mediaPaths[0],'Collection '+prefix,'data-video="123456789ab"','Quà doanh nghiệp '+prefix]) {
       assert.ok(home.includes(fragment));

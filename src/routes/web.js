@@ -10,7 +10,7 @@ export function webRoutes(web,checkout,config) {
   const checkoutLimit = rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:'draft-8',legacyHeaders:false,
     message:'Bạn đã gửi quá nhiều yêu cầu đặt hàng. Vui lòng thử lại sau.'});
   routes.get('/robots.txt',(req,res)=>res.type('text/plain').send(
-    'User-agent: *\nDisallow: /admin\nDisallow: /tim-kiem\nDisallow: /gio-hang\nDisallow: /thanh-toan\nDisallow: /dat-hang/\nSitemap: ' + config.origin + '/sitemap.xml\n'));
+    'User-agent: *\nDisallow: /admin\nDisallow: /gio-hang\nDisallow: /thanh-toan\nDisallow: /dat-hang/\nSitemap: ' + config.origin + '/sitemap.xml\n'));
   routes.get('/sitemap.xml',web.sitemap);
   routes.get('/',web.common,web.home);
   routes.get(['/san-pham','/tim-kiem','/danh-muc/:category','/thuong-hieu/:brand'],web.common,web.catalog);

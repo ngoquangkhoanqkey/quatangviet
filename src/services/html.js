@@ -25,3 +25,13 @@ export function bodyPresent(html) {
   const plain = sanitize(html, { allowedTags: [], allowedAttributes: {} });
   return Boolean(plain.replace(/&nbsp;/g, ' ').trim() || /<img\s/.test(html));
 }
+
+export function htmlSummary(html, limit = 170) {
+  const plain = sanitize(html.replace(/<\/(?:p|li|h[2-4]|blockquote|pre)>|<br\s*\/?>/gi, ' '), { allowedTags: [] })
+    .replace(/&(amp|lt|gt);/g, (_, entity) => ({amp:'&',lt:'<',gt:'>'}[entity])).replace(/\s+/gu, ' ').trim();
+  const characters = Array.from(plain);
+  if (characters.length <= limit) return plain;
+  const clipped = characters.slice(0, limit - 1).join('');
+  const end = clipped.lastIndexOf(' ');
+  return (end > limit * .75 ? clipped.slice(0,end) : clipped.trimEnd()) + '…';
+}

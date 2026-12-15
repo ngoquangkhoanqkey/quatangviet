@@ -5,6 +5,7 @@
  const contentFields=['about_title','about_image','about','benefits','privacy','returns','ordering'];
  const settingsSections=[
   ['identity','Thông tin website',field=>!field.group && !contactFields.includes(field.name) && !contentFields.includes(field.name) && !['checkbox','color'].includes(field.type)],
+  ['seo','SEO và Google Search Console',field=>field.group==='seo'],
   ['contact','Thông tin liên hệ',field=>contactFields.includes(field.name)],
   ['contact-headings','Tiêu đề trang Liên hệ',field=>field.group==='contact-headings'],
   ['content','Nội dung và chính sách',field=>contentFields.includes(field.name)],

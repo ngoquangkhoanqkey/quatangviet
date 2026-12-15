@@ -18,6 +18,7 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 | Chỉnh sửa liên hệ và cấu hình biểu mẫu | Đạt trên TiDB và Playwright | 04, 05 | Admin sửa dữ liệu và ngày giờ gửi của từng yêu cầu. Cấu hình nhãn, gợi ý, thứ tự và chế độ hiển thị dùng chung cho trang chủ và trang Liên hệ. `src/controllers/admin/manage.js`, `src/validators/contact.js`. |
 | Tiêu đề trang Liên hệ | Đạt trên TiDB và Playwright | 04, 05 | Admin cấu hình riêng nội dung, cỡ chữ và màu chữ của tiêu đề đầu trang và tiêu đề khung tư vấn. Có thể khôi phục giá trị mặc định cho từng ô. `src/views/admin/form.ejs`, `src/views/pages/contact.ejs`. |
 | Hiệu ứng sản phẩm | Đạt kiểm thử Playwright | 03, 04 | Thẻ xuất hiện khi cuộn tới và phản hồi khi rê chuột. Gallery giữ ảnh cũ đến khi ảnh kế tiếp tải xong, chuyển mờ và hỗ trợ giảm chuyển động. `public/css/product.css`, `public/js/store.js`. |
+| SEO Google cho Quà Tặng BAL | Đạt kiểm thử trên `givana_test` | 04, 06 | URL chính và sitemap dùng `quatangbal.vn`. Phân trang có URL riêng, trang lọc có `noindex` và sitemap có ảnh sản phẩm, bài viết. Admin cấu hình tiêu đề, mô tả trang chủ và mã xác minh Search Console. `src/services/seo.js`, `src/controllers/web/store.js`. |
  
 ## Nhật ký
 
@@ -39,3 +40,4 @@ Khi tiếp tục theo Prompt 09, đối chiếu tiêu chí và kết quả theo 
 - Ngày 14/12/2026, `npm test` đạt 11/11 và `npm run test:integration` đạt 12/12 trên `givana_test`. Playwright với Chrome đã lưu cấu hình qua Admin, gửi yêu cầu từ website, sửa yêu cầu đã lưu và kiểm tra bố cục trên màn hình 390 px và 1440 px.
 - Ngày 15/12/2026, `npm test` đạt 11/11 và `npm run test:integration` đạt 12/12 trên `givana_test`. Playwright với Chrome đã kiểm tra chọn màu, lưu hai tiêu đề, đọc cỡ chữ trên màn hình 390 px và 1440 px, và khôi phục mặc định.
 - Sau cập nhật hiệu ứng sản phẩm, `npm test` đạt 11/11. Playwright với Chrome trên `givana_test` đạt kiểm tra storefront ở bảy kích thước, giỏ hàng COD trên điện thoại và luồng Admin. Kiểm tra riêng ở 1440 px và 390 px đã xác nhận hover, cuộn, chọn ảnh liên tiếp, lỗi tải ảnh, phóng to và chế độ giảm chuyển động.
+- Kiểm tra HTTP trên `quatangbal.vn` ghi nhận canonical và sitemap của bản đang chạy trỏ tới `quatangviet.onrender.com`. Bản sửa đạt `npm test` 11/11 và `npm run test:integration` 12/12. Playwright kiểm tra cấu hình production với TiDB thử nghiệm, phân tích sitemap gồm 66 trang và 46 ảnh, đồng thời xác nhận canonical, phân trang và JSON-LD trên các trang mẫu.

@@ -6,9 +6,14 @@ Quy trình dành cho môi trường được người vận hành cấp quyền.
 
 Kết nối kho mã và chọn **Start Command** là `npm start`, **Health Check Path** là `/health`. Nhập các biến TiDB, Cloudinary và `SESSION_SECRET` trong mục **Environment**. Dùng `NODE_ENV=production`. Khi bỏ trống `APP_URL`, Givana lấy URL HTTPS từ `RENDER_EXTERNAL_URL`, lắng nghe trên `0.0.0.0` qua `PORT` và mặc định tin cậy một reverse proxy. [Biến môi trường Render](https://render.com/docs/environment-variables) · [Render Web Services](https://render.com/docs/web-services).
 
-Với bản deploy cũ báo “APP_URL phải dùng HTTPS trong production”, đặt `APP_URL` thành URL HTTPS công khai hiển thị trên trang dịch vụ và đặt `HOST=0.0.0.0`, `TRUST_PROXY=1`. Nếu các biến đó đã được đặt, chúng được ưu tiên. Sau khi tên miền riêng hoạt động với HTTPS, đổi `APP_URL` sang tên miền chính.
+Trên dịch vụ Quà Tặng BAL, đặt `APP_URL=https://quatangbal.vn`. Ứng dụng dùng giá trị này khi tạo URL chính, sitemap và dữ liệu có cấu trúc. Bản production cũng nhận diện `https://quatangviet.onrender.com` là tên miền phụ của Quà Tặng BAL và tạo các URL SEO theo `https://quatangbal.vn`. Với bản deploy cũ báo “APP_URL phải dùng HTTPS trong production”, dùng URL HTTPS công khai và đặt `HOST=0.0.0.0`, `TRUST_PROXY=1` cho cấu hình Render này.
 
 CSS và JavaScript trên production có mã phiên bản theo nội dung tệp. Sau khi cập nhật mã và deploy, trang mới tải đúng phiên bản ngay cả khi trình duyệt còn lưu tệp của bản trước.
+
+### Kiểm tra trên Google Search Console
+
+1. Kiểm tra mã nguồn trang chủ và một trang sản phẩm trên tên miền chính. Thẻ `rel="canonical"` và các thẻ `<loc>` trong `/sitemap.xml` phải dùng `https://quatangbal.vn`. `/robots.txt` phải dẫn tới sitemap cùng tên miền. [URL chính theo Google Search Central](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+2. Trong tài sản đã xác minh của `quatangbal.vn`, mở **Sơ đồ trang web** và gửi `https://quatangbal.vn/sitemap.xml`. Dùng **Kiểm tra URL** cho trang chủ và các trang sản phẩm ưu tiên. [Hướng dẫn gửi sitemap của Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 
 ## Ubuntu
 

@@ -4,6 +4,7 @@ import { cleanHtml, bodyPresent } from '../services/html.js';
 import { issuesByField } from './contact.js';
 import { validPassword } from '../services/password.js';
 import { contactHeadingSize, isThemeColor, themeFields } from '../services/theme.js';
+import { isGoogleVerification } from '../services/seo.js';
 
 export { datetimeDisplay };
 
@@ -66,7 +67,10 @@ export const resources = {
 
 export const settingFields = [
   text('site_name','Tên website',80,true), media('logo','Logo'), media('favicon','Favicon'),
-  text('site_description','Mô tả SEO mặc định',320), text('hotline','Hotline',24,false,'phone'),
+  { ...text('home_meta_title','Tiêu đề SEO trang chủ',120), group:'seo' },
+  { ...text('site_description','Mô tả SEO trang chủ',320,false,'textarea'), group:'seo' },
+  { ...text('google_site_verification','Mã xác minh Google Search Console',150,false,'google-verification'), group:'seo' },
+  text('hotline','Hotline',24,false,'phone'),
   text('zalo','Liên kết Zalo',250,false,'external'), text('email','Email',254,false,'email'),
   text('address','Địa chỉ',250), text('facebook','Facebook',250,false,'external'),
   text('instagram','Instagram',250,false,'external'), text('footer','Mô tả ở chân trang',350),
@@ -118,6 +122,7 @@ function buildField(field, creating) {
     case 'color': return schema.refine(value => !value || isThemeColor(value), `${label} cần ở dạng #RRGGBB.`)
       .transform(value => value.toLowerCase());
     case 'media': return schema.refine(value => !value || safeImage(value), invalid);
+    case 'google-verification': return schema.refine(value => !value || isGoogleVerification(value), 'Nhập giá trị content trong thẻ xác minh của Google.');
     case 'url': return schema.refine(value => !value || webHref(value), invalid);
     case 'external': return schema.refine(value => !value || (/^https:\/\//.test(value) && webHref(value)), invalid);
     case 'youtube': return schema.refine(value => Boolean(youtubeId(value)), 'Nhập URL YouTube hợp lệ.');

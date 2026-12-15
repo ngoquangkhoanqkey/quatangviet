@@ -17,6 +17,7 @@ import { notFound } from './utils/http.js';
 import { createCloudinaryStorage } from './services/cloudinary.js';
 import { cartCount } from './services/cart.js';
 import { createStaticAssetUrl } from './utils/static-assets.js';
+import { isGoogleVerification, searchImage, searchTitle } from './services/seo.js';
 
 const root = new URL('../',import.meta.url);
 const publicRoot = new URL('public/',root);
@@ -33,6 +34,7 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
   const orderAdmin = orderAdminController(orders);
   app.locals.sessionStore = store;
   app.locals.staticAssetUrl = createStaticAssetUrl(publicRoot,config.production);
+  Object.assign(app.locals,{isGoogleVerification,searchImage,searchTitle});
   app.set('views',fileURLToPath(new URL('src/views',root)));
   app.set('view engine','ejs');
   app.set('trust proxy',config.trustProxy);
@@ -65,8 +67,9 @@ export function createApp(config,pool,{ mediaStorage = createCloudinaryStorage(c
   app.use((req,res,next)=>{
     const path=req.path;
     if (['/','/lien-he'].includes(path)) res.set('Cache-Control','no-store');
-    Object.assign(res.locals,{origin:config.origin,path,site:{},siteName:'Givana',theme:'',categories:[],brands:[],search:'',
-      description:'',ogImage:'',noindex:false,structured:[],crumbs:[],cartCount:cartCount(req.session.cart),cartCsrf:'',
+    Object.assign(res.locals,{origin:config.origin,path,canonicalPath:path.replace(/\/+$/,'').toLowerCase() || '/',
+      site:{},siteName:'Givana',theme:'',categories:[],brands:[],search:'',seoTitle:'',description:'',ogImage:'',ogType:'website',
+      noindex:false,followLinks:false,structured:[],crumbs:[],cartCount:cartCount(req.session.cart),cartCsrf:'',
       assetUrl,formatDate,formatMoney,youtubeId,webHref});
     next();
   });

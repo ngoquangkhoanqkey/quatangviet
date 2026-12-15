@@ -100,9 +100,9 @@ export function storefront(pool) {
     const [cats, brands, products, postCats, posts] = await Promise.all([
       rows(activeCategories + 'SELECT c.slug FROM categories c JOIN active_categories a ON a.id=c.id'),
       rows("SELECT slug FROM brands WHERE status='active'"),
-      rows(activeCategories + 'SELECT p.slug,p.updated_at' + productFrom + ' WHERE ' + productVisible),
+      rows(activeCategories + 'SELECT p.slug,p.updated_at,p.thumbnail' + productFrom + ' WHERE ' + productVisible),
       rows("SELECT slug FROM post_categories WHERE status='active'"),
-      rows('SELECT p.slug,p.updated_at' + postFrom + ' WHERE ' + postVisible)
+      rows('SELECT p.slug,p.updated_at,p.thumbnail' + postFrom + ' WHERE ' + postVisible)
     ]);
     return [['/danh-muc/', cats], ['/thuong-hieu/', brands], ['/san-pham/', products],
       ['/danh-muc-bai-viet/', postCats], ['/bai-viet/', posts]];

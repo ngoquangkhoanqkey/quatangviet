@@ -6,8 +6,8 @@
  <% if (items.length) { %><div class="article-grid"><% for (const item of items) { %><%- include('../partials/article-card',{item}) %><% } %></div>
  <% } else { %><div class="empty"><p>Chưa có bài viết trong danh mục này.</p></div><% } %>
  <% if (page>1 || hasNext) { %><nav class="pager" aria-label="Phân trang">
- <% if(page>1){ %><a href="<%= path %>?page=<%= page-1 %>">Trang trước</a><% } %>
- <span>Trang <%= page %></span><% if(hasNext){ %><a href="<%= path %>?page=<%= page+1 %>">Trang sau</a><% } %>
+ <% if(page>1){ %><a href="<%= pageLink(page-1) %>">Trang trước</a><% } %>
+ <span>Trang <%= page %></span><% if(hasNext){ %><a href="<%= pageLink(page+1) %>">Trang sau</a><% } %>
  </nav><% } %>
 </div>
 <%- include('../partials/footer') %>

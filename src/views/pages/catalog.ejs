@@ -2,7 +2,7 @@
 <div class="shell section-inner">
  <%- include('../partials/breadcrumbs') %>
  <div class="page-heading"><h1><%= title %></h1>
- <% if (description) { %><p><%= description %></p><% } %></div>
+ <% if (intro) { %><p><%= intro %></p><% } %></div>
  <% if (children.length) { %><div class="pills" aria-label="Danh mục">
  <% for (const child of children) { %><a href="/danh-muc/<%= child.slug %>"><%= child.name %></a><% } %>
  </div><% } %>

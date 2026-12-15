@@ -18,6 +18,11 @@ Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập đơn 
 
 Trong **Cấu hình**, dùng các liên kết trên đầu biểu mẫu để đến đúng nhóm thông tin. Chọn **Màu giao diện website** để chỉnh màu chính, điểm nhấn, nền, thẻ, chữ, menu và chân trang. Sau khi bấm **Lưu thay đổi**, màu được lưu vào TiDB và áp dụng khi tải lại website.
 
+## SEO và Google Search Console
+
+- Vào **Cấu hình → SEO và Google Search Console** để sửa tiêu đề và mô tả trang chủ. Viết ngắn gọn theo nhóm quà khách có thể tìm thấy trên trang. Trong từng **Sản phẩm** và **Bài viết**, điền tiêu đề và mô tả SEO riêng khi cần. Khi để trống, website lấy nội dung từ tên, mô tả ngắn hoặc nội dung chi tiết. [Tiêu đề kết quả tìm kiếm của Google](https://developers.google.com/search/docs/appearance/title-link) · [Mô tả kết quả tìm kiếm](https://developers.google.com/search/docs/appearance/snippet).
+- Nếu xác minh tài sản tiền tố URL bằng thẻ HTML, dán giá trị `content` vào ô **Mã xác minh Google Search Console**, lưu rồi xác minh trên Google. Với tài sản miền, thực hiện xác minh DNS theo hướng dẫn của Search Console. [Các phương thức xác minh của Google](https://support.google.com/webmasters/answer/9008080?hl=vi).
+
 ## Xử lý đơn COD
 
 1. Mở **Đơn hàng** và tìm theo mã đơn, tên khách hoặc điện thoại. Có thể lọc theo trạng thái.

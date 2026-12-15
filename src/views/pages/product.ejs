@@ -5,7 +5,7 @@
  <div class="product-detail">
   <div class="gallery" data-gallery>
    <button class="gallery-main" type="button" data-zoom aria-label="Phóng to ảnh sản phẩm">
-    <img data-main-image src="<%= assetUrl(images[0]?.image_path) %>" alt="<%= images[0]?.alt_text || item.name %>" width="720" height="720">
+    <img data-main-image src="<%= assetUrl(images[0]?.image_path) %>" alt="<%= images[0]?.alt_text || item.name %>" width="720" height="720" fetchpriority="high">
     <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
    </button>
    <% if (images.length>1) { %><div class="thumbs" aria-label="Ảnh sản phẩm">
