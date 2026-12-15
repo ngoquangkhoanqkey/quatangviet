@@ -3,7 +3,7 @@ import { assetUrl, localHref, stringValue, sqlDate } from '../../utils/text.js';
 import { cleanHtml } from '../../services/html.js';
 import { contactFormKey, validateContact, visibleContactFields } from '../../validators/contact.js';
 import { formToken } from '../../middlewares/security.js';
-import { themeStyles } from '../../services/theme.js';
+import { contactHeadingStyle, themeStyles } from '../../services/theme.js';
 
 const pageSize = 12;
 const cartFormPage = /^\/(?:$|(?:san-pham|danh-muc|thuong-hieu)(?:\/|$)|(?:tim-kiem|gio-hang|thanh-toan)\/?$)/;
@@ -129,8 +129,13 @@ export function storeController(model, config) {
   }
 
   function contact(req, res, data = {}) {
-    const formFields = data.formFields ?? visibleContactFields(res.locals.site[contactFormKey]);
-    res.render('pages/contact', { title:'Liên hệ ' + res.locals.siteName, csrf:formToken(req), sent:req.query.sent === '1',
+    const { site, siteName } = res.locals;
+    const formFields = data.formFields ?? visibleContactFields(site[contactFormKey]);
+    res.render('pages/contact', { title:stringValue(site.contact_page_title) || 'Liên hệ ' + siteName,
+      titleStyle:contactHeadingStyle(site.contact_page_size,site.contact_page_color),
+      introTitle:stringValue(site.contact_intro_title) || 'Tư vấn quà tặng',
+      introStyle:contactHeadingStyle(site.contact_intro_size,site.contact_intro_color),
+      csrf:formToken(req), sent:req.query.sent === '1',
       values:{ message:stringValue(req.query.san_pham).slice(0,174) ? 'Tôi muốn nhận tư vấn về ' + stringValue(req.query.san_pham).slice(0,174) + '.' : '' },
       errors:{}, ...data, formFields });
   }

@@ -10,6 +10,18 @@ export const themeFields = [
 
 export const isThemeColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 
+export const contactHeadingSize = { min:16, max:120 };
+
+export function contactHeadingStyle(size, color) {
+  const pixels = Number(size);
+  const styles = [];
+  if (Number.isInteger(pixels) && pixels >= contactHeadingSize.min && pixels <= contactHeadingSize.max) {
+    styles.push(`font-size:max(1rem,calc(${pixels}px * var(--contact-heading-scale,1)))`);
+  }
+  if (isThemeColor(color)) styles.push(`color:${color}`);
+  return styles.join(';');
+}
+
 function luminance(hex) {
   const channels = [1,3,5].map(index => {
     const value = parseInt(hex.slice(index,index+2),16)/255;

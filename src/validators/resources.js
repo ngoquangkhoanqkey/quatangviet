@@ -3,7 +3,7 @@ import { slugify, stringValue, safeImage, webHref, youtubeId, datetimeDisplay } 
 import { cleanHtml, bodyPresent } from '../services/html.js';
 import { issuesByField } from './contact.js';
 import { validPassword } from '../services/password.js';
-import { isThemeColor, themeFields } from '../services/theme.js';
+import { contactHeadingSize, isThemeColor, themeFields } from '../services/theme.js';
 
 export { datetimeDisplay };
 
@@ -73,6 +73,12 @@ export const settingFields = [
   text('utility_text','Thông báo trên đầu trang',120),
   text('about_title','Tiêu đề trang Giới thiệu',120),
   media('about_image','Ảnh giới thiệu'), text('about','Nội dung trang Giới thiệu',60000,false,'rich'),
+  { ...text('contact_page_title','Nội dung tiêu đề chính',120), group:'contact-headings' },
+  { name:'contact_page_size', label:'Cỡ chữ tiêu đề chính (px)', type:'number', ...contactHeadingSize, group:'contact-headings' },
+  { name:'contact_page_color', label:'Màu chữ tiêu đề chính', type:'color', group:'contact-headings' },
+  { ...text('contact_intro_title','Nội dung tiêu đề tư vấn',120), group:'contact-headings' },
+  { name:'contact_intro_size', label:'Cỡ chữ tiêu đề tư vấn (px)', type:'number', ...contactHeadingSize, group:'contact-headings' },
+  { name:'contact_intro_color', label:'Màu chữ tiêu đề tư vấn', type:'color', group:'contact-headings' },
   text('benefits','Ưu điểm dịch vụ trên trang chủ',1200,false,'textarea'),
   text('privacy','Chính sách bảo mật',60000,false,'rich'),
   text('returns','Chính sách đổi trả',60000,false,'rich'),
@@ -97,9 +103,12 @@ function buildField(field, creating) {
   if (type === 'choice') return z.enum(Object.keys(field.choices), invalid).default(fallback);
   if (type === 'checkbox') return z.string().transform(value => value === '1' ? 1 : 0);
   if (type === 'number' || type === 'relation') {
+    const min = field.min ?? (type === 'number' ? 0 : 1);
+    const upper = max ?? 4294967295;
+    const range = `${label} cần là số nguyên từ ${min} đến ${upper}.`;
     return z.string().refine(value => !value || /^\d+$/.test(value), invalid)
       .transform(value => value ? Number(value) : fallback ?? null)
-      .pipe(z.number().int().min(type === 'number' ? 0 : 1).max(max ?? 4294967295).nullable()
+      .pipe(z.number().int().min(min,range).max(upper,range).nullable()
         .refine(value => !required || value !== null, `Chọn ${label.toLowerCase()}.`));
   }
   let schema = z.string();

@@ -2,7 +2,10 @@
 <form class="card" method="post" action="/admin/contacts/form">
  <input type="hidden" name="_csrf" value="<%= csrf %>">
  <div class="card-body">
-  <p class="text-secondary">Áp dụng cho biểu mẫu trên trang chủ và trang Liên hệ. Trường có số thứ tự nhỏ hơn sẽ xuất hiện trước.</p>
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+   <p class="text-secondary mb-0">Áp dụng cho biểu mẫu trên trang chủ và trang Liên hệ. Trường có số thứ tự nhỏ hơn sẽ xuất hiện trước.</p>
+   <a class="btn btn-sm btn-outline-secondary" href="/admin/settings#settings-contact-headings">Chỉnh tiêu đề trang Liên hệ</a>
+  </div>
   <% if (errors.general) { %><div class="alert alert-danger" role="alert"><%= errors.general %></div><% } %>
   <% for (const {name,label} of contactFields) { const field = values[name]; %>
    <fieldset class="border-top pt-2 pb-3">

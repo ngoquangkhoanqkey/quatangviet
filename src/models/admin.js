@@ -125,8 +125,9 @@ export function adminModel(pool) {
   async function saveSettings(data) {
     await transaction(async db => {
       for (const [key,value] of Object.entries(data)) {
+        const stored = String(value ?? '');
         await db.execute('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ' +
-          'ON DUPLICATE KEY UPDATE setting_value=?', [key,String(value),String(value)]);
+          'ON DUPLICATE KEY UPDATE setting_value=?', [key,stored,stored]);
       }
     });
   }

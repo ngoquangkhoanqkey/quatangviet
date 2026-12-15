@@ -41,6 +41,16 @@ if (editorForm) {
   const status=editorForm.querySelector('[data-upload-status]');
   const galleryValue=editorForm.querySelector('[data-gallery-value]');
   const editors=[];
+  for (const group of editorForm.querySelectorAll('[data-optional-color]')) {
+    const text=group.querySelector('[type=text]');
+    const picker=group.querySelector('[type=color]');
+    picker.hidden=false;
+    picker.addEventListener('input',()=>{ text.value=picker.value; });
+    text.addEventListener('input',()=>{
+      if (!text.value) picker.value=picker.dataset.defaultColor;
+      else if (text.validity.valid) picker.value=text.value;
+    });
+  }
   function chooseFiles(multiple=false) {
     return new Promise(resolve=>{
       const input=document.createElement('input');

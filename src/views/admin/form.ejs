@@ -4,11 +4,12 @@
  const contactFields=['hotline','zalo','email','address','facebook','instagram'];
  const contentFields=['about_title','about_image','about','benefits','privacy','returns','ordering'];
  const settingsSections=[
-  ['identity','Thông tin website',field=>!contactFields.includes(field.name) && !contentFields.includes(field.name) && !['checkbox','color'].includes(field.type)],
+  ['identity','Thông tin website',field=>!field.group && !contactFields.includes(field.name) && !contentFields.includes(field.name) && !['checkbox','color'].includes(field.type)],
   ['contact','Thông tin liên hệ',field=>contactFields.includes(field.name)],
+  ['contact-headings','Tiêu đề trang Liên hệ',field=>field.group==='contact-headings'],
   ['content','Nội dung và chính sách',field=>contentFields.includes(field.name)],
   ['display','Hiển thị trang chủ',field=>field.type==='checkbox'],
-  ['colors','Màu giao diện website',field=>field.type==='color']
+  ['colors','Màu giao diện website',field=>field.type==='color' && !field.group]
  ];
  const sections=key==='settings'
   ? settingsSections.map(([id,label,filter])=>({id,label,fields:resource.fields.filter(filter)}))
@@ -23,15 +24,27 @@
  <% } %>
  <div class="card-body"><div class="row g-3">
  <% for (const section of sections) { %>
- <% if (section.label) { %><div class="col-12 admin-form-section" id="settings-<%= section.id %>"><h2><%= section.label %></h2></div><% } %>
+ <% if (section.label) { %><div class="col-12 admin-form-section" id="settings-<%= section.id %>">
+  <h2><%= section.label %></h2>
+  <% if (section.id==='contact-headings') { %><p class="text-secondary small mb-0">Để trống từng ô để dùng giá trị mặc định.</p><% } %>
+ </div><% } %>
  <% for (const field of section.fields) { const value=values[field.name]??field.fallback??''; const fieldId='field-'+field.name;
  const wide=['textarea','rich'].includes(field.type); %>
- <div class="<%= wide?'col-12':field.type==='color'?'col-sm-6 col-lg-4':'col-md-6' %>">
+ <div class="<%= wide?'col-12':field.group==='contact-headings'?'col-md-4':field.type==='color'?'col-sm-6 col-lg-4':'col-md-6' %>">
   <% if(field.type==='checkbox'){ %>
    <div class="form-check pt-2"><input class="form-check-input" type="checkbox" id="<%= fieldId %>" name="<%= field.name %>" value="1" <%= Number(value)===1?'checked':'' %>><label class="form-check-label" for="<%= fieldId %>"><%= field.label %></label></div>
   <% } else { %>
    <label class="form-label" for="<%= fieldId %>"><%= field.label %><%= field.required?' *':'' %></label>
-   <% if(field.type==='color'){ %>
+   <% if(field.type==='color' && !field.fallback){
+     const validHex=/^#[0-9a-f]{6}$/i;
+     const defaultColor=validHex.test(values.theme_text) ? values.theme_text : '#282c22'; %>
+    <div class="input-group" data-optional-color>
+     <input class="form-control" id="<%= fieldId %>" name="<%= field.name %>" type="text" value="<%= value %>"
+      maxlength="7" pattern="#[0-9A-Fa-f]{6}" placeholder="#RRGGBB" spellcheck="false">
+     <input class="form-control form-control-color flex-grow-0" type="color" aria-label="Chọn <%= field.label.toLowerCase() %>"
+      value="<%= validHex.test(value) ? value : defaultColor %>" data-default-color="<%= defaultColor %>" hidden>
+    </div>
+   <% } else if(field.type==='color'){ %>
     <input class="form-control form-control-color" id="<%= fieldId %>" name="<%= field.name %>" type="color"
      value="<%= /^#[0-9a-f]{6}$/i.test(value) ? value : field.fallback %>">
    <% } else if(field.type==='choice'){ %><select class="form-select" id="<%= fieldId %>" name="<%= field.name %>">
@@ -51,7 +64,7 @@
    <% } else { const nativeType={number:'number',email:'email',datetime:'datetime-local',password:'password'}[field.type]||'text'; %>
    <input class="form-control" id="<%= fieldId %>" name="<%= field.name %>" type="<%= nativeType %>" value="<%= field.type==='password'?'':value %>"
     <%= field.required || (field.type==='password'&&!id)?'required':'' %>
-    <% if(field.type==='number'){ %>min="0" max="<%= field.max %>"<% } else if(field.max){ %>maxlength="<%= field.max %>"<% } %>
+    <% if(field.type==='number'){ %>min="<%= field.min ?? 0 %>" max="<%= field.max %>"<% } else if(field.max){ %>maxlength="<%= field.max %>"<% } %>
     <% if(field.type==='password'){ %>autocomplete="new-password" minlength="12" maxlength="72"<% } %>>
    <% } %>
   <% } %>

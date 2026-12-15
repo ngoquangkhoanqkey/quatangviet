@@ -202,9 +202,13 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     await insert('videos',{title:'Video '+prefix,youtube_url:'https://youtu.be/123456789ab',thumbnail:mediaPaths[0],status:'active'});
     await admin('/admin/videos',{form:{_csrf:token,title:'Invalid',youtube_url:'https://example.test/watch?v=123456789ab'},expected:422});
     settingsChanged=true;
-    assert.match((await admin('/admin/settings',{expected:200})).text,/name="theme_primary" type="color"/);
+    const settingsPage=(await admin('/admin/settings',{expected:200})).text;
+    assert.match(settingsPage,/name="theme_primary" type="color"/);
+    assert.match(settingsPage,/id="settings-contact-headings"/);
     const branding={...settings,_csrf:token,site_name:'BAL & '+prefix,logo:mediaPaths[0],
-      utility_text:'Quà doanh nghiệp '+prefix,theme_primary:'#A51E28',theme_footer:'#ffffff'};
+      utility_text:'Quà doanh nghiệp '+prefix,theme_primary:'#A51E28',theme_footer:'#ffffff',
+      contact_page_title:'',contact_page_size:'',contact_page_color:'',
+      contact_intro_title:'',contact_intro_size:'',contact_intro_color:''};
     await admin('/admin/settings',{form:{...branding,about_title:'',
       about:'<p>Givana giới thiệu những lựa chọn quà tặng và hương vị để sẻ chia.</p>'},expected:303});
     const about=(await guest('/gioi-thieu',{expected:200})).text;
@@ -212,18 +216,32 @@ test('admin and storefront persist workflows in the isolated TiDB database',{tim
     assert.ok(about.includes('<p>BAL &amp; '+prefix+' giới thiệu những lựa chọn'));
     assert.ok(about.includes('--moss:#a51e28'));
     assert.ok(about.includes('--on-footer:#000000'));
-    assert.ok((await guest('/lien-he',{expected:200})).text.includes('<h1>Liên hệ BAL &amp; '+prefix+'</h1>'));
+    const defaultContact=(await guest('/lien-he',{expected:200})).text;
+    assert.ok(defaultContact.includes('<h1>Liên hệ BAL &amp; '+prefix+'</h1>'));
+    assert.ok(defaultContact.includes('<h2>Tư vấn quà tặng</h2>'));
     const authoredAbout='<p>Giới thiệu cập nhật '+prefix+' với đối tác Givana.</p>';
-    await admin('/admin/settings',{form:{...branding,about_title:'Câu chuyện BAL',about:authoredAbout},expected:303});
+    const content={...branding,about_title:'Câu chuyện BAL',about:authoredAbout};
+    const contactHeadings={contact_page_title:'Kết nối & hỗ trợ',contact_page_size:'72',contact_page_color:'#A51E28',
+      contact_intro_title:'Tư vấn <theo yêu cầu>',contact_intro_size:'40',contact_intro_color:'#283E62'};
+    await admin('/admin/settings',{form:{...content,...contactHeadings},expected:303});
+    await admin('/admin/settings',{form:{...content,...contactHeadings,contact_page_size:'121',contact_intro_color:'blue'},expected:422});
+    const customContact=(await guest('/lien-he',{expected:200})).text;
+    assert.match(customContact,/<h1 style="font-size:[^"]*72px[^"]*;color:#a51e28">Kết nối &amp; hỗ trợ<\/h1>/);
+    assert.match(customContact,/<h2 style="font-size:[^"]*40px[^"]*;color:#283e62">Tư vấn &lt;theo yêu cầu&gt;<\/h2>/);
     await admin('/admin/settings',{form:{...branding,theme_primary:'red; background:white'},expected:422});
     const customAbout=(await guest('/gioi-thieu',{expected:200})).text;
     assert.ok(customAbout.includes('<h1>Câu chuyện BAL</h1>'));
     assert.ok(customAbout.includes(authoredAbout));
     assert.ok(customAbout.includes('--moss:#a51e28'));
     const home=(await guest('/',{expected:200})).text;
+    assert.doesNotMatch(home,/Kết nối &amp; hỗ trợ|Tư vấn &lt;theo yêu cầu&gt;/);
     for(const fragment of [mediaPaths[0],'Collection '+prefix,'data-video="123456789ab"','Quà doanh nghiệp '+prefix]) {
       assert.ok(home.includes(fragment));
     }
+    await admin('/admin/settings',{form:content,expected:303});
+    const resetContact=(await guest('/lien-he',{expected:200})).text;
+    assert.ok(resetContact.includes('<h1>Liên hệ BAL &amp; '+prefix+'</h1>'));
+    assert.ok(resetContact.includes('<h2>Tư vấn quà tặng</h2>'));
     await admin('/admin/banners/'+banner+'/delete',{form:{_csrf:token},expected:303});
     assert.doesNotMatch((await guest('/',{expected:200})).text,new RegExp('Banner sửa '+prefix));
   });

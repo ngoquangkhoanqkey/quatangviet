@@ -11,7 +11,8 @@ Mở `/admin` và đăng nhập tài khoản được tạo bằng `npm run admi
 7. Trong **Cấu hình**, chỉnh tên website, logo, favicon, thông tin liên hệ, mạng xã hội, giới thiệu, chính sách và các phần trang chủ. Để trống **Tiêu đề trang Giới thiệu** nếu muốn dùng “Giới thiệu” kèm tên website. Dùng **Thông báo trên đầu trang** để nhập thông báo riêng và tắt **Nhãn dữ liệu minh họa** khi đã cập nhật nội dung công ty.
 8. Trong **Liên hệ**, tìm theo họ tên, email hoặc điện thoại. Mở yêu cầu để sửa công ty, họ tên, điện thoại, email, nội dung, ngày giờ gửi theo giờ Việt Nam và trạng thái. Bấm **Lưu thay đổi** để cập nhật yêu cầu.
 9. Vào **Liên hệ → Cấu hình biểu mẫu** để đổi nhãn, gợi ý nhập và thứ tự cho từng trường. Chọn **Ẩn**, **Không bắt buộc** hoặc **Bắt buộc** rồi bấm **Lưu cấu hình**. Trang chủ và trang Liên hệ dùng cấu hình này khi tải biểu mẫu. Khách cần điền ít nhất một trường. Dữ liệu từ các yêu cầu đã lưu vẫn xem và sửa được trong Admin khi một trường bị ẩn trên website.
-9. Quản trị viên có thể thêm biên tập viên, khóa tài khoản và đặt mật khẩu mới. Đổi mật khẩu yêu cầu đăng nhập lại. Hệ thống giữ ít nhất một admin đang hoạt động.
+10. Mở **Cấu hình → Tiêu đề trang Liên hệ** để sửa riêng tiêu đề đầu trang và tiêu đề khung tư vấn. Chọn màu bằng bảng màu hoặc nhập mã `#RRGGBB`, rồi nhập cỡ chữ từ 16 đến 120 px. Màn hình nhỏ hiển thị cỡ chữ đã chọn theo tỷ lệ thu nhỏ. Xóa giá trị trong ô tương ứng để dùng lại mặc định.
+11. Quản trị viên có thể thêm biên tập viên, khóa tài khoản và đặt mật khẩu mới. Đổi mật khẩu yêu cầu đăng nhập lại. Hệ thống giữ ít nhất một admin đang hoạt động.
 
 Editor quản lý nội dung và ảnh. Admin còn có quyền truy cập đơn hàng, hồ sơ liên hệ, cấu hình và tài khoản.
 

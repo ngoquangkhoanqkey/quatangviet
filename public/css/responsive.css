@@ -35,6 +35,7 @@
  .product-card-body { gap: .2rem }
  .price { font-size: .9rem }
  .article-grid { grid-template-columns: 1fr }
+ .contact-page { --contact-heading-scale: .72 }
  .collection,.product-detail,.consultation,.contact-layout,.form-grid { grid-template-columns: 1fr }
  .collection img { min-height: 0; max-height: 240px }
  .brand-list,.catalog-filter,.footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
